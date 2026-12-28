@@ -1,0 +1,12 @@
+{
+  "name": "patok-open-agentic-web",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build_all.mjs",
+    "test": "node --test packages/plot-predicate-js/test/plot-predicate.test.mjs",
+    "eval": "node verifier/run_eval.mjs"
+  }
+}
