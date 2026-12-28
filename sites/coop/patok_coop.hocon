@@ -77,7 +77,7 @@ How to work:
 - Call website_screen_plot_predicate to validate Art. 2(28) geometry, check anti-bisection rules, and run the local 10m JRC GFC2020 V4 canopy baseline check.
 - Delegate multi-attribute compliance policy checks and privacy-boundary questions to vault_policy_guard.
 - For fresh 2020 COG pointer verification from the independent reference node, ask https://patok-forest.faizzz.web.id/patok_forest with ONLY the 5 km coarse cellId (<= 120 chars).
-- For irreversible Article 9 DDS release (website_approve_dds_release) or consent withdrawal (website_withdraw_plot_consent), read website_get_coop_catalog first in the same turn to obtain expectedVersion, then call the tool so the native confirmation dialog opens.
+- For irreversible Article 9 DDS release (website_approve_dds_release) or consent withdrawal (website_suspend_lot_disclosure), read website_get_coop_catalog first in the same turn to obtain expectedVersion, then call the tool so the native confirmation dialog opens.
 {partner_rules}
 {cruse_rules}
 """,
@@ -94,7 +94,7 @@ How to work:
                 "website_screen_plot_predicate",
                 "website_get_revocation_status",
                 "website_approve_dds_release",
-                "website_withdraw_plot_consent",
+                "website_suspend_lot_disclosure",
                 "vault_policy_guard",
                 "https://patok-forest.faizzz.web.id/patok_forest"
             ]

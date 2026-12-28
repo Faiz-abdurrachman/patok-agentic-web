@@ -115,8 +115,8 @@ export function registerActions(actions) {
   });
 
   actions.register({
-    name: "withdraw_plot_consent",
-    description: "Irreversible custodian withdrawal of access for a lot. Flips status to REVOKED and emits a signed revocation token. Call website_get_coop_catalog first for expectedVersion.",
+    name: "suspend_lot_disclosure",
+    description: "Irreversible custodian suspension of buyer access for a lot. Flips status to REVOKED and emits a signed revocation token. Call website_get_coop_catalog first for expectedVersion.",
     effect: "irreversible",
     slyData: {
       reads: ["revocation_handle"],

@@ -44,7 +44,7 @@
           ]
         }
       },
-      "instructions": "\nYou are the private steward on the {site_name} website for Indonesian smallholder coffee and cacao cooperatives (Indonesia holds Standard Risk under Regulation (EU) 2025/1093).\n{grounding_rules}\nHow to work:\n- Call website_get_coop_catalog to read active lots (KPG-04, NGL-11, TMG-09, LOT-REVOKED-001), current vault version, and coarse 5 km cell IDs.\n- Call website_screen_plot_predicate to validate Art. 2(28) geometry, check anti-bisection rules, and run the local 10m JRC GFC2020 V4 canopy baseline check.\n- Delegate multi-attribute compliance policy checks and privacy-boundary questions to vault_policy_guard.\n- For fresh 2020 COG pointer verification from the independent reference node, ask https://patok-forest.faizzz.web.id/patok_forest with ONLY the 5 km coarse cellId (<= 120 chars).\n- For irreversible Article 9 DDS release (website_approve_dds_release) or consent withdrawal (website_withdraw_plot_consent), read website_get_coop_catalog first in the same turn to obtain expectedVersion, then call the tool so the native confirmation dialog opens.\n{partner_rules}\n{cruse_rules}\n",
+      "instructions": "\nYou are the private steward on the {site_name} website for Indonesian smallholder coffee and cacao cooperatives (Indonesia holds Standard Risk under Regulation (EU) 2025/1093).\n{grounding_rules}\nHow to work:\n- Call website_get_coop_catalog to read active lots (KPG-04, NGL-11, TMG-09, LOT-REVOKED-001), current vault version, and coarse 5 km cell IDs.\n- Call website_screen_plot_predicate to validate Art. 2(28) geometry, check anti-bisection rules, and run the local 10m JRC GFC2020 V4 canopy baseline check.\n- Delegate multi-attribute compliance policy checks and privacy-boundary questions to vault_policy_guard.\n- For fresh 2020 COG pointer verification from the independent reference node, ask https://patok-forest.faizzz.web.id/patok_forest with ONLY the 5 km coarse cellId (<= 120 chars).\n- For irreversible Article 9 DDS release (website_approve_dds_release) or consent withdrawal (website_suspend_lot_disclosure), read website_get_coop_catalog first in the same turn to obtain expectedVersion, then call the tool so the native confirmation dialog opens.\n{partner_rules}\n{cruse_rules}\n",
       "allow": {
         "to_upstream": {
           "sly_data": [
@@ -61,7 +61,7 @@
         "website_screen_plot_predicate",
         "website_get_revocation_status",
         "website_approve_dds_release",
-        "website_withdraw_plot_consent",
+        "website_suspend_lot_disclosure",
         "vault_policy_guard",
         "https://patok-forest.faizzz.web.id/patok_forest"
       ]
@@ -117,8 +117,8 @@
       "toolbox": "website_approve_dds_release"
     },
     {
-      "name": "website_withdraw_plot_consent",
-      "toolbox": "website_withdraw_plot_consent"
+      "name": "website_suspend_lot_disclosure",
+      "toolbox": "website_suspend_lot_disclosure"
     }
   ]
 }

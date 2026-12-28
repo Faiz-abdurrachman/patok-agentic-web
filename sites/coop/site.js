@@ -11,10 +11,10 @@ export class AssistantMount {
       confirm: "Confirm Disclosure Decision",
       decline: "Keep Raw GPS Sealed",
     },
-    withdraw_plot_consent: {
-      title: "Withdraw Custodian Consent for This Lot?",
-      sentence: "Withdrawing consent signs a revocation token and blocks further buyer screening for this lot.",
-      confirm: "Withdraw Consent Now",
+    suspend_lot_disclosure: {
+      title: "Suspend Custodian Disclosure for This Lot?",
+      sentence: "Suspending disclosure signs a revocation token and blocks further buyer screening for this lot.",
+      confirm: "Suspend Disclosure Now",
       decline: "Keep Active",
     },
   };
