@@ -165,10 +165,10 @@ export function renderSurveyPlate(container, state) {
 
   // Footer legend bar
   svg.appendChild(svgEl("text", {
-    x: 16, y: H - 9, fill: "#5A554A", "font-size": 9.5, "font-family": "ui-monospace, monospace",
+    x: 16, y: H - 9, fill: "#5A554A", "font-size": 9, "font-family": "ui-monospace, monospace",
   }, state.mode === "coop_local_vault"
     ? "LOCAL CO-OP RAM · Amber=JRC 2020 Canopy (10m) · Sage=Clear · Circles=Patok Stakes"
-    : "BUYER VIEW · Cross-Origin SOP Isolated · Exact Art. 2(28) Geometry Released Only Post-Consent"));
+    : "BUYER VIEW · SOP Isolated · Exact Art. 2(28) GPS Released Only Post-Consent"));
 
   container.appendChild(svg);
 }
