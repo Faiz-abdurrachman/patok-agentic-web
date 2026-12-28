@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>plot-predicate-js — Reusable Open Agentic Web Community Library Playground</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F513B'/%3E%3Cpolygon points='16,6 25,13 22,25 10,25 7,13' fill='none' stroke='%23F6F3EC' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23D97706'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../shared/patok-theme.css">
+    <script type="module" src="./playground.js"></script>
+  </head>
+  <body>
+    <header class="origin-bar">
+      <div class="origin-bar__group">
+        <span class="origin-pill origin-pill--pine">plot-predicate-js · MIT · 0 Dependencies</span>
+        <span class="origin-pill">Browser ESM &amp; Node &ge;20</span>
+      </div>
+      <div class="origin-bar__group">
+        <a href="../../" style="color:#F6F3EC;">&larr; Back to Patok Importer Desk</a>
+        <a href="../../agent-manifest.json" style="color:#F6F3EC;">manifest</a>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="masthead">
+        <div>
+          <p class="masthead__kicker">Open Agentic Web Reusable Community Component · Zero-Server Browser Primitives</p>
+          <h1 class="masthead__title">plot-predicate-js Interactive Playground</h1>
+          <p class="masthead__sub">
+            Drop-in MIT ES modules built for any Open Agentic Website that handles sensitive spatial geometry, strict 140-character Consent Cards, Issue #445 schema hygiene, or non-DNS portable claim cards. Everything below runs directly in your browser with zero external requests.
+          </p>
+        </div>
+        <div class="risk-compare">
+          <span class="risk-tag">0 npm runtime dependencies</span>
+          <span class="risk-tag">Strict CSP &amp; Trusted Types compliant</span>
+        </div>
+      </section>
+
+      <div class="workbench">
+        <div>
+          <!-- Tool 1: EUDR Art. 2(28) Validator -->
+          <section class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">1. EUDR Art. 2(28) &amp; 6-Decimal Geometry Validator</h2>
+              <span id="pg-eudr-badge" class="badge badge--pine">READY</span>
+            </div>
+            <p class="assistant-note">
+              Checks WGS84 [lon, lat] order, exact &ge;6-decimal raw coordinate string precision (preserving trailing zeros), spherical excess area, &le;4.0 ha Point vs &gt;4.0 ha Polygon boundary, closed ring, zero holes, and zero self-intersection.
+            </p>
+            <div class="btn-row">
+              <button type="button" class="btn" data-eudr-preset="point399">3.99 ha Point (PASS)</button>
+              <button type="button" class="btn" data-eudr-preset="point400">4.00 ha Point (PASS)</button>
+              <button type="button" class="btn btn--danger" data-eudr-preset="point401">4.01 ha Point (REJECT)</button>
+              <button type="button" class="btn btn--danger" data-eudr-preset="dec5">5-Decimal (REJECT)</button>
+              <button type="button" class="btn btn--danger" data-eudr-preset="swapped">Swapped [lat,lon] (REJECT)</button>
+              <button type="button" id="btn-run-eudr" class="btn btn--primary">Validate GeoJSON</button>
+            </div>
+            <textarea id="pg-eudr-input" class="input-field" rows="6" style="width:100%;" aria-label="Raw GeoJSON input"></textarea>
+            <pre id="pg-eudr-out" class="mono-box">Click any preset or Validate GeoJSON…</pre>
+          </section>
+
+          <!-- Tool 2: Anti-Bisection Spatial Probing Simulator -->
+          <section class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">2. Anti-Bisection Spatial Probing Guard</h2>
+              <span id="pg-probe-badge" class="badge badge--pine">0 LEAKS</span>
+            </div>
+            <p class="assistant-note">
+              Defends private browser-resident spatial predicates against shrinking bounding-box binary-search attacks. Trips deterministically on monotonic shrink or budget exhaustion (&gt; 2 probes per lot).
+            </p>
+            <div class="btn-row">
+              <button type="button" id="btn-run-probe" class="btn btn--primary">Run 10-Step Binary-Search Attack</button>
+            </div>
+            <pre id="pg-probe-out" class="mono-box">Click Run 10-Step Binary-Search Attack to verify deterministic query #3 cutoff…</pre>
+          </section>
+
+          <!-- Tool 3: OAW Consent Card 140 & Issue #445 Schema Linter -->
+          <section class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">3. OAW 140-Char Consent Card &amp; Issue #445 Schema Linter</h2>
+              <span id="pg-oaw-badge" class="badge badge--pine">READY</span>
+            </div>
+            <p class="assistant-note">
+              Validates partner requests against the 140-character Consent Card truncation boundary and scans action inputSchemas for the 17 JSON Schema keywords dropped by upstream sanitizeSchema (Issue #445).
+            </p>
+            <div class="btn-row">
+              <input id="pg-consent-input" class="input-field" type="text" style="flex:1;min-width:240px;" value="Screen KPG-04 (G0.05_2202_-153) | Expires:48h | Trade-off:Shade-Coffee+e-STDB" aria-label="Partner request text">
+              <button type="button" id="btn-lint-oaw" class="btn btn--primary">Lint Request &amp; Schema</button>
+              <button type="button" id="btn-schema-bad" class="btn btn--danger">Load #445 Violation</button>
+              <button type="button" id="btn-schema-ok" class="btn">Load Clean Schema</button>
+            </div>
+            <textarea id="pg-schema-input" class="input-field" rows="6" style="width:100%;" aria-label="Tool inputSchema JSON"></textarea>
+            <pre id="pg-oaw-out" class="mono-box">Click Lint Request &amp; Schema…</pre>
+          </section>
+        </div>
+
+        <div>
+          <!-- Tool 4: Portable Non-DNS Claim Card + QR -->
+          <section class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">4. Non-DNS Portable Claim Card + MIT SVG QR</h2>
+              <button type="button" id="btn-build-card" class="btn btn--primary">Generate Card &amp; QR</button>
+            </div>
+            <p class="assistant-note">
+              Generates an RFC 8785 canonical JSON SHA-256 digest (`urn:air:...`), revocation pointer, and offline-scannable SVG QR stamp for organizations without a public DNS domain.
+            </p>
+            <div class="btn-row">
+              <input id="pg-card-lot" class="input-field" type="text" value="KPG-04" style="width:110px;" aria-label="Lot ID">
+              <input id="pg-card-issuer" class="input-field" type="text" value="Koperasi Kopi Menoreh Lestari" style="flex:1;min-width:160px;" aria-label="Issuer label">
+            </div>
+            <div id="pg-card-qr"></div>
+            <pre id="pg-card-out" class="mono-box">Generating portable card…</pre>
+          </section>
+
+          <!-- Drop-in Copy-Paste Snippet for Other OAW Builders -->
+          <section class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">Use in Your Open Agentic Website (Zero Dependencies)</h2>
+              <span class="badge badge--pine">MIT LICENSE</span>
+            </div>
+            <p class="assistant-note">
+              Copy `packages/plot-predicate-js/src/` into any static Open Agentic Website or import directly as browser ESM:
+            </p>
+            <pre id="pg-snippet" class="mono-box" style="max-height:360px;">import {
+  validateEudrGeoJson,
+  AntiBisectionGuard,
+  enforceConsentCard140,
+  lintActionSchema,
+  buildPortableCard,
+  verifyPortableCard,
+} from "./vendor/plot-predicate-js/index.js";
+
+// 1. Validate raw GeoJSON string (&lt;= 4.0 ha Point vs &gt; 4.0 ha Polygon + &gt;= 6 decimals)
+const geomCheck = validateEudrGeoJson(rawGeoJsonString, { declaredAreaHa: 4.59 });
+
+// 2. Block shrinking-box probing attacks on private browser predicates
+const guard = new AntiBisectionGuard({ maxProbesPerLot: 2 });
+const decision = guard.evaluateProbe({ lotId: "KPG-04", bbox: [110.10, -7.70, 110.20, -7.60] });
+
+// 3. Enforce 140-char Consent Card budget &amp; check Issue #445 schema hygiene
+const cardCheck = enforceConsentCard140("Screen KPG-04 | Expires:48h");
+const schemaCheck = lintActionSchema(myTool.inputSchema);
+
+// 4. Emit &amp; verify Non-DNS Portable Claim Card (RFC 8785 SHA-256 + revocation pointer)
+const card = await buildPortableCard({
+  slug: "kpg-04",
+  lotId: "KPG-04",
+  issuerLabel: "Koperasi Kopi Menoreh Lestari",
+  coarseCellId: "G0.05_2202_-153",
+  predicateStatus: "2020_CANOPY_BASELINE_FLAG_NEEDS_AGROFORESTRY_PROOF",
+  expiresAt: new Date(Date.now() + 48 * 3600 * 1000).toISOString(),
+  revocationUrl: "https://patok-coop.faizzz.web.id/revocations.json",
+  sources: ["EU JRC GFC2020 V4 COG (data.source.coop)"],
+});
+const verified = await verifyPortableCard(card, { revokedLots: [] });</pre>
+          </section>
+        </div>
+      </div>
+
+      <footer class="patok-footer">
+        <span>plot-predicate-js · Reusable Community Library for the Open Agentic Web · MIT License</span>
+        <span>Part of Patok V2.1 · Zero Central Server · 9/9 Automated Unit Tests Passing</span>
+      </footer>
+    </main>
+  </body>
+</html>

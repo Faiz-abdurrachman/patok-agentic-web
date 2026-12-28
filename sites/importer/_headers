@@ -37,3 +37,11 @@
 
 /bridge/*
   Access-Control-Allow-Origin: *
+
+/tools/plot-predicate/
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src https://patok-coop.faizzz.web.id https://patok-forest.faizzz.web.id http://127.0.0.1:* http://localhost:*; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'; trusted-types agentify-website
+  Referrer-Policy: no-referrer
+
+/tools/plot-predicate/index.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src https://patok-coop.faizzz.web.id https://patok-forest.faizzz.web.id http://127.0.0.1:* http://localhost:*; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'; trusted-types agentify-website
+  Referrer-Policy: no-referrer

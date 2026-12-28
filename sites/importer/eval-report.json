@@ -1,6 +1,6 @@
 {
   "schema": "patok-eval-report/v1",
-  "generatedAt": "2026-12-28T16:46:51.408Z",
+  "generatedAt": "2026-12-28T18:35:38.202Z",
   "deterministic": {
     "allPass": true,
     "bisectionPlotsTested": 20,

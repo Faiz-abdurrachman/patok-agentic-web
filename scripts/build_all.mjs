@@ -112,6 +112,18 @@ function buildHeadersFile(site) {
       ``
     );
   }
+  if (site.name === "patok-importer") {
+    lines.push(
+      `/tools/plot-predicate/`,
+      `  Content-Security-Policy: ${mainCsp}`,
+      `  Referrer-Policy: no-referrer`,
+      ``,
+      `/tools/plot-predicate/index.html`,
+      `  Content-Security-Policy: ${mainCsp}`,
+      `  Referrer-Policy: no-referrer`,
+      ``
+    );
+  }
   return lines.join("\n");
 }
 
