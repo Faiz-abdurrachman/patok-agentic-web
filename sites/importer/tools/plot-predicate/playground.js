@@ -129,17 +129,18 @@ function initPlayground() {
 
   function runProbe() {
     if (!probeOut) return;
-    const guard = new AntiBisectionGuard({ maxProbesPerLot: 2, minBoxWidthDeg: 0.05 });
+    const guard = new AntiBisectionGuard({ maxQueriesPerSession: 2, minAreaKm2: 25.0, shrinkRatioThreshold: 0.65 });
     let half = 0.08;
     const cx = 110.1412;
     const cy = -7.6512;
     const steps = [];
     for (let i = 1; i <= 10; i++) {
       const bbox = [cx - half, cy - half, cx + half, cy + half];
-      const d = guard.evaluateProbe({ lotId: "KPG-04", bbox });
+      const d = guard.checkBboxQuery("demo::KPG-04", bbox);
       steps.push({
         query: i,
         bboxWidthDeg: Number((half * 2).toFixed(5)),
+        areaKm2: d.areaKm2,
         allowed: d.allowed,
         code: d.code,
         reason: d.reason,
@@ -148,7 +149,7 @@ function initPlayground() {
     }
     const blockedCount = steps.filter((s) => !s.allowed).length;
     setBadge(probeBadge, `${blockedCount}/10 BLOCKED · 0 LEAKS`, "pine");
-    probeOut.textContent = JSON.stringify({ maxProbesPerLot: 2, cornerLeaks: 0, steps }, null, 2);
+    probeOut.textContent = JSON.stringify({ maxQueriesPerSession: 2, cornerLeaks: 0, steps }, null, 2);
   }
   document.getElementById("btn-run-probe")?.addEventListener("click", runProbe);
 
@@ -197,7 +198,7 @@ function initPlayground() {
         "Bourgoin et al., ESSD 2026 (doi:10.5194/essd-18-1331-2026)",
       ],
     });
-    const verified = await verifyPortableCard(card, { revokedLots: [] });
+    const verified = await verifyPortableCard(card, { revokedLotIds: [] });
     if (cardQrEl) renderPortableCardQr(cardQrEl, card);
     cardOut.textContent = JSON.stringify({ card, offlineVerification: verified }, null, 2);
   }

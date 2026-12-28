@@ -133,8 +133,8 @@
 const geomCheck = validateEudrGeoJson(rawGeoJsonString, { declaredAreaHa: 4.59 });
 
 // 2. Block shrinking-box probing attacks on private browser predicates
-const guard = new AntiBisectionGuard({ maxProbesPerLot: 2 });
-const decision = guard.evaluateProbe({ lotId: "KPG-04", bbox: [110.10, -7.70, 110.20, -7.60] });
+const guard = new AntiBisectionGuard({ maxQueriesPerSession: 2, minAreaKm2: 25.0 });
+const decision = guard.checkBboxQuery("buyer::KPG-04", [110.10, -7.70, 110.20, -7.60]);
 
 // 3. Enforce 140-char Consent Card budget &amp; check Issue #445 schema hygiene
 const cardCheck = enforceConsentCard140("Screen KPG-04 | Expires:48h");
@@ -151,7 +151,7 @@ const card = await buildPortableCard({
   revocationUrl: "https://patok-coop.faizzz.web.id/revocations.json",
   sources: ["EU JRC GFC2020 V4 COG (data.source.coop)"],
 });
-const verified = await verifyPortableCard(card, { revokedLots: [] });</pre>
+const verified = await verifyPortableCard(card, { revokedLotIds: [] });</pre>
           </section>
         </div>
       </div>
