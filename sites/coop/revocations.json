@@ -1,0 +1,17 @@
+{
+  "schema": "patok-revocations/v1",
+  "issuer": "https://patok-coop.faizzz.web.id",
+  "updatedAt": "2026-12-28T16:00:00Z",
+  "revokedLotIds": [
+    "LOT-REVOKED-001"
+  ],
+  "revokedDigests": [],
+  "records": [
+    {
+      "lotId": "LOT-REVOKED-001",
+      "status": "REVOKED",
+      "revokedAt": "2026-12-28T09:00:00Z",
+      "reason": "Co-op custodian withdrew pre-qualification offer after buyer failed verification."
+    }
+  ]
+}

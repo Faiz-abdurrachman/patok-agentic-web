@@ -1,0 +1,10 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "networks": [
+    {
+      "name": "patok_coop",
+      "url": "./patok_coop.network.json",
+      "front_man": "coop_steward"
+    }
+  ]
+}

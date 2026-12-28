@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Patok Co-op Private Vault — Local EUDR Geometry &amp; Consent Steward</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F513B'/%3E%3Cpolygon points='16,6 25,13 22,25 10,25 7,13' fill='none' stroke='%23F6F3EC' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23D97706'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./assistant.css">
+    <link rel="stylesheet" href="./shared/patok-theme.css">
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="origin-bar">
+      <div class="origin-bar__group">
+        <span class="origin-pill origin-pill--pine" id="origin-pill">ORIGIN: https://patok-coop.faizzz.web.id</span>
+        <span class="origin-pill">ROLE: INDONESIAN CO-OP PRIVATE VAULT</span>
+        <span class="origin-pill" id="coop-version-pill">VAULT v1</span>
+      </div>
+      <div class="origin-bar__group">
+        <a href="./agent-manifest.json" style="color:#F6F3EC;">agent-manifest.json</a>
+        <a href="./revocations.json" style="color:#F6F3EC;">revocations.json</a>
+        <a href="https://patok.faizzz.web.id" style="color:#F6F3EC;">Importer Desk ↗</a>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="masthead">
+        <div>
+          <p class="masthead__kicker">Independent Origin #2 · Raw 6-Decimal GPS Never Leaves Browser RAM</p>
+          <h1 class="masthead__title">Patok Co-op Private Vault</h1>
+          <p class="masthead__sub">
+            Holds smallholder coffee and cacao farm polygons and Kementan e-STDB records locally inside deny-by-default sly_data. Evaluates EU JRC GFC2020 V4 10m tiles directly in browser RAM and gates Article 9 GPS release behind irreversible admin confirmation.
+          </p>
+        </div>
+        <div>
+          <span id="coop-status-badge" class="badge badge--amber">SEALED IN sly_data</span>
+        </div>
+      </section>
+
+      <div class="workbench">
+        <div>
+          <section class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">Cooperative Lots (Local sly_data Vault)</h2>
+              <span class="panel__meta">Art. 2(28) · &le;4.0 ha Point / &gt;4.0 ha Polygon</span>
+            </div>
+            <div id="coop-lot-list" class="lot-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">Local 10m JRC Canopy Survey Plate &amp; Progressive Disclosure Controls</h2>
+              <span class="panel__meta">Local RAM Only · Never Sent to Buyer Pre-Consent</span>
+            </div>
+            <div id="coop-svg-plate"></div>
+            <div class="btn-row">
+              <button type="button" id="btn-coop-screen" class="btn">Re-Run Local 10m COG Check</button>
+              <button type="button" id="btn-coop-approve" class="btn btn--primary">Approve Art. 9 Release</button>
+              <button type="button" id="btn-coop-redact" class="btn btn--amber">Counter-Redact (5 km Grid)</button>
+              <button type="button" id="btn-coop-reject" class="btn btn--danger">Reject (NO_AGREEMENT)</button>
+              <button type="button" id="btn-coop-revoke" class="btn btn--danger">Revoke Access</button>
+            </div>
+            <pre id="coop-receipt-out" class="mono-box">Screening…</pre>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">Portable Non-DNS Co-op Claim Card (urn:air:patok)</h2>
+              <button type="button" id="btn-copy-card" class="btn">Copy Portable Non-DNS Card</button>
+            </div>
+            <p class="assistant-note">
+              Cooperatives without a DNS domain export this canonical SHA-256 claim card with revocation pointer. Any buyer browser can paste-verify it offline on patok.faizzz.web.id.
+            </p>
+            <pre id="coop-portable-card" class="mono-box">Generating portable card…</pre>
+          </section>
+        </div>
+
+        <section id="assistant" class="assistant-shell" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading" class="panel__title">Ask Co-op Private Steward</h2>
+          <p class="assistant-note">
+            Preview mode runs a deterministic local script. Add your BYOK key below to run any OpenAI-compatible or local Ollama model directly from your browser.
+          </p>
+          <p id="assistant-status" role="status" class="assistant-note">Connecting assistant…</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="patok-footer">
+        <span>Patok Co-op Private Vault · Kementan e-STDB &amp; Kementerian Kehutanan (SIMONTANA/SVLK) Aligned</span>
+        <span>Zero Central Server · Zero Raw GPS Stored Outside Browser</span>
+      </footer>
+    </main>
+  </body>
+</html>

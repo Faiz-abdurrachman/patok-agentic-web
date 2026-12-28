@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "patok_coop",
+      "front_man": "coop_steward",
+      "aliases": [
+        "patok_coop",
+        "coop_steward"
+      ],
+      "url": "patok_coop"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "patok_coop",
+  "front_man": "coop_steward",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

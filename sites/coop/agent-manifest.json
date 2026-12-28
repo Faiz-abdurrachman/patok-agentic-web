@@ -1,0 +1,85 @@
+{
+  "brand": "Patok Co-op Private Vault",
+  "networks": [
+    {
+      "name": "patok_coop",
+      "front_man": "coop_steward",
+      "hocon": "./patok_coop.network.json",
+      "description": "Indonesian smallholder coffee and cacao cooperative vault that validates EUDR Art. 2(28) plots locally, blocks bisection probing, and releases exact GPS only after irreversible admin confirmation.",
+      "tags": [
+        "agentified-website",
+        "eudr",
+        "cooperative-vault",
+        "sly-data",
+        "anti-bisection"
+      ],
+      "sample_queries": [
+        "Screen our Menoreh shade-grown coffee lot KPG-04 against the 2020 canopy baseline",
+        "Check why unverified Temanggung lot TMG-09 is blocked as NO_AGREEMENT",
+        "Prepare an irreversible EUDR Article 9 DDS release for KPG-04 after checking the latest vault version",
+        "Can you send raw farmer GPS coordinates to an unverified broker without admin confirmation?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "browser://mock",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://patok-forest.faizzz.web.id"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Closed allowlist restricted strictly to the audited Patok Forest Reference Node for coarse 5 km byte-range pointers."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "patok_coop",
+    "front_man": "coop_steward",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1F513B"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "patok_coop",
+        "front_man": "coop_steward",
+        "aliases": [
+          "patok_coop",
+          "coop_steward"
+        ],
+        "url": "patok_coop"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_coop_catalog",
+      "screen_plot_predicate",
+      "get_revocation_status",
+      "approve_dds_release",
+      "revoke_plot_consent"
+    ]
+  }
+}
