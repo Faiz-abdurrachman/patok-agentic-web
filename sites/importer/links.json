@@ -1,10 +1,6 @@
 {
-  "protocol": "nsdeploy-link/v1",
-  "networks": [
-    {
-      "name": "patok_importer",
-      "url": "./patok_importer.network.json",
-      "front_man": "dds_coordinator"
-    }
-  ]
+  "version": 1,
+  "networks": {
+    "patok_importer": {}
+  }
 }

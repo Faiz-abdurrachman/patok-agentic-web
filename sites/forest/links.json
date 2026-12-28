@@ -1,10 +1,6 @@
 {
-  "protocol": "nsdeploy-link/v1",
-  "networks": [
-    {
-      "name": "patok_forest",
-      "url": "./patok_forest.network.json",
-      "front_man": "canopy_analyst"
-    }
-  ]
+  "version": 1,
+  "networks": {
+    "patok_forest": {}
+  }
 }
