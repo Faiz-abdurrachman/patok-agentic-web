@@ -98,8 +98,9 @@
               <button type="button" id="btn-verify-card" class="btn btn--primary">Verify SHA-256 &amp; Revocation</button>
             </div>
             <p class="assistant-note">
-              Cooperatives without a DNS domain can share a canonical JSON claim card. Paste any card below to verify its RFC 8785 SHA-256 digest, expiry timestamp, and live custodian revocation status.
+              Cooperatives without a DNS domain can share a scannable QR stamp or canonical JSON claim card. Paste any card below to verify its RFC 8785 SHA-256 digest, expiry timestamp, and live custodian revocation status.
             </p>
+            <div id="portable-card-qr"></div>
             <textarea id="portable-card-input" class="input-field" rows="4" style="width:100%;" aria-label="Portable Non-DNS Claim Card JSON"></textarea>
             <pre id="portable-card-result" class="mono-box" hidden></pre>
           </section>

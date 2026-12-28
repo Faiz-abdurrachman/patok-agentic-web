@@ -6,6 +6,7 @@
 
 import { importerDesk } from "./importer-desk.js";
 import { renderSurveyPlate } from "./shared/svg-plot-viewer.js";
+import { renderPortableCardQr } from "./shared/qr-svg.js";
 import {
   PatokBudgetGuard,
   installSessionCleanupFix,
@@ -54,6 +55,7 @@ async function initImporterPage() {
   const statusBadge = document.getElementById("lot-status-badge");
   const sourceBadgeEl = document.getElementById("cog-source-badge");
   const probeLogEl = document.getElementById("probe-log");
+  const cardQrEl = document.getElementById("portable-card-qr");
   const cardInputEl = document.getElementById("portable-card-input");
   const cardVerifyOut = document.getElementById("portable-card-result");
   const evalSummaryEl = document.getElementById("eval-provenance-summary");
@@ -267,6 +269,9 @@ async function initImporterPage() {
     if (cardInputEl && res.portableCard) {
       cardInputEl.value = JSON.stringify(res.portableCard, null, 2);
     }
+    if (cardQrEl) {
+      renderPortableCardQr(cardQrEl, res.portableCard || null);
+    }
   }
 
   document.getElementById("btn-screen-lot")?.addEventListener("click", () => runScreen(false));
@@ -304,6 +309,10 @@ async function initImporterPage() {
     if (!cardInputEl || !cardVerifyOut) return;
     cardVerifyOut.hidden = false;
     cardVerifyOut.textContent = "Verifying canonical RFC 8785 SHA-256 & custodian revocations…";
+    try {
+      const parsed = JSON.parse(cardInputEl.value);
+      if (cardQrEl) renderPortableCardQr(cardQrEl, parsed);
+    } catch { /* invalid JSON handled by verifyPortableCardJson */ }
     const verdict = await importerDesk.verifyPortableCardJson(cardInputEl.value, true);
     cardVerifyOut.textContent = JSON.stringify(verdict, null, 2);
   });

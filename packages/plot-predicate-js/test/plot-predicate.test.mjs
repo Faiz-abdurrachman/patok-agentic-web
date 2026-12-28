@@ -174,3 +174,23 @@ test("Live dynamic BigTIFF COG read from data.source.coop on KPG-04 (< 50 KB, ma
   assert.equal(liveRes.canopyPixels, lot.cropMeta.verifiedForestPixels);
   assert.equal(liveRes.totalPixels, lot.cropMeta.verifiedPolygonPixels);
 });
+
+test("MIT Nayuki QR encoder builds compact scannable matrix for KPG-04 non-DNS portable card", async () => {
+  const { encodePortableCardQr } = await import("../../../shared/qr-svg.js");
+  const card = await buildPortableCard({
+    slug: "kpg-04",
+    lotId: "KPG-04",
+    issuerLabel: "Koperasi Kopi Menoreh Lestari",
+    coarseCellId: "G0.05_2202_-153",
+    predicateStatus: "2020_CANOPY_BASELINE_FLAG_NEEDS_AGROFORESTRY_PROOF",
+    expiresAt: new Date(Date.now() + 86_400_000).toISOString(),
+    revocationUrl: "https://patok-coop.faizzz.web.id/revocations.json",
+  });
+  const encoded = encodePortableCardQr(card);
+  assert.ok(encoded && encoded.qr, "Expected QR object");
+  assert.ok(encoded.qr.size >= 29 && encoded.qr.size <= 77, `Unexpected QR size ${encoded.qr.size}`);
+  assert.equal(encoded.qr.getModule(0, 0), true, "Top-left finder corner must be dark");
+  assert.ok(encoded.text.includes("urn:air:patok:kpg-04:"));
+  assert.ok(encoded.text.includes("rev=https://patok-coop.faizzz.web.id/revocations.json"));
+});
+

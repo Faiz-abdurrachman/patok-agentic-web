@@ -5,6 +5,7 @@
 
 import { coopVault } from "./coop-vault.js";
 import { renderSurveyPlate } from "./shared/svg-plot-viewer.js";
+import { renderPortableCardQr } from "./shared/qr-svg.js";
 import { PatokBudgetGuard, installSessionCleanupFix } from "./shared/patok-budget-guard.js";
 
 export const budgetGuard = new PatokBudgetGuard({ softWarnUsd: 0.05, hardCapUsd: 0.10 });
@@ -30,6 +31,7 @@ async function initCoopPage() {
   const lotListEl = document.getElementById("coop-lot-list");
   const svgContainer = document.getElementById("coop-svg-plate");
   const receiptPre = document.getElementById("coop-receipt-out");
+  const cardQrEl = document.getElementById("coop-portable-qr");
   const cardPre = document.getElementById("coop-portable-card");
   const statusBadge = document.getElementById("coop-status-badge");
   const versionPill = document.getElementById("coop-version-pill");
@@ -115,6 +117,9 @@ async function initCoopPage() {
 
     if (receiptPre) receiptPre.textContent = JSON.stringify(res, null, 2);
     lastPortableCard = res.portableCard || null;
+    if (cardQrEl) {
+      renderPortableCardQr(cardQrEl, lastPortableCard);
+    }
     if (cardPre) {
       cardPre.textContent = lastPortableCard
         ? JSON.stringify(lastPortableCard, null, 2)
