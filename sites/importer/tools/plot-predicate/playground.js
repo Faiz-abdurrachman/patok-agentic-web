@@ -16,39 +16,15 @@ import { renderPortableCardQr } from "../../shared/qr-svg.js";
 const EUDR_PRESETS = {
   point399: {
     area: 3.99,
-    json: JSON.stringify(
-      {
-        type: "Feature",
-        properties: { lotId: "DEMO-399", declaredAreaHa: 3.99 },
-        geometry: { type: "Point", coordinates: [110.541200, -7.841500] },
-      },
-      null,
-      2
-    ),
+    json: `{\n  "type": "Feature",\n  "properties": { "lotId": "DEMO-399", "declaredAreaHa": 3.99 },\n  "geometry": { "type": "Point", "coordinates": [110.541200, -7.841500] }\n}`,
   },
   point400: {
     area: 4.0,
-    json: JSON.stringify(
-      {
-        type: "Feature",
-        properties: { lotId: "DEMO-400", declaredAreaHa: 4.0 },
-        geometry: { type: "Point", coordinates: [110.541200, -7.841500] },
-      },
-      null,
-      2
-    ),
+    json: `{\n  "type": "Feature",\n  "properties": { "lotId": "DEMO-400", "declaredAreaHa": 4.00 },\n  "geometry": { "type": "Point", "coordinates": [110.541200, -7.841500] }\n}`,
   },
   point401: {
     area: 4.01,
-    json: JSON.stringify(
-      {
-        type: "Feature",
-        properties: { lotId: "DEMO-401", declaredAreaHa: 4.01 },
-        geometry: { type: "Point", coordinates: [110.541200, -7.841500] },
-      },
-      null,
-      2
-    ),
+    json: `{\n  "type": "Feature",\n  "properties": { "lotId": "DEMO-401", "declaredAreaHa": 4.01 },\n  "geometry": { "type": "Point", "coordinates": [110.541200, -7.841500] }\n}`,
   },
   dec5: {
     area: 1.8,
