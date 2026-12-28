@@ -1,0 +1,32 @@
+{
+  "name": "plot-predicate-js",
+  "version": "0.1.0",
+  "description": "Zero-dependency browser & Node ES modules for privacy-bounded spatial predicates, anti-bisection probing guards, dynamic BigTIFF COG byte-range reads, EUDR Art. 2(28) validation, and Open Agentic Web 140-char consent & non-DNS provenance cards.",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.js",
+    "./eudr": "./src/eudr-validator.js",
+    "./cog": "./src/cog-reader.js",
+    "./probing": "./src/anti-probing.js",
+    "./oaw": "./src/oaw-guard.js"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "open-agentic-web",
+    "eudr",
+    "geojson",
+    "cog",
+    "bigtiff",
+    "privacy",
+    "anti-bisection",
+    "sly-data"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
