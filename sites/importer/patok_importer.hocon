@@ -49,7 +49,7 @@ Partner tools ask another site's assistant after the visitor agrees on a card th
 
             "cruse_rules": """
 PRESENTATION: Reply in short Markdown; a Markdown table needs no tool call. Use render_cruse with {"version":1,"components":[...]} only when a choice, a form or a chart helps. Give each component a stable id.
-Do not ask the visitor to confirm an irreversible action in chat: the browser opens its native confirmation dialog when you call website_commit_dds_purchase_offer.
+Do not ask the visitor to confirm an irreversible action in chat: the browser opens its native confirmation dialog when you call website_record_dds_binding_intent.
 """
         }
     },
@@ -79,7 +79,7 @@ How to work:
 - Delegate deep legal boundary and ESSD 2026 uncertainty audits to eudr_auditor.
 - For live cooperative vault predicates or revocation status, ask https://patok-coop.faizzz.web.id/patok_coop with a concise <=120-char request (include lotId and "Expires:48h | Trade-off:Shade-Coffee").
 - For independent 2020 COG pointer metadata and dataset status, ask https://patok-forest.faizzz.web.id/patok_forest with ONLY the 5 km coarse cellId (<=120 chars).
-- For an irreversible purchase offer commitment (website_commit_dds_purchase_offer), read website_get_importer_state in the same turn for expectedVersion and verify the offer has not expired.
+- For an irreversible purchase offer commitment (website_record_dds_binding_intent), read website_get_importer_state in the same turn for expectedVersion and verify the offer has not expired.
 {partner_rules}
 {cruse_rules}
 """,
@@ -95,7 +95,7 @@ How to work:
                 "website_get_importer_state",
                 "website_evaluate_lot_tradeoffs",
                 "website_verify_portable_card",
-                "website_commit_dds_purchase_offer",
+                "website_record_dds_binding_intent",
                 "eudr_auditor",
                 "https://patok-coop.faizzz.web.id/patok_coop",
                 "https://patok-forest.faizzz.web.id/patok_forest"

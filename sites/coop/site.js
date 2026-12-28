@@ -11,10 +11,10 @@ export class AssistantMount {
       confirm: "Confirm Disclosure Decision",
       decline: "Keep Raw GPS Sealed",
     },
-    revoke_plot_consent: {
-      title: "Revoke Custodian Consent for This Lot?",
+    withdraw_plot_consent: {
+      title: "Withdraw Custodian Consent for This Lot?",
       sentence: "Withdrawing consent signs a revocation token and blocks further buyer screening for this lot.",
-      confirm: "Revoke Consent Now",
+      confirm: "Withdraw Consent Now",
       decline: "Keep Active",
     },
   };

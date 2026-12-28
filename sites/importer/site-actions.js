@@ -67,8 +67,8 @@ export function registerActions(actions) {
   });
 
   actions.register({
-    name: "commit_dds_purchase_offer",
-    description: "Irreversible EU buyer commitment for an EUDR pre-qualified lot. Call website_get_importer_state first in the same turn for expectedVersion. Opens native browser confirmation dialog.",
+    name: "record_dds_binding_intent",
+    description: "Irreversible EU buyer pre-flight DDS disclosure intent for a screened lot. Call website_get_importer_state first in the same turn for expectedVersion. Opens native browser confirmation dialog.",
     effect: "irreversible",
     slyData: {
       reads: ["buyer_max_fob_usd_kg", "verified_card_urn"],

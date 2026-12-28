@@ -6,11 +6,11 @@ export class AssistantMount {
     "I am the Patok EU Importer Desk assistant. Ask me to screen Menoreh shade-grown coffee lot KPG-04 against the non-binding 2020 EU JRC canopy baseline, inspect why TMG-09 is rejected as NO_AGREEMENT, or query the independent Co-op Vault across origins.";
 
   static DIALOGS = {
-    commit_dds_purchase_offer: {
-      title: "Commit Binding EUDR Pre-Flight Purchase Offer?",
+    record_dds_binding_intent: {
+      title: "Record Binding EUDR Pre-Flight DDS Intent?",
       sentence: "This irreversible commitment locks your multi-attribute pricing and disclosure tier for this lot so the Indonesian cooperative can review Article 9 GPS release.",
-      confirm: "Commit Purchase Offer",
-      decline: "Cancel Offer",
+      confirm: "Record Binding Intent",
+      decline: "Cancel Intent",
     },
   };
 

@@ -79,7 +79,7 @@
       "screen_plot_predicate",
       "get_revocation_status",
       "approve_dds_release",
-      "revoke_plot_consent"
+      "withdraw_plot_consent"
     ]
   }
 }

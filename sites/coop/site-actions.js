@@ -115,7 +115,7 @@ export function registerActions(actions) {
   });
 
   actions.register({
-    name: "revoke_plot_consent",
+    name: "withdraw_plot_consent",
     description: "Irreversible custodian withdrawal of access for a lot. Flips status to REVOKED and emits a signed revocation token. Call website_get_coop_catalog first for expectedVersion.",
     effect: "irreversible",
     slyData: {

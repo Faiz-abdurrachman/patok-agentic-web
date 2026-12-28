@@ -80,7 +80,7 @@
       "get_importer_state",
       "evaluate_lot_tradeoffs",
       "verify_portable_card",
-      "commit_dds_purchase_offer"
+      "record_dds_binding_intent"
     ]
   }
 }
