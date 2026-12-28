@@ -98,7 +98,6 @@ function buildHeadersFile(site) {
     `  Cache-Control: public, max-age=60`,
     ``,
     `/bridge/agent-manifest.json`,
-    `  Access-Control-Allow-Origin: *`,
     `  Cache-Control: public, max-age=60`,
     ``,
     `/bridge/*`,
