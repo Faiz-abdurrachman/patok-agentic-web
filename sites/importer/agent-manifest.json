@@ -1,0 +1,86 @@
+{
+  "brand": "Patok — EUDR Smallholder-to-EU Federation",
+  "networks": [
+    {
+      "name": "patok_importer",
+      "front_man": "dds_coordinator",
+      "hocon": "./patok_importer.network.json",
+      "description": "EU specialty coffee and cacao importer desk that screens Indonesian smallholder lots against EU JRC GFC2020 V4, handles 18% agroforestry false-positive rebuttals, and protects farm GPS behind cross-origin consent.",
+      "tags": [
+        "agentified-website",
+        "eudr",
+        "supply-chain-privacy",
+        "anti-bisection",
+        "jrc-gfc2020",
+        "indonesia"
+      ],
+      "sample_queries": [
+        "Screen Menoreh shade-grown coffee lot KPG-04 and explain the 2020 canopy baseline trade-offs",
+        "Ask the cooperative vault to check whether KPG-04 is revoked and what Kementan e-STDB rebuttal is ready",
+        "Why does unverified Temanggung lot TMG-09 end in NO_AGREEMENT?",
+        "Prepare a final EU TRACES pre-flight commitment for KPG-04 after checking offer expiration"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "browser://mock",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://patok-coop.faizzz.web.id",
+    "https://patok-forest.faizzz.web.id"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Closed peer policy restricted strictly to the audited Patok Co-op Private Vault and Patok Forest Reference Node."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "patok_importer",
+    "front_man": "dds_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1F513B"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "patok_importer",
+        "front_man": "dds_coordinator",
+        "aliases": [
+          "patok_importer",
+          "dds_coordinator"
+        ],
+        "url": "patok_importer"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_importer_state",
+      "evaluate_lot_tradeoffs",
+      "verify_portable_card",
+      "commit_dds_purchase_offer"
+    ]
+  }
+}

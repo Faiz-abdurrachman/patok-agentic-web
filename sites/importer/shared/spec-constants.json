@@ -1,0 +1,236 @@
+{
+  "version": "2.1.0",
+  "origins": {
+    "importer": "https://patok.faizzz.web.id",
+    "coop": "https://patok-coop.faizzz.web.id",
+    "forest": "https://patok-forest.faizzz.web.id"
+  },
+  "budget": {
+    "softWarnUsd": 0.05,
+    "defaultHardStopUsd": 0.1,
+    "minUsd": 0.01,
+    "maxUsd": 2.0,
+    "presetsUsd": [
+      0.05,
+      0.1,
+      0.5
+    ],
+    "defaultModel": "alibaba/qwen3.8-flash",
+    "byokRouter": "https://api.otari.ai/api/v1"
+  },
+  "cog": {
+    "url": "https://data.source.coop/epoch/jrc-global-forest-cover-2020/v4/JRC_GFC2020_V4_COG.tif",
+    "etag": "\"16e938345f73430811caa991eee269ae-604\"",
+    "timeoutMs": 3500,
+    "ifd0": {
+      "width": 4320000,
+      "height": 1680000,
+      "tileWidth": 1024,
+      "tileLength": 1024,
+      "originX": -180.0,
+      "originY": 80.0,
+      "scaleX": 8.333333333333333e-05,
+      "scaleY": 8.333333333333333e-05,
+      "tilesAcross": 4219,
+      "tileOffsetsOffset": 4576,
+      "tileByteCountsOffset": 55391608,
+      "compression": 8,
+      "bitsPerSample": 8
+    }
+  },
+  "legal": {
+    "enforcementDate": "2026-12-30",
+    "microSmallDate": "2027-06-30",
+    "indonesiaRisk": "STANDARD_RISK",
+    "indonesiaRiskRegulation": "Commission Implementing Regulation (EU) 2025/1093",
+    "lowRiskExemptionRegulation": "Regulation (EU) 2025/2650 Art. 4a",
+    "noDelayCitation": "COM(2026) 191 (4 May 2026)",
+    "profundoSmeRatio": "0.17% SME vs 0.06% large enterprise turnover (2.83x heavier); 4.33% of personnel costs",
+    "rspoSmallholderCost": "~$2,600/farmer (~Rp44M) independent smallholder compliance cost (RSPO/Proforest/ERIA)",
+    "essdCitation": "Bourgoin et al., ESSD 2026 (doi:10.5194/essd-18-1331-2026): 91% accuracy, 18% forest commission error (false positives) in agroforestry including Indonesia",
+    "indonesianAgencies": {
+      "forestry": "Kementerian Kehutanan (SIMONTANA, SVLK)",
+      "agriculture": "Kementan (e-STDB, Ditjen Perkebunan)"
+    },
+    "bannedStrings": [
+      "geotiff.js",
+      "58%\u201360%",
+      "58%-60%",
+      "EUDR Compliant",
+      "KemenLHK",
+      "KPG-14"
+    ]
+  },
+  "lots": {
+    "KPG-04": {
+      "lotId": "KPG-04",
+      "title": "Menoreh Shade-Grown Arabica Lot KPG-04",
+      "region": "Samigaluh, Kulon Progo, DI Yogyakarta",
+      "commodity": "Arabica Coffee (Shade-Grown Agroforestry)",
+      "coOpName": "Koperasi Kopi Menoreh Lestari",
+      "areaHa": 4.5895,
+      "geometryType": "Polygon",
+      "volumeKg": 2400,
+      "fobBaseUsdKg": 5.4,
+      "eudrDocPremiumUsdKg": 0.35,
+      "premiumTag": "DEMO_PARAMETER",
+      "hasEstdb": true,
+      "estdbRef": "e-STDB-DIY-KPG-2026-0418",
+      "agroforestryType": "Multi-strata shade coffee (dadap & sengon canopy, non-forest agricultural land per EUDR/FAO)",
+      "offerTtlHours": 48,
+      "rawGeoJson": "{\"type\":\"Feature\",\"properties\":{\"lot_id\":\"KPG-04\",\"area_ha\":4.5895,\"commodity\":\"coffee\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[110.115705, -7.644987], [110.117878, -7.644952], [110.117835, -7.643263], [110.115662, -7.643229], [110.115705, -7.644987]]]}}",
+      "cropMeta": {
+        "file": "kpg-04.crop.bin.zlib",
+        "tx": 3399,
+        "ty": 1027,
+        "tileOffset": 33670020713,
+        "tileByteCount": 14753,
+        "cropOriginPx": [
+          3481337,
+          1051665
+        ],
+        "cropSize": [
+          128,
+          128
+        ],
+        "centerLonLat": [
+          110.116792,
+          -7.644125
+        ],
+        "rawSha256": "a58ce7fb05f9711c6d3278283103b41912dd0e52b8180012d8bfd61f318f6ff9",
+        "compressedBytes": 609,
+        "verifiedPolygonPixels": 543,
+        "verifiedForestPixels": 423,
+        "verifiedForestRatio": 0.779,
+        "verifiedAreaHa": 4.5895
+      }
+    },
+    "NGL-11": {
+      "lotId": "NGL-11",
+      "title": "Nglanggeran Smallholder Cacao Lot NGL-11",
+      "region": "Patuk, Gunungkidul, DI Yogyakarta",
+      "commodity": "Fermented Cacao Beans",
+      "coOpName": "Gapoktan Kakao Nglanggeran",
+      "areaHa": 1.8,
+      "geometryType": "Point",
+      "volumeKg": 950,
+      "fobBaseUsdKg": 4.9,
+      "eudrDocPremiumUsdKg": 0.25,
+      "premiumTag": "DEMO_PARAMETER",
+      "hasEstdb": true,
+      "estdbRef": "e-STDB-DIY-GK-2026-1102",
+      "agroforestryType": "Open smallholder cacao garden (<= 4.0 ha single Point allowed under EUDR Art. 2(28))",
+      "offerTtlHours": 48,
+      "rawGeoJson": "{\"type\":\"Feature\",\"properties\":{\"lot_id\":\"NGL-11\",\"area_ha\":1.8,\"commodity\":\"cacao\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[110.500625, -7.813958]}}",
+      "cropMeta": {
+        "file": "ngl-11.crop.bin.zlib",
+        "tx": 3404,
+        "ty": 1029,
+        "tileOffset": 33709714362,
+        "tileByteCount": 2479,
+        "cropOriginPx": [
+          3485943,
+          1053703
+        ],
+        "cropSize": [
+          128,
+          128
+        ],
+        "centerLonLat": [
+          110.500625,
+          -7.813958
+        ],
+        "rawSha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+        "compressedBytes": 39,
+        "verifiedPointPixel": 0
+      }
+    },
+    "TMG-09": {
+      "lotId": "TMG-09",
+      "title": "Sindoro Slope Unverified Lot TMG-09",
+      "region": "Temanggung, Jawa Tengah",
+      "commodity": "Robusta/Arabica Blend",
+      "coOpName": "Kelompok Tani Lereng Sindoro (Unverified)",
+      "areaHa": 6.1879,
+      "geometryType": "Polygon",
+      "volumeKg": 3100,
+      "fobBaseUsdKg": 4.2,
+      "eudrDocPremiumUsdKg": 0.0,
+      "premiumTag": "DEMO_PARAMETER",
+      "hasEstdb": false,
+      "estdbRef": null,
+      "agroforestryType": "Missing Kementan e-STDB & non-forest land-use proof",
+      "offerTtlHours": 24,
+      "rawGeoJson": "{\"type\":\"Feature\",\"properties\":{\"lot_id\":\"TMG-09\",\"area_ha\":6.1879,\"commodity\":\"coffee\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[109.977698, -7.303959], [109.980219, -7.303919], [109.980169, -7.301958], [109.977647, -7.301918], [109.977698, -7.303959]]]}}",
+      "cropMeta": {
+        "file": "tmg-09.crop.bin.zlib",
+        "tx": 3398,
+        "ty": 1023,
+        "tileOffset": 33588691039,
+        "tileByteCount": 14099,
+        "cropOriginPx": [
+          3479683,
+          1047571
+        ],
+        "cropSize": [
+          128,
+          128
+        ],
+        "centerLonLat": [
+          109.978958,
+          -7.302958
+        ],
+        "rawSha256": "5fcc779831e46296e53e9323a58f46f3497c4adc5e4b296e351a6d7fcac31fd1",
+        "compressedBytes": 427,
+        "verifiedPolygonPixels": 726,
+        "verifiedForestPixels": 704,
+        "verifiedForestRatio": 0.9697,
+        "verifiedAreaHa": 6.1879
+      }
+    },
+    "LOT-REVOKED-001": {
+      "lotId": "LOT-REVOKED-001",
+      "title": "Withdrawn Lot LOT-REVOKED-001 (Custodian Revoked)",
+      "region": "Kulon Progo, DI Yogyakarta",
+      "commodity": "Arabica Coffee",
+      "coOpName": "Koperasi Kopi Menoreh Lestari",
+      "areaHa": 4.59,
+      "geometryType": "Polygon",
+      "volumeKg": 1200,
+      "fobBaseUsdKg": 5.4,
+      "eudrDocPremiumUsdKg": 0.35,
+      "premiumTag": "DEMO_PARAMETER",
+      "hasEstdb": true,
+      "estdbRef": "e-STDB-DIY-KPG-2026-0001-WITHDRAWN",
+      "revoked": true,
+      "revokedAt": "2026-12-28T09:00:00Z",
+      "revocationReason": "Co-op custodian withdrew pre-qualification offer after buyer failed verification.",
+      "rawGeoJson": "{\"type\":\"Feature\",\"properties\":{\"lot_id\":\"LOT-REVOKED-001\",\"area_ha\":4.5895,\"commodity\":\"coffee\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[110.115705, -7.644987], [110.117878, -7.644952], [110.117835, -7.643263], [110.115662, -7.643229], [110.115705, -7.644987]]]}}",
+      "cropMeta": {
+        "file": "kpg-04.crop.bin.zlib",
+        "tx": 3399,
+        "ty": 1027,
+        "tileOffset": 33670020713,
+        "tileByteCount": 14753,
+        "cropOriginPx": [
+          3481337,
+          1051665
+        ],
+        "cropSize": [
+          128,
+          128
+        ],
+        "centerLonLat": [
+          110.116792,
+          -7.644125
+        ],
+        "rawSha256": "a58ce7fb05f9711c6d3278283103b41912dd0e52b8180012d8bfd61f318f6ff9",
+        "compressedBytes": 609,
+        "verifiedPolygonPixels": 543,
+        "verifiedForestPixels": 423,
+        "verifiedForestRatio": 0.779,
+        "verifiedAreaHa": 4.5895
+      }
+    }
+  }
+}

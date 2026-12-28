@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "patok_importer",
+      "front_man": "dds_coordinator",
+      "aliases": [
+        "patok_importer",
+        "dds_coordinator"
+      ],
+      "url": "patok_importer"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

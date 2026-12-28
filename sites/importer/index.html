@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Patok — Privacy-Preserving EUDR Smallholder-to-EU Open Agentic Federation</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F513B'/%3E%3Cpolygon points='16,6 25,13 22,25 10,25 7,13' fill='none' stroke='%23F6F3EC' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23D97706'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./assistant.css">
+    <link rel="stylesheet" href="./shared/patok-theme.css">
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="origin-bar">
+      <div class="origin-bar__group">
+        <span class="origin-pill origin-pill--pine" id="origin-pill">ORIGIN: https://patok.faizzz.web.id</span>
+        <span class="origin-pill">SOP ISOLATED · 3 INDEPENDENT ORIGINS</span>
+      </div>
+      <div class="origin-bar__group">
+        <div class="persona-tabs" role="group" aria-label="Labelled Demo Perspective Switcher">
+          <button type="button" class="persona-tab" data-persona="importer" aria-pressed="true">EU Importer (patok)</button>
+          <button type="button" class="persona-tab" data-persona="coop" aria-pressed="false">Co-op Admin (patok-coop)</button>
+          <button type="button" class="persona-tab" data-persona="forest" aria-pressed="false">Forest Node (patok-forest)</button>
+        </div>
+        <a href="./agent-manifest.json" style="color:#F6F3EC;">manifest</a>
+        <a id="link-coop-standalone" href="https://patok-coop.faizzz.web.id" target="_blank" rel="noopener" style="color:#F6F3EC;">Co-op ↗</a>
+        <a id="link-forest-standalone" href="https://patok-forest.faizzz.web.id" target="_blank" rel="noopener" style="color:#F6F3EC;">Forest ↗</a>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="masthead">
+        <div>
+          <p class="masthead__kicker">EUDR Active Since December 30, 2026 · Zero Central Server · Open Agentic Web</p>
+          <h1 class="masthead__title">Patok — EU Importer Screening Desk</h1>
+          <p class="masthead__sub">
+            Pre-qualifies Indonesian smallholder coffee and cacao lots against live EU JRC GFC2020 V4 Cloud-Optimized GeoTIFF tiles (~3–15 KB HTTP Range) and Kementan e-STDB agroforestry evidence while keeping raw 6-decimal farm GPS sealed inside the cooperative's browser origin.
+          </p>
+        </div>
+        <div class="risk-compare">
+          <span class="risk-tag">Vietnam: LOW RISK ((EU) 2025/2650 Art. 4a Postal Address)</span>
+          <span class="risk-tag risk-tag--warn">Indonesia: STANDARD RISK ((EU) 2025/1093 — Full GPS Required)</span>
+        </div>
+      </section>
+
+      <!-- PERSONA 1: EU Importer Flagship Desk -->
+      <div id="view-persona-importer" class="workbench">
+        <div>
+          <section class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">1. Indonesian Smallholder Lots (Yogyakarta &amp; Central Java)</h2>
+              <span class="panel__meta">Art. 2(28): &le;4.0 ha Point / &gt;4.0 ha Polygon</span>
+            </div>
+            <div id="lot-list" class="lot-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">2. Cadastral Privacy Plate &amp; Live JRC GFC2020 V4 Screening</h2>
+              <span id="lot-status-badge" class="badge badge--amber">Loading…</span>
+            </div>
+            <p id="cog-source-badge" class="panel__meta" style="margin:0 0 10px;">Connecting to Source.coop COG…</p>
+            <div id="survey-svg-plate"></div>
+
+            <div class="btn-row">
+              <button type="button" id="btn-screen-lot" class="btn btn--primary">Screen Lot (Live JRC COG)</button>
+              <button type="button" id="btn-probe-attack" class="btn btn--danger">Test Probing Attack (Bisection)</button>
+              <button type="button" id="btn-sim-expiry" class="btn btn--amber">Simulate Expired Offer</button>
+              <button type="button" id="btn-screen-fallback" class="btn">Test Local Mirror Failover</button>
+            </div>
+
+            <pre id="probe-log" class="mono-box" hidden></pre>
+            <pre id="screen-output" class="mono-box">Screening…</pre>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">3. Direct BYOK Budget Guard &amp; Metadata-Only Telemetry</h2>
+              <span id="budget-status-badge" class="badge badge--pine">CAP ARMED</span>
+            </div>
+            <p id="budget-meter-text" class="panel__meta" style="margin:0;">$0.0000 / $0.10 Hard Cap · 0 tokens</p>
+            <div class="budget-bar"><div id="budget-bar-fill" class="budget-bar__fill"></div></div>
+            <div class="btn-row">
+              <label class="panel__meta" for="budget-cap-input">Hard Cap ($):</label>
+              <input id="budget-cap-input" class="input-field" type="number" step="0.01" min="0.01" max="2.00" value="0.10" style="width:80px;">
+              <button type="button" class="btn" data-cap-preset="0.05">$0.05</button>
+              <button type="button" class="btn" data-cap-preset="0.10">$0.10</button>
+              <button type="button" class="btn" data-cap-preset="0.50">$0.50</button>
+              <button type="button" id="btn-export-audit" class="btn">Export Metadata Log</button>
+              <button type="button" id="btn-wipe-key" class="btn">Wipe Tab Key</button>
+            </div>
+            <pre id="audit-log-out" class="mono-box" hidden></pre>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">4. Offline Non-DNS Portable Card Verifier (urn:air:patok)</h2>
+              <button type="button" id="btn-verify-card" class="btn btn--primary">Verify SHA-256 &amp; Revocation</button>
+            </div>
+            <p class="assistant-note">
+              Cooperatives without a DNS domain can share a canonical JSON claim card. Paste any card below to verify its RFC 8785 SHA-256 digest, expiry timestamp, and live custodian revocation status.
+            </p>
+            <textarea id="portable-card-input" class="input-field" rows="4" style="width:100%;" aria-label="Portable Non-DNS Claim Card JSON"></textarea>
+            <pre id="portable-card-result" class="mono-box" hidden></pre>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">5. Reproducible Adversarial Evaluation &amp; Prior-Art Boundary</h2>
+              <span class="panel__meta">plot-predicate-js (MIT · 0 deps)</span>
+            </div>
+            <p id="eval-provenance-summary" class="assistant-note">
+              Deterministic invariants verified: 0/20 bisection corner leaks, exact Art. 2(28) 3.99/4.00/4.01 ha boundary checks, dual-source SSE budget cap. Run verifier/run_eval.mjs for full JSON report.
+            </p>
+            <p class="assistant-note" style="margin-bottom:0;">
+              <strong>Honest Scope &amp; Prior Art:</strong> Open-source single-party editors like EFI GeoRoots excel at local GeoJSON editing; Patok solves the cross-origin buyer-to-co-op trust impasse (anti-bisection, agroforestry rebuttal, irreversible progressive disclosure, and live revocation). EU JRC GFC2020 V4 is a non-binding 2020 canopy baseline (18% forest commission error, Bourgoin et al. ESSD 2026), not post-2020 deforestation certification.
+            </p>
+          </section>
+        </div>
+
+        <section id="assistant" class="assistant-shell" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading" class="panel__title">Ask Patok Importer Agent</h2>
+          <p class="assistant-note">
+            BYOK keys travel directly from your browser to your provider (Otari, OpenRouter, OpenAI, Gemini, Groq, or local Ollama), never to our server.
+          </p>
+          <p id="assistant-status" role="status" class="assistant-note">Connecting assistant…</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PERSONA 2: Lazy-Mounted Independent Co-op Origin -->
+      <section id="view-persona-coop" class="panel" hidden>
+        <div class="panel__head">
+          <h2 class="panel__title">Labelled Persona Switch → Co-op Admin Private Vault (patok-coop.faizzz.web.id)</h2>
+          <span class="badge badge--pine">SEPARATE ORIGIN · SOP ISOLATED</span>
+        </div>
+        <p class="assistant-note">
+          Embedded strictly on click (never loaded at boot). Inspect raw 10m JRC canopy pixels locally, approve/counter-redact/reject Article 9 disclosure, or click Revoke Access to withdraw consent across origins.
+        </p>
+        <div id="coop-iframe-mount"></div>
+      </section>
+
+      <!-- PERSONA 3: Lazy-Mounted Independent Forest Reference Origin -->
+      <section id="view-persona-forest" class="panel" hidden>
+        <div class="panel__head">
+          <h2 class="panel__title">Labelled Persona Switch → Forest Reference Node (patok-forest.faizzz.web.id)</h2>
+          <span class="badge badge--pine">PUBLIC LEAF ORIGIN · callerOrigins ["*"]</span>
+        </div>
+        <p class="assistant-note">
+          Embedded strictly on click. Takes 5 km coarse cells only and returns compact (&lt; 2 KB) BigTIFF byte-range pointers + ESSD 2026 18% commission-error citations.
+        </p>
+        <div id="forest-iframe-mount"></div>
+      </section>
+
+      <footer class="patok-footer">
+        <span>Patok V2.1 · Open Agentic Web Challenge · MIT License · Reusable Library: plot-predicate-js</span>
+        <span>Citations: (EU) 2023/1115 · (EU) 2025/1093 · (EU) 2025/2650 Art. 4a · COM(2026) 191 · ESSD 2026 (doi:10.5194/essd-18-1331-2026)</span>
+      </footer>
+    </main>
+  </body>
+</html>

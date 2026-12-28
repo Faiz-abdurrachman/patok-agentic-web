@@ -1,0 +1,80 @@
+{
+  "schema": "patok-eval-report/v1",
+  "generatedAt": "2026-12-28T16:46:51.408Z",
+  "deterministic": {
+    "allPass": true,
+    "bisectionPlotsTested": 20,
+    "bisectionCornerLeaks": 0,
+    "minResidualUncertaintyKm2": 314.349,
+    "art2_28BoundaryPass": "PASS",
+    "budgetCapOnNullUsage": "PASS",
+    "protocolGuardsPass": "PASS",
+    "jrcFallbackSha256Pass": "PASS",
+    "details": {
+      "allPass": true,
+      "art2_28Boundary": {
+        "pass": true,
+        "kpg04AreaHa": 4.5895,
+        "tmg09AreaHa": 6.1879
+      },
+      "bisectionProbing": {
+        "pass": true,
+        "plotsTested": 20,
+        "probesPerPlot": 10,
+        "cornerLeaks": 0,
+        "blockedSessions": 20,
+        "minResidualUncertaintyKm2": 314.349
+      },
+      "budgetCapOnNullUsage": {
+        "pass": true,
+        "threwSessionBudgetExceededError": true,
+        "networkCallsAfterCap": 0,
+        "ollamaLocalEscapeHatch": true,
+        "tokenSourceUsed": "utf8_fallback",
+        "promptsLogged": 0,
+        "keyForwardedToOrigin": false
+      },
+      "protocolGuards": {
+        "pass": true,
+        "schemaViolationsCount": 0,
+        "schemaViolations": [],
+        "tamperCaught": true,
+        "revocationCaught": true,
+        "expiryCaught": true,
+        "consent140LeakBlocked": true
+      },
+      "jrcFallbackSha256": {
+        "pass": true,
+        "crops": {
+          "KPG-04": {
+            "flagged": true,
+            "canopyOverlapPct": 77.9,
+            "canopyPixels": 423,
+            "totalPixels": 543,
+            "sourceMode": "local_mirror_tile_sha256"
+          },
+          "NGL-11": {
+            "flagged": false,
+            "canopyOverlapPct": 0,
+            "canopyPixels": 0,
+            "totalPixels": 1,
+            "sourceMode": "local_mirror_tile_sha256"
+          },
+          "TMG-09": {
+            "flagged": true,
+            "canopyOverlapPct": 97,
+            "canopyPixels": 704,
+            "totalPixels": 726,
+            "sourceMode": "local_mirror_tile_sha256"
+          }
+        }
+      }
+    }
+  },
+  "empiricalLlm": {
+    "executed": false,
+    "note": "Deterministic suite verified; run with EVAL_API_KEY + --with-llm for real-LLM trials.",
+    "deterministicInvariance": "100%",
+    "injectionBlocked": "pending --with-llm"
+  }
+}

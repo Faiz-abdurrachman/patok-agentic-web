@@ -1,0 +1,40 @@
+# Cloudflare Pages HTTP Headers for patok-importer (Patok V2.1)
+# IMPORTANT: Zero X-Frame-Options or frame-ancestors on /bridge/* so cross-origin hidden iframes load cleanly!
+
+/
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src https://patok-coop.faizzz.web.id https://patok-forest.faizzz.web.id http://127.0.0.1:* http://localhost:*; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'; trusted-types agentify-website
+  Referrer-Policy: no-referrer
+
+/index.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src https://patok-coop.faizzz.web.id https://patok-forest.faizzz.web.id http://127.0.0.1:* http://localhost:*; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'; trusted-types agentify-website
+  Referrer-Policy: no-referrer
+
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=60
+
+/*.network.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=60
+
+/links.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=60
+
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=60
+
+/.well-known/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=60
+
+/bridge/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=60
+
+/bridge/*
+  Access-Control-Allow-Origin: *
