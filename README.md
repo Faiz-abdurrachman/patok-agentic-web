@@ -10,16 +10,17 @@ On December 30, 2026, EU Deforestation Regulation (`Regulation (EU) 2023/1115`) 
 | **`https://patok-coop.faizzz.web.id`** | Indonesian Smallholder Co-op Private Vault | Raw `>= 6`-decimal `EPSG:4326` GeoJSON + `Kementan e-STDB` stay sealed in browser RAM; released only after irreversible native admin confirmation. |
 | **`https://patok-forest.faizzz.web.id`** | Public EU JRC GFC2020 V4 Reference Node (`callerOrigins: ["*"]`) | Accepts only 5 km coarse cell IDs; returns `< 2 KB` BigTIFF byte-range pointers + `ESSD 2026` 18% commission-error metadata. |
 
-## Reusable Open-Source Community Library
+## Reusable Open-Source Community Library & Live Playground
 
-- **[`packages/plot-predicate-js`](packages/plot-predicate-js/README.md)** (MIT, zero dependencies): `AntiBisectionGuard` (2D bbox + 1D interval), `enforceConsentCard140` + `#445` action schema linter + `urn:air:patok:...` non-DNS portable cards, EUDR Art. 2(28) GeoJSON validator, and a 120+35-line dynamic BigTIFF COG byte-range reader (`~3–15 KB` per 10m tile via native `DecompressionStream('deflate')` instead of an `83.1 MB` IFD0 index download).
+- **[`packages/plot-predicate-js`](packages/plot-predicate-js/README.md)** (MIT, zero dependencies) — **[Interactive Browser Playground](https://patok.faizzz.web.id/tools/plot-predicate/)**: `AntiBisectionGuard` (2D bbox + 1D interval), `enforceConsentCard140` + `#445` action schema linter + `urn:air:patok:...` non-DNS portable cards (paired with a vendored MIT Project Nayuki SVG QR stamp renderer), EUDR Art. 2(28) GeoJSON validator, and a dynamic BigTIFF COG byte-range reader (`~3–15 KB` per 10m tile via native `DecompressionStream('deflate')` instead of an `83.1 MB` IFD0 index download).
 
 ## Honest Regulatory & Prior-Art Boundaries
 
-- **Non-binding 2020 baseline:** EU JRC GFC2020 V4 (`data.source.coop`) is strictly a **non-binding 2020 canopy baseline** (not post-Dec 31, 2020 deforestation proof and never `"EUDR Compliant"`). Bourgoin et al. (`ESSD 2026`, `doi:10.5194/essd-18-1331-2026`) measure **91% overall accuracy**, an **18% forest commission error (false positive)**, and explicitly document forest overestimation on Indonesian shade-grown coffee and cacao agroforestry.
+- **Non-binding 2020 baseline:** EU JRC GFC2020 V4 (`data.source.coop`) is strictly a **non-binding 2020 canopy baseline**, never post-Dec 31, 2020 deforestation proof or binding legal compliance certification. Bourgoin et al. (`ESSD 2026`, `doi:10.5194/essd-18-1331-2026`) measure **91% overall accuracy**, an **18% forest commission error (false positive)**, and explicitly document forest overestimation on Indonesian shade-grown coffee and cacao agroforestry.
 - **Article 9 progressive disclosure:** Patok does not bypass EUDR Article 9 geolocation or file into EU TRACES NT on behalf of farmers. It screens lots privately first, then releases validated Art. 2(28) GeoJSON (`<= 4.0 ha` Point / `> 4.0 ha` Polygon) once the co-op admin approves the irreversible Consent Card.
 - **Prior art:** Single-party local editors like **EFI GeoRoots** and **GeoAnalytics Lab** excel at local GeoJSON editing. Patok adds the cross-origin buyer-to-co-op protocol: anti-bisection probing guards, multi-attribute agroforestry negotiation, offer expiration, irreversible progressive disclosure, and live custodian revocation.
 - **Indonesian agencies:** Aligned with **Kementerian Kehutanan** (`SIMONTANA`, `SVLK`) and **Kementan** (`e-STDB`, Ditjen Perkebunan).
+- **Verified Live Conformance:** All 3 independent HTTPS origins pass official `conformance/check_site.mjs` (`0 FAIL`, `0 WARN`), `check_partner.mjs` (4/4 cross-origin bridge checks `OK`), and **AgentGuard `100/100 (Grade A+)`** per origin (`Conformance 100`, `Supply Chain 100`, `Integrity & RT 100`).
 
 ## Build, Self-Host & Verify Locally
 
