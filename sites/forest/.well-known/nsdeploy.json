@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "patok_forest",
+      "front_man": "canopy_analyst",
+      "aliases": [
+        "patok_forest",
+        "canopy_analyst"
+      ],
+      "url": "patok_forest"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

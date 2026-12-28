@@ -1,0 +1,80 @@
+{
+  "brand": "Patok Forest Reference Node",
+  "networks": [
+    {
+      "name": "patok_forest",
+      "front_man": "canopy_analyst",
+      "hocon": "./patok_forest.network.json",
+      "description": "Public EU JRC GFC2020 V4 byte-range pointer and ESSD 2026 agroforestry uncertainty node for Open Agentic Web sites (takes 5 km coarse cells only, never raw farm GPS).",
+      "tags": [
+        "agentified-website",
+        "eudr",
+        "jrc-gfc2020",
+        "spatial-reference",
+        "public-commons"
+      ],
+      "sample_queries": [
+        "Look up the 2020 JRC canopy baseline pointer for Menoreh coarse cell G0.05_2202_-153",
+        "What is the ESSD 2026 forest commission error rate for Indonesian shade-grown coffee?",
+        "Check whether the JRC GFC2020 V4 reference dataset is currently active or revoked",
+        "Can this reference node legally certify a farm as deforestation-free after 2020?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "browser://mock",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Leaf public reference node. Calls no external peers; exposes read-only coarse-cell pointer actions to any origin."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "patok_forest",
+    "front_man": "canopy_analyst",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1F513B"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "patok_forest",
+        "front_man": "canopy_analyst",
+        "aliases": [
+          "patok_forest",
+          "canopy_analyst"
+        ],
+        "url": "patok_forest"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_reference_state",
+      "check_canopy_baseline"
+    ]
+  }
+}

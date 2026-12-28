@@ -1,0 +1,8 @@
+{
+  "schema": "patok-dataset-revocations/v1",
+  "datasetId": "JRC_GFC2020_V4_COG",
+  "status": "ACTIVE",
+  "updatedAt": "2026-12-28T16:00:00Z",
+  "revokedCellIds": [],
+  "note": "Public EU JRC Global Forest Cover 2020 V4 reference pointer (non-binding 2020 baseline only)."
+}

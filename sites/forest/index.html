@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Patok Forest Reference Node — EU JRC GFC2020 V4 Coarse-Cell Pointer</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F513B'/%3E%3Cpolygon points='16,6 25,13 22,25 10,25 7,13' fill='none' stroke='%23F6F3EC' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23D97706'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./assistant.css">
+    <link rel="stylesheet" href="./shared/patok-theme.css">
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="origin-bar">
+      <div class="origin-bar__group">
+        <span class="origin-pill origin-pill--pine" id="origin-pill">ORIGIN: https://patok-forest.faizzz.web.id</span>
+        <span class="origin-pill">ROLE: PUBLIC LEAF REFERENCE NODE</span>
+        <span class="origin-pill">BRIDGE: callerOrigins ["*"] · &lt; 2 KB POINTER ONLY</span>
+      </div>
+      <div class="origin-bar__group">
+        <a href="./agent-manifest.json" style="color:#F6F3EC;">agent-manifest.json</a>
+        <a href="./revocations.json" style="color:#F6F3EC;">revocations.json</a>
+        <a href="https://patok.faizzz.web.id" style="color:#F6F3EC;">Importer Desk ↗</a>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="masthead">
+        <div>
+          <p class="masthead__kicker">Independent Origin #3 · Zero Raw GPS Collected</p>
+          <h1 class="masthead__title">Patok Forest Reference Node</h1>
+          <p class="masthead__sub">
+            Resolves compact (&lt; 2 KB) BigTIFF byte-range pointers to the public EU JRC GFC2020 V4 Cloud-Optimized GeoTIFF on Source.coop using 5 km coarse grid cells only, paired with ESSD 2026 agroforestry false-positive uncertainty metadata.
+          </p>
+        </div>
+        <div>
+          <span id="dataset-status-badge" class="badge badge--pine">ACTIVE · JRC GFC2020 V4</span>
+        </div>
+      </section>
+
+      <div class="workbench">
+        <div>
+          <section class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">Coarse 5 km Cell Byte-Range Pointer Lookup</h2>
+              <span class="panel__meta">Public Bridge · Zero Raw Coordinates</span>
+            </div>
+            <p class="assistant-note">
+              Co-ops send only a 5 km cell ID. This node returns tile offsets (&lt; 2 KB) so the co-op browser fetches its own ~3–15 KB raster slice and runs exact 10m polygon intersection locally in RAM.
+            </p>
+            <div class="btn-row">
+              <select id="cell-select" class="input-field" aria-label="Select 5 km coarse cell">
+                <option value="G0.05_2202_-153">G0.05_2202_-153 — Samigaluh, Kulon Progo (KPG-04)</option>
+                <option value="G0.05_2210_-157">G0.05_2210_-157 — Patuk, Gunungkidul (NGL-11)</option>
+                <option value="G0.05_2199_-147">G0.05_2199_-147 — Sindoro Slope, Temanggung (TMG-09)</option>
+              </select>
+              <button type="button" id="btn-resolve-pointer" class="btn btn--primary">Resolve COG Pointer</button>
+              <button type="button" id="btn-toggle-revoke" class="btn btn--danger">Simulate Dataset Revocation</button>
+            </div>
+            <pre id="pointer-output" class="mono-box">Loading pointer…</pre>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">Scientific &amp; Legal Provenance Boundary</h2>
+              <span class="panel__meta">Non-Binding 2020 Baseline Only</span>
+            </div>
+            <div class="kv-grid">
+              <div class="kv-cell">
+                <div class="kv-cell__label">Primary Paper</div>
+                <div class="kv-cell__val">Bourgoin et al., ESSD 2026</div>
+              </div>
+              <div class="kv-cell">
+                <div class="kv-cell__label">Overall Accuracy</div>
+                <div class="kv-cell__val">91% (10m EPSG:4326)</div>
+              </div>
+              <div class="kv-cell">
+                <div class="kv-cell__label">Forest Commission Error</div>
+                <div class="kv-cell__val" style="color:var(--stake-amber);">18% (Indonesia Shade-Coffee)</div>
+              </div>
+              <div class="kv-cell">
+                <div class="kv-cell__label">Legal Disclaimer</div>
+                <div class="kv-cell__val">Non-Binding 2020 Baseline</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section id="assistant" class="assistant-shell" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading" class="panel__title">Ask Forest Reference Agent</h2>
+          <p class="assistant-note">
+            Preview mode runs a transparent deterministic script locally. Add your own BYOK key below to call any provider directly from your browser.
+          </p>
+          <p id="assistant-status" role="status" class="assistant-note">Connecting assistant…</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="patok-footer">
+        <span>Patok Forest Reference Node · Public Open Agentic Web Commons (MIT)</span>
+        <span>Source: data.source.coop/epoch/jrc-global-forest-cover-2020/v4 · doi:10.5194/essd-18-1331-2026</span>
+      </footer>
+    </main>
+  </body>
+</html>

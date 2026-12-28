@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "patok_forest"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
