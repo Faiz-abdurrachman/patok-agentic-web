@@ -1,12 +1,11 @@
 /**
  * Co-op Admin Private Vault UI for patok-coop.faizzz.web.id.
- * 100% createElement + textContent (ZERO .innerHTML — CSP Trusted Types safe).
+ * 100% createElement + textContent (ZERO .innerHTML; strict CSP Trusted Types safe).
  */
 
 import { coopVault } from "./coop-vault.js";
-import { renderSurveyPlate } from "./shared/svg-plot-viewer.js?v=4";
+import { renderSurveyPlate } from "./shared/svg-plot-viewer.js?v=8";
 import { renderPortableCardQr } from "./shared/qr-svg.js";
-import { createCommodityIcon } from "./shared/coffee-icons.js";
 import { PatokBudgetGuard, installSessionCleanupFix } from "./shared/patok-budget-guard.js";
 
 export const budgetGuard = new PatokBudgetGuard({ softWarnUsd: 0.05, hardCapUsd: 0.10 });
@@ -27,7 +26,7 @@ function setBadge(el, text, variant) {
 
 async function initCoopPage() {
   const originEl = document.getElementById("origin-pill");
-  if (originEl) originEl.textContent = `ORIGIN: ${window.location.origin}`;
+  if (originEl) originEl.textContent = window.location.host || window.location.origin;
 
   const lotListEl = document.getElementById("coop-lot-list");
   const svgContainer = document.getElementById("coop-svg-plate");
@@ -44,7 +43,7 @@ async function initCoopPage() {
 
   async function renderCatalog() {
     const cat = await coopVault.getCatalog();
-    if (versionPill) versionPill.textContent = `VAULT v${cat.vaultVersion}`;
+    if (versionPill) versionPill.textContent = `v${cat.vaultVersion}`;
     if (!lotListEl) return;
     while (lotListEl.firstChild) lotListEl.removeChild(lotListEl.firstChild);
 
@@ -54,51 +53,34 @@ async function initCoopPage() {
       btn.className = "lot-row";
       btn.setAttribute("aria-current", lot.lotId === activeLotId ? "true" : "false");
 
-      const lead = document.createElement("div");
-      lead.className = "lot-row__lead";
-
-      const isCacao = /cacao/i.test(lot.title);
-      const iconKind = lot.revoked ? "revoked" : (!lot.hasEstdb ? "warning" : (isCacao ? "cacao" : "coffee"));
-      const iconWrap = document.createElement("span");
-      iconWrap.className = `lot-row__icon-wrap${iconKind !== "coffee" ? ` lot-row__icon-wrap--${iconKind === "warning" ? "warn" : iconKind}` : ""}`;
-      iconWrap.appendChild(createCommodityIcon(iconKind));
-
-      const body = document.createElement("div");
-      body.className = "lot-row__body";
-
-      const top = document.createElement("div");
-      top.className = "lot-row__top";
       const idSpan = document.createElement("span");
       idSpan.className = "lot-row__id";
       idSpan.textContent = lot.lotId;
 
-      const badge = document.createElement("span");
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "lot-row__name";
+      nameSpan.textContent = lot.title.replace(/\s+Lot\s+[A-Z0-9-]+$/i, "");
+
+      const metaSpan = document.createElement("span");
+      metaSpan.className = "lot-row__meta";
+      metaSpan.textContent = `${lot.areaHa} ha ${lot.geometryType}`;
+
+      const stateSpan = document.createElement("span");
       if (lot.revoked) {
-        badge.className = "badge badge--red";
-        badge.textContent = "REVOKED";
+        stateSpan.className = "lot-row__state lot-row__state--solid";
+        stateSpan.textContent = "REVOKED";
       } else if (lot.released) {
-        badge.className = "badge badge--pine";
-        badge.textContent = "RELEASED";
+        stateSpan.className = "lot-row__state";
+        stateSpan.textContent = "Released";
       } else if (!lot.hasEstdb) {
-        badge.className = "badge badge--red";
-        badge.textContent = "NO e-STDB";
+        stateSpan.className = "lot-row__state lot-row__state--solid";
+        stateSpan.textContent = "NO e-STDB";
       } else {
-        badge.className = "badge badge--amber";
-        badge.textContent = "SEALED";
+        stateSpan.className = "lot-row__state";
+        stateSpan.textContent = "Sealed";
       }
-      top.append(idSpan, badge);
 
-      const nameEl = document.createElement("div");
-      nameEl.className = "lot-row__name";
-      nameEl.textContent = lot.title.replace(/\s+Lot\s+[A-Z0-9-]+$/i, "");
-
-      const sub = document.createElement("div");
-      sub.className = "lot-row__meta";
-      sub.textContent = `${lot.areaHa} ha · ${lot.geometryType} · ${lot.region.split(",")[0]}`;
-
-      body.append(top, nameEl, sub);
-      lead.append(iconWrap, body);
-      btn.appendChild(lead);
+      btn.append(idSpan, nameSpan, metaSpan, stateSpan);
 
       btn.addEventListener("click", async () => {
         activeLotId = lot.lotId;
@@ -111,34 +93,31 @@ async function initCoopPage() {
   }
 
   async function runLocalScreen() {
-    if (receiptPre) receiptPre.textContent = `Screening ${activeLotId} inside local Co-op browser RAM…`;
+    if (receiptPre) receiptPre.textContent = `Screening ${activeLotId} in local Co-op RAM…`;
     const res = await coopVault.screenPlotPredicate({ lotId: activeLotId });
     const cached = coopVault.lastScreenings.get(activeLotId);
 
     if (!res.ok && res.code === "REVOKED") {
-      setBadge(statusBadge, "REVOKED — DO NOT QUERY", "red");
-      if (statCustody) { statCustody.textContent = "Revoked"; statCustody.className = "stat-cushion__val stat-cushion__val--red"; }
+      setBadge(statusBadge, "REVOKED", "red");
+      if (statCustody) statCustody.textContent = "Revoked";
     } else if (!res.ok) {
       setBadge(statusBadge, res.code || "NO_AGREEMENT", "red");
-      if (statCustody) { statCustody.textContent = "Halted"; statCustody.className = "stat-cushion__val stat-cushion__val--red"; }
+      if (statCustody) statCustody.textContent = "Halted";
     } else if (res.canopyBaseline2020?.flagged) {
-      setBadge(statusBadge, `2020 Canopy Flag (${res.canopyBaseline2020.canopyOverlapPct}%) · e-STDB Ready`, "amber");
-      if (statCustody) { statCustody.textContent = "Sealed"; statCustody.className = "stat-cushion__val stat-cushion__val--pine"; }
+      setBadge(statusBadge, `2020 Canopy Flag (${res.canopyBaseline2020.canopyOverlapPct}%) · e-STDB ready`, "amber");
+      if (statCustody) statCustody.textContent = "Sealed";
     } else {
-      setBadge(statusBadge, "2020 Canopy Clear (Non-Binding Baseline)", "pine");
-      if (statCustody) { statCustody.textContent = "Sealed"; statCustody.className = "stat-cushion__val stat-cushion__val--pine"; }
+      setBadge(statusBadge, "2020 Canopy Clear (non-binding)", "pine");
+      if (statCustody) statCustody.textContent = "Sealed";
     }
 
     if (res.canopyBaseline2020) {
-      if (statCanopy) {
-        statCanopy.textContent = `${res.canopyBaseline2020.canopyOverlapPct}%`;
-        statCanopy.className = `stat-cushion__val stat-cushion__val--${res.canopyBaseline2020.flagged ? "amber" : "pine"}`;
-      }
+      if (statCanopy) statCanopy.textContent = `${res.canopyBaseline2020.canopyOverlapPct}%`;
       if (statPixels) {
         statPixels.textContent = `${res.canopyBaseline2020.canopyPixels}/${res.canopyBaseline2020.totalPixels} px (10m JRC)`;
       }
     } else {
-      if (statCanopy) { statCanopy.textContent = "Blocked"; statCanopy.className = "stat-cushion__val stat-cushion__val--red"; }
+      if (statCanopy) statCanopy.textContent = "Blocked";
       if (statPixels) statPixels.textContent = res.code || "Access halted";
     }
 
@@ -146,12 +125,10 @@ async function initCoopPage() {
     if (statEstdb && statEstdbSub) {
       if (lotMeta?.estdbRef) {
         statEstdb.textContent = "Attached";
-        statEstdb.className = "stat-cushion__val stat-cushion__val--pine";
         statEstdbSub.textContent = lotMeta.estdbRef;
       } else {
         statEstdb.textContent = "Missing";
-        statEstdb.className = "stat-cushion__val stat-cushion__val--red";
-        statEstdbSub.textContent = "Required to rebut canopy flag";
+        statEstdbSub.textContent = "Required for canopy rebuttal";
       }
     }
 
@@ -182,7 +159,6 @@ async function initCoopPage() {
     }
   }
 
-  // Native irreversible confirmation modal helper for manual Co-op Admin buttons
   async function confirmNativeDialog(title, sentence, confirmLabel) {
     return new Promise((resolve) => {
       const dialog = document.createElement("dialog");
@@ -191,20 +167,23 @@ async function initCoopPage() {
       h.textContent = title;
       const p = document.createElement("p");
       p.textContent = sentence;
+      const actions = document.createElement("div");
+      actions.className = "btn-row";
       const okBtn = document.createElement("button");
       okBtn.className = "btn btn--primary";
       okBtn.textContent = confirmLabel;
       okBtn.addEventListener("click", () => dialog.close("confirm"));
       const cancelBtn = document.createElement("button");
       cancelBtn.className = "btn";
-      cancelBtn.textContent = "Cancel (Keep Sealed)";
+      cancelBtn.textContent = "Cancel";
       cancelBtn.addEventListener("click", () => dialog.close("decline"));
+      actions.append(okBtn, cancelBtn);
       dialog.addEventListener("close", () => {
         const accepted = dialog.returnValue === "confirm";
         dialog.remove();
         resolve(accepted);
       });
-      dialog.append(h, p, okBtn, cancelBtn);
+      dialog.append(h, p, actions);
       document.body.appendChild(dialog);
       dialog.showModal();
     });
@@ -254,7 +233,7 @@ async function initCoopPage() {
       expectedVersion: coopVault.version,
     });
     if (receiptPre) receiptPre.textContent = JSON.stringify(receipt, null, 2);
-    setBadge(statusBadge, "NO_AGREEMENT (REJECTED)", "red");
+    setBadge(statusBadge, "NO_AGREEMENT", "red");
     if (window.parent && window.parent !== window) {
       window.parent.postMessage({ type: "patok:coop-decision", receipt }, "*");
     }
@@ -263,8 +242,8 @@ async function initCoopPage() {
 
   document.getElementById("btn-coop-revoke")?.addEventListener("click", async () => {
     const ok = await confirmNativeDialog(
-      `Revoke all buyer access for ${activeLotId}?`,
-      `This signs a custodian revocation token flipping ${activeLotId} to REVOKED — do not query across origins.`,
+      `Revoke buyer access for ${activeLotId}?`,
+      `This signs a revocation token flipping ${activeLotId} to REVOKED across origins.`,
       "Revoke Access Now"
     );
     if (!ok) return;
@@ -287,8 +266,8 @@ async function initCoopPage() {
     try {
       await navigator.clipboard.writeText(jsonText);
       const btn = document.getElementById("btn-copy-card");
-      if (btn) btn.textContent = "Copied Portable JSON Card!";
-      setTimeout(() => { if (btn) btn.textContent = "Copy Portable Non-DNS Card"; }, 1800);
+      if (btn) btn.textContent = "Copied";
+      setTimeout(() => { if (btn) btn.textContent = "Copy JSON"; }, 1800);
     } catch { /* ignore clipboard denial */ }
   });
 

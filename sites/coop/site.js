@@ -36,8 +36,8 @@ export class AssistantMount {
 
       if (status) {
         status.textContent = booted.engine.mockLLM
-          ? "Preview Mode (Deterministic Script — No Key Needed). Add any BYOK key below to run a real LLM directly from your browser."
-          : "Co-op Steward connected directly to your browser BYOK provider.";
+          ? "Local preview active. Add any BYOK key below for live models."
+          : "Connected directly to your browser BYOK provider.";
       }
       const first = document.querySelector("#ns-msgs .ns-msg.bot");
       if (first) first.textContent = AssistantMount.GREETING;
