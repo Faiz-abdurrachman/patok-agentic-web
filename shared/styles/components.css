@@ -283,8 +283,9 @@
 }
 
 .section-intro {
-  max-width: 640px;
-  margin-bottom: var(--space-6);
+  max-width: 720px;
+  margin: 0 auto var(--space-7);
+  text-align: center;
 }
 
 .section-intro--center {
@@ -296,51 +297,56 @@
 .section-heading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(24px, 2.8vw, 34px);
+  font-size: clamp(26px, 3.2vw, 38px);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
-  color: var(--color-forest);
+  color: var(--color-ink);
+}
+
+.section-heading__fade {
+  color: var(--color-ink-fade);
+  font-weight: 700;
 }
 
 .section-lead {
-  margin: var(--space-2) 0 0;
+  margin: var(--space-3) auto 0;
+  max-width: 54ch;
   font-size: 15px;
   color: var(--color-ink-secondary);
   line-height: 1.6;
 }
 
 /* ==========================================================================
-   SUBPAGE HEADER (CO-OP / FOREST / PLAYGROUND)
+   SUBPAGE HEADER (CO-OP / FOREST / PLAYGROUND: UNIFIED EDITORIAL RHYTHM)
    ========================================================================== */
 .subpage-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-4) var(--space-7);
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
   padding: var(--space-8) 0 var(--space-6);
 }
 
 .subpage-header__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(28px, 3.2vw, 38px);
+  font-size: clamp(28px, 3.6vw, 42px);
   font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 1.1;
-  color: var(--color-forest);
+  line-height: 1.12;
+  color: var(--color-ink);
 }
 
 .subpage-header__sub {
-  margin: var(--space-2) 0 0;
-  font-size: 15px;
+  margin: var(--space-3) auto 0;
+  font-size: 15.5px;
   color: var(--color-ink-secondary);
-  max-width: 58ch;
+  max-width: 54ch;
+  line-height: 1.6;
 }
 
 /* ==========================================================================
-   SECTION 3A: SPACIOUS LOT CARDS & FULL-WIDTH SCREENING STAGE
+   SECTION 3A: BOTANICAL LOT MENU CARDS & SCALLOPED CANOPY SHOWCASE STAGE
    ========================================================================== */
 .lot-grid {
   display: grid;
@@ -350,6 +356,7 @@
 }
 
 .lot-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -359,15 +366,18 @@
   min-width: 0;
   padding: var(--space-5) var(--space-4);
   border-radius: var(--radius-lg);
-  border: 1.5px solid var(--color-border);
-  background: var(--color-surface);
+  border: 1.5px solid rgba(22, 58, 42, 0.16);
+  background: var(--color-glass-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  transition: transform 180ms var(--ease-ui), border-color 160ms ease, box-shadow 180ms ease, background-color 160ms ease;
+  overflow: hidden;
+  transition: transform 200ms var(--ease-ui), border-color 160ms ease, box-shadow 200ms ease, background-color 160ms ease;
 }
 
 .lot-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: var(--color-forest);
   box-shadow: var(--shadow-card-hover);
 }
@@ -376,7 +386,7 @@
   border-color: var(--color-forest);
   border-width: 2px;
   background: linear-gradient(180deg, #FFFFFF 0%, var(--color-sage-wash) 100%);
-  box-shadow: var(--shadow-card-hover);
+  box-shadow: inset 0 4px 0 var(--color-forest), var(--shadow-card-hover);
 }
 
 .lot-card__head {
@@ -412,16 +422,16 @@
 
 .lot-card__name {
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 700;
   color: var(--color-ink);
   line-height: 1.3;
 }
 
 .lot-card__state {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
   color: var(--color-leaf);
   margin-top: auto;
 }
@@ -433,24 +443,74 @@
   border-radius: var(--radius-pill);
 }
 
-/* Full-Width Frosted Liquid Glass Stage (Zero cramped sidebar!) */
+/* Signature Canopy Green Scalloped Showcase Frame (Unifies Sec 3, Sec 4 & Subpages) */
+.canopy-card,
 .glass-stage {
-  background: var(--color-glass);
+  background: var(--color-glass-strong);
   backdrop-filter: var(--blur-glass);
   -webkit-backdrop-filter: var(--blur-glass);
-  border: 1px solid var(--color-glass-rim);
+  border: 1.5px solid rgba(22, 58, 42, 0.14);
   box-shadow: var(--shadow-glass);
   border-radius: var(--radius-xl);
-  padding: var(--space-7);
+  overflow: hidden;
+  padding: 0;
 }
 
-.stage-top {
+.canopy-card__head {
+  background: var(--color-forest);
+  color: var(--color-surface);
+  padding: var(--space-4) var(--space-7);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
-  margin-bottom: var(--space-6);
+  gap: var(--space-3) var(--space-5);
+}
+
+.canopy-card__title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-surface);
+}
+
+.canopy-card__status {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-sage-wash);
+}
+
+.canopy-card__head .status-pill,
+.canopy-card__head .status-pill--pine,
+.canopy-card__head .status-pill--amber,
+.canopy-card__head .badge,
+.canopy-card__head .badge--pine,
+.canopy-card__head .badge--amber {
+  color: var(--color-sage-wash);
+}
+
+.canopy-card__head .status-pill--red,
+.canopy-card__head .badge--red {
+  color: var(--color-surface);
+  background: var(--color-clay);
+}
+
+.wave-scallop--card {
+  display: block;
+  width: 100%;
+  height: 15px;
+  margin-top: -1px;
+}
+
+.canopy-card__body {
+  padding: var(--space-6) var(--space-7) var(--space-7);
 }
 
 .subtab-bar {
@@ -459,14 +519,16 @@
   gap: var(--space-1);
   padding: 4px;
   border-radius: var(--radius-pill);
-  background: var(--color-surface-recessed);
-  border: 1px solid var(--color-border);
+  background: rgba(253, 252, 249, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .subtab-btn {
   border: none;
   background: transparent;
-  color: var(--color-ink-secondary);
+  color: rgba(246, 244, 238, 0.88);
   font-family: var(--font-display);
   font-size: 13px;
   font-weight: 700;
@@ -477,12 +539,14 @@
 }
 
 .subtab-btn:hover {
-  color: var(--color-forest);
+  color: var(--color-surface);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .subtab-btn[aria-selected="true"] {
-  background: var(--color-forest);
-  color: var(--color-surface);
+  background: var(--color-surface);
+  color: var(--color-forest);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.28);
 }
 
 /* Spacious Balanced Map + Insights Split */
@@ -876,20 +940,23 @@
 }
 
 /* ==========================================================================
-   SECTION 3B: SPACIOUS CENTERED LIVE AGENT CONSOLE (ALWAYS DOM-VISIBLE)
+   SECTION 3B: SCALLOPED CANOPY AGENT CONSOLE (ALWAYS DOM-VISIBLE)
    ========================================================================== */
 .agent-console {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background: var(--color-glass-strong);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border: 1.5px solid rgba(22, 58, 42, 0.14);
   border-radius: var(--radius-xl);
-  padding: var(--space-7);
+  overflow: hidden;
+  padding: 0;
   box-shadow: var(--shadow-glass);
 }
 
 #agent-app {
-  --ns-bg: var(--color-surface);
+  --ns-bg: transparent;
   --ns-surface: var(--color-canvas);
-  --ns-border: var(--color-border);
+  --ns-border: rgba(22, 58, 42, 0.14);
   --ns-ink: var(--color-ink);
   --ns-accent: var(--color-forest);
   --ns-msgbg: var(--color-sage-wash);
@@ -898,8 +965,8 @@
 
 #agent-app .assistant-panels {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
-  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1.38fr) minmax(248px, 0.62fr);
+  gap: var(--space-5);
   margin-top: var(--space-3);
 }
 
@@ -910,9 +977,9 @@
 
 #agent-app .ns-chat {
   height: 380px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-  background: var(--color-canvas);
+  border-radius: var(--radius-lg);
+  border: 1.5px solid rgba(22, 58, 42, 0.13);
+  background: #FAF8F2;
   box-shadow: none;
 }
 
@@ -938,29 +1005,30 @@
 #agent-app .ns-badge,
 #agent-app .ns-mock-badge {
   border-radius: var(--radius-pill) !important;
-  border: 1px solid var(--color-border) !important;
+  border: 1px solid rgba(22, 58, 42, 0.18) !important;
   background: var(--color-sage-wash) !important;
   color: var(--color-forest) !important;
-  font-family: var(--font-mono) !important;
-  font-size: 11px !important;
+  font-family: var(--font-display) !important;
+  font-size: 11.5px !important;
   font-weight: 700 !important;
 }
 
 #agent-app .ns-anode {
-  border-radius: var(--radius-sm) !important;
-  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+  border: 1.5px solid rgba(22, 58, 42, 0.14) !important;
   background: var(--color-surface) !important;
   box-shadow: none !important;
 }
 
 #agent-app .ns-msg {
-  border-radius: var(--radius-sm);
+  border-radius: 14px;
 }
 
-#agent-app .ns-msg.assistant {
-  background: var(--color-surface);
+#agent-app .ns-msg.assistant,
+#agent-app .ns-msg.bot {
+  background: var(--color-sage-wash);
   color: var(--color-ink);
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(22, 58, 42, 0.12);
 }
 
 #agent-app .ns-msg.user {
@@ -971,14 +1039,17 @@
 #agent-app .ns-input-row input,
 #agent-app .ns-input-row textarea {
   border-radius: var(--radius-pill);
-  border: 1.5px solid var(--color-border);
+  border: 1.5px solid rgba(22, 58, 42, 0.18);
   background: var(--color-surface);
   color: var(--color-ink);
+  padding-left: 16px;
 }
 
 #agent-app .ns-input-row button,
 #agent-app button {
   border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-weight: 700;
 }
 
 #agent-app .ns-input-row button[type="submit"],
@@ -990,9 +1061,9 @@
 
 #agent-app [data-ns-slot="agents"] .ns-agents,
 #agent-app [data-ns-slot="settings"] {
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-  background: var(--color-canvas);
+  border-radius: var(--radius-lg);
+  border: 1.5px solid rgba(22, 58, 42, 0.13);
+  background: #FAF8F2;
 }
 
 dialog.assistant-review {
@@ -1171,10 +1242,16 @@ dialog.assistant-review p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-3);
   }
+  .canopy-card,
   .glass-stage,
   .agent-console {
-    padding: var(--space-5);
     border-radius: var(--radius-lg);
+  }
+  .canopy-card__head {
+    padding: var(--space-4) var(--space-5);
+  }
+  .canopy-card__body {
+    padding: var(--space-5);
   }
   .subtab-bar {
     width: 100%;
