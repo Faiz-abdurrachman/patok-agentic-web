@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>plot-predicate-js: Open Agentic Web Browser Library</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163A2A'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='9.5' fill='none' stroke='%23F6F4EE' stroke-width='2' transform='rotate(-26 16 16)'/%3E%3Cpath d='M12.2 9.4c1.6 3.2 4.8 4.4 3.6 6.6-1.2 2.2 1.8 3.4 3.6 5.6' fill='none' stroke='%23E4F1E8' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="../../shared/patok-theme.css?v=14">
+    <link rel="stylesheet" href="../../shared/patok-theme.css?v=15">
     <script type="module" src="./playground.js?v=11"></script>
   </head>
   <body>
@@ -46,7 +46,7 @@
       <div class="playground-grid">
         <div class="glass-stage canopy-card">
           <div class="canopy-card__head">
-            <h2 class="canopy-card__title">Interactive Validators &amp; Guards</h2>
+            <h2 class="canopy-card__title">Geometry &amp; Probing Guards</h2>
             <span id="pg-eudr-badge" class="status-pill">Ready</span>
           </div>
 
@@ -79,27 +79,12 @@
               <button type="button" id="btn-run-probe" class="btn btn--primary">Run 10-Step Attack</button>
             </div>
             <pre id="pg-probe-out" class="mono-box">Click Run 10-Step Attack…</pre>
-
-            <div class="stage-divider"></div>
-
-            <div id="tool-lint" class="panel-head">
-              <h3 class="panel-head__title">3. 140-Char Consent &amp; #445 Schema Linter</h3>
-              <span id="pg-oaw-badge" class="status-pill">Ready</span>
-            </div>
-            <div class="action-row action-row--flush">
-              <input id="pg-consent-input" class="input-field input-field--grow" type="text" value="Screen KPG-04 (G0.05_2202_-153) | Expires:48h | Trade-off:Shade-Coffee+e-STDB" aria-label="Partner request text">
-              <button type="button" id="btn-lint-oaw" class="btn btn--primary">Lint</button>
-              <button type="button" id="btn-schema-bad" class="btn btn--danger">Load #445 Violation</button>
-              <button type="button" id="btn-schema-ok" class="btn">Clean Schema</button>
-            </div>
-            <textarea id="pg-schema-input" class="input-field input-field--full stack-gap" rows="5" aria-label="Tool inputSchema JSON"></textarea>
-            <pre id="pg-oaw-out" class="mono-box">Click Lint…</pre>
           </div>
         </div>
 
         <div class="agent-console canopy-card">
           <div class="canopy-card__head">
-            <h2 class="canopy-card__title">4. Portable QR &amp; ESM</h2>
+            <h2 class="canopy-card__title">Consent Linter, QR &amp; ESM</h2>
             <button type="button" id="btn-build-card" class="btn btn--hero-cream">Generate QR</button>
           </div>
 
@@ -108,6 +93,24 @@
           </svg>
 
           <div class="canopy-card__body">
+            <div id="tool-lint" class="panel-head">
+              <h3 class="panel-head__title">3. 140-Char Consent &amp; #445 Schema Linter</h3>
+              <span id="pg-oaw-badge" class="status-pill">Ready</span>
+            </div>
+            <input id="pg-consent-input" class="input-field input-field--full" type="text" value="Screen KPG-04 (G0.05_2202_-153) | Expires:48h | Trade-off:Shade-Coffee+e-STDB" aria-label="Partner request text">
+            <div class="action-row stack-gap">
+              <button type="button" id="btn-lint-oaw" class="btn btn--primary">Lint</button>
+              <button type="button" id="btn-schema-bad" class="btn btn--danger">Load #445 Violation</button>
+              <button type="button" id="btn-schema-ok" class="btn">Clean Schema</button>
+            </div>
+            <textarea id="pg-schema-input" class="input-field input-field--full stack-gap" rows="5" aria-label="Tool inputSchema JSON"></textarea>
+            <pre id="pg-oaw-out" class="mono-box">Click Lint…</pre>
+
+            <div class="stage-divider"></div>
+
+            <div id="tool-qr" class="panel-head">
+              <h3 class="panel-head__title">4. Portable Non-DNS QR &amp; ESM</h3>
+            </div>
             <div class="action-row action-row--flush">
               <input id="pg-card-lot" class="input-field input-field--compact" type="text" value="KPG-04" aria-label="Lot ID">
               <input id="pg-card-issuer" class="input-field input-field--grow" type="text" value="Koperasi Kopi Menoreh Lestari" aria-label="Issuer label">
@@ -123,7 +126,7 @@
             <div class="panel-head">
               <h3 class="panel-head__title">Drop-In ESM Usage</h3>
             </div>
-            <pre id="pg-snippet" class="mono-box mono-box--tall">import {
+            <pre id="pg-snippet" class="mono-box">import {
   validateEudrGeoJson,
   AntiBisectionGuard,
   enforceConsentCard140,

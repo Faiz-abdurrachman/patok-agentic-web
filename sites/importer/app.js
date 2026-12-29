@@ -298,11 +298,15 @@ async function initImporterPage() {
     }
 
     if (screenOut) screenOut.textContent = JSON.stringify(res, null, 2);
-    if (cardInputEl && res.portableCard) {
-      cardInputEl.value = JSON.stringify(res.portableCard, null, 2);
+    if (cardInputEl) {
+      cardInputEl.value = res.portableCard ? JSON.stringify(res.portableCard, null, 2) : "";
+      cardInputEl.placeholder = "Select KPG-04 or NGL-11, or paste any urn:air portable card JSON here…";
     }
     if (cardQrEl) {
       renderPortableCardQr(cardQrEl, res.portableCard || null);
+    }
+    if (cardVerifyOut && !res.portableCard) {
+      cardVerifyOut.hidden = true;
     }
   }
 
@@ -340,6 +344,10 @@ async function initImporterPage() {
   document.getElementById("btn-verify-card")?.addEventListener("click", async () => {
     if (!cardInputEl || !cardVerifyOut) return;
     cardVerifyOut.hidden = false;
+    if (!cardInputEl.value.trim()) {
+      cardVerifyOut.textContent = "No portable card loaded for this revoked or blocked lot. Select KPG-04 or NGL-11, or paste a portable card JSON above.";
+      return;
+    }
     cardVerifyOut.textContent = "Verifying RFC 8785 SHA-256 and revocations…";
     try {
       const parsed = JSON.parse(cardInputEl.value);

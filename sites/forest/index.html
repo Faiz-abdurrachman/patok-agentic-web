@@ -6,7 +6,7 @@
     <title>Patok Forest: EU JRC GFC2020 V4 Reference Node</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163A2A'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='9.5' fill='none' stroke='%23F6F4EE' stroke-width='2' transform='rotate(-26 16 16)'/%3E%3Cpath d='M12.2 9.4c1.6 3.2 4.8 4.4 3.6 6.6-1.2 2.2 1.8 3.4 3.6 5.6' fill='none' stroke='%23E4F1E8' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="./assistant.css">
-    <link rel="stylesheet" href="./shared/patok-theme.css?v=14">
+    <link rel="stylesheet" href="./shared/patok-theme.css?v=15">
     <script type="module" src="./app.js?v=11"></script>
     <script type="module" src="./site.js?v=11"></script>
   </head>
@@ -58,7 +58,7 @@
           </svg>
 
           <div class="canopy-card__body">
-            <div class="metric-list metric-list--4">
+            <div class="metric-list metric-list--4 metric-list--spaced">
               <div class="metric-item">
                 <div class="metric-item__label">Primary Paper</div>
                 <div class="metric-item__val metric-item__val--sm">Bourgoin et al., ESSD 2026</div>
@@ -77,8 +77,6 @@
               </div>
             </div>
 
-            <div class="stage-divider"></div>
-
             <div class="panel-head">
               <h2 class="panel-head__title">5 km Cell Byte-Range Lookup</h2>
             </div>
@@ -91,7 +89,7 @@
               <button type="button" id="btn-resolve-pointer" class="btn btn--primary">Resolve Pointer</button>
               <button type="button" id="btn-toggle-revoke" class="btn btn--danger">Simulate Revocation</button>
             </div>
-            <pre id="pointer-output" class="mono-box">Loading pointer…</pre>
+            <pre id="pointer-output" class="mono-box mono-box--tall">Loading pointer…</pre>
           </div>
         </div>
       </section>
