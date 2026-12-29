@@ -4,8 +4,9 @@
  */
 
 import { coopVault } from "./coop-vault.js";
-import { renderSurveyPlate } from "./shared/svg-plot-viewer.js";
+import { renderSurveyPlate } from "./shared/svg-plot-viewer.js?v=4";
 import { renderPortableCardQr } from "./shared/qr-svg.js";
+import { createCommodityIcon } from "./shared/coffee-icons.js";
 import { PatokBudgetGuard, installSessionCleanupFix } from "./shared/patok-budget-guard.js";
 
 export const budgetGuard = new PatokBudgetGuard({ softWarnUsd: 0.05, hardCapUsd: 0.10 });
@@ -35,6 +36,11 @@ async function initCoopPage() {
   const cardPre = document.getElementById("coop-portable-card");
   const statusBadge = document.getElementById("coop-status-badge");
   const versionPill = document.getElementById("coop-version-pill");
+  const statCustody = document.getElementById("coop-stat-custody");
+  const statCanopy = document.getElementById("coop-stat-canopy");
+  const statPixels = document.getElementById("coop-stat-pixels");
+  const statEstdb = document.getElementById("coop-stat-estdb");
+  const statEstdbSub = document.getElementById("coop-stat-estdb-sub");
 
   async function renderCatalog() {
     const cat = await coopVault.getCatalog();
@@ -48,16 +54,23 @@ async function initCoopPage() {
       btn.className = "lot-row";
       btn.setAttribute("aria-current", lot.lotId === activeLotId ? "true" : "false");
 
-      const left = document.createElement("div");
+      const lead = document.createElement("div");
+      lead.className = "lot-row__lead";
+
+      const isCacao = /cacao/i.test(lot.title);
+      const iconKind = lot.revoked ? "revoked" : (!lot.hasEstdb ? "warning" : (isCacao ? "cacao" : "coffee"));
+      const iconWrap = document.createElement("span");
+      iconWrap.className = `lot-row__icon-wrap${iconKind !== "coffee" ? ` lot-row__icon-wrap--${iconKind === "warning" ? "warn" : iconKind}` : ""}`;
+      iconWrap.appendChild(createCommodityIcon(iconKind));
+
+      const body = document.createElement("div");
+      body.className = "lot-row__body";
+
+      const top = document.createElement("div");
+      top.className = "lot-row__top";
       const idSpan = document.createElement("span");
       idSpan.className = "lot-row__id";
       idSpan.textContent = lot.lotId;
-      const titleSpan = document.createElement("span");
-      titleSpan.textContent = `${lot.title} (${lot.areaHa} ha · ${lot.geometryType})`;
-      const sub = document.createElement("div");
-      sub.className = "lot-row__meta";
-      sub.textContent = `${lot.region} · Cell ${lot.coarseCellId}`;
-      left.append(idSpan, titleSpan, sub);
 
       const badge = document.createElement("span");
       if (lot.revoked) {
@@ -65,16 +78,28 @@ async function initCoopPage() {
         badge.textContent = "REVOKED";
       } else if (lot.released) {
         badge.className = "badge badge--pine";
-        badge.textContent = "ART. 9 RELEASED";
+        badge.textContent = "RELEASED";
       } else if (!lot.hasEstdb) {
         badge.className = "badge badge--red";
         badge.textContent = "NO e-STDB";
       } else {
         badge.className = "badge badge--amber";
-        badge.textContent = "SEALED IN sly_data";
+        badge.textContent = "SEALED";
       }
+      top.append(idSpan, badge);
 
-      btn.append(left, badge);
+      const nameEl = document.createElement("div");
+      nameEl.className = "lot-row__name";
+      nameEl.textContent = lot.title.replace(/\s+Lot\s+[A-Z0-9-]+$/i, "");
+
+      const sub = document.createElement("div");
+      sub.className = "lot-row__meta";
+      sub.textContent = `${lot.areaHa} ha · ${lot.geometryType} · ${lot.region.split(",")[0]}`;
+
+      body.append(top, nameEl, sub);
+      lead.append(iconWrap, body);
+      btn.appendChild(lead);
+
       btn.addEventListener("click", async () => {
         activeLotId = lot.lotId;
         activeProbeSteps = [];
@@ -92,12 +117,42 @@ async function initCoopPage() {
 
     if (!res.ok && res.code === "REVOKED") {
       setBadge(statusBadge, "REVOKED — DO NOT QUERY", "red");
+      if (statCustody) { statCustody.textContent = "Revoked"; statCustody.className = "stat-cushion__val stat-cushion__val--red"; }
     } else if (!res.ok) {
       setBadge(statusBadge, res.code || "NO_AGREEMENT", "red");
+      if (statCustody) { statCustody.textContent = "Halted"; statCustody.className = "stat-cushion__val stat-cushion__val--red"; }
     } else if (res.canopyBaseline2020?.flagged) {
       setBadge(statusBadge, `2020 Canopy Flag (${res.canopyBaseline2020.canopyOverlapPct}%) · e-STDB Ready`, "amber");
+      if (statCustody) { statCustody.textContent = "Sealed"; statCustody.className = "stat-cushion__val stat-cushion__val--pine"; }
     } else {
       setBadge(statusBadge, "2020 Canopy Clear (Non-Binding Baseline)", "pine");
+      if (statCustody) { statCustody.textContent = "Sealed"; statCustody.className = "stat-cushion__val stat-cushion__val--pine"; }
+    }
+
+    if (res.canopyBaseline2020) {
+      if (statCanopy) {
+        statCanopy.textContent = `${res.canopyBaseline2020.canopyOverlapPct}%`;
+        statCanopy.className = `stat-cushion__val stat-cushion__val--${res.canopyBaseline2020.flagged ? "amber" : "pine"}`;
+      }
+      if (statPixels) {
+        statPixels.textContent = `${res.canopyBaseline2020.canopyPixels}/${res.canopyBaseline2020.totalPixels} px (10m JRC)`;
+      }
+    } else {
+      if (statCanopy) { statCanopy.textContent = "Blocked"; statCanopy.className = "stat-cushion__val stat-cushion__val--red"; }
+      if (statPixels) statPixels.textContent = res.code || "Access halted";
+    }
+
+    const lotMeta = coopVault.spec?.lots[activeLotId];
+    if (statEstdb && statEstdbSub) {
+      if (lotMeta?.estdbRef) {
+        statEstdb.textContent = "Attached";
+        statEstdb.className = "stat-cushion__val stat-cushion__val--pine";
+        statEstdbSub.textContent = lotMeta.estdbRef;
+      } else {
+        statEstdb.textContent = "Missing";
+        statEstdb.className = "stat-cushion__val stat-cushion__val--red";
+        statEstdbSub.textContent = "Required to rebut canopy flag";
+      }
     }
 
     if (svgContainer) {
