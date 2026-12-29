@@ -3,135 +3,115 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>plot-predicate-js — Reusable Open Agentic Web Community Library Playground</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233E271A'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='9.5' fill='none' stroke='%23FAF4EB' stroke-width='2' transform='rotate(-26 16 16)'/%3E%3Cpath d='M12.2 9.4c1.6 3.2 4.8 4.4 3.6 6.6-1.2 2.2 1.8 3.4 3.6 5.6' fill='none' stroke='%23D99B52' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="../../shared/patok-theme.css?v=6">
+    <title>plot-predicate-js: Open Agentic Web Browser Library</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231F1510'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='9.5' fill='none' stroke='%23F5F2EC' stroke-width='2' transform='rotate(-26 16 16)'/%3E%3Cpath d='M12.2 9.4c1.6 3.2 4.8 4.4 3.6 6.6-1.2 2.2 1.8 3.4 3.6 5.6' fill='none' stroke='%23F5F2EC' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../shared/patok-theme.css?v=8">
     <script type="module" src="./playground.js"></script>
   </head>
   <body>
     <header class="origin-bar">
-      <div class="origin-bar__group">
-        <span class="brand-mark">
-          <span class="brand-mark__badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <ellipse cx="12" cy="12" rx="5.8" ry="8.4" transform="rotate(-26 12 12)"/>
-              <path d="M8.8 6.4c1.4 2.8 4.2 4 3.2 5.8-1 1.8 1.5 3.1 3.1 5"/>
-            </svg>
-          </span>
-          plot-predicate-js
-        </span>
-        <span class="origin-pill origin-pill--pine">MIT · 0 Dependencies</span>
-        <span class="origin-pill">Browser ESM &amp; Node &ge;20</span>
-      </div>
-      <div class="origin-bar__group">
-        <a href="../../" class="origin-link">&larr; Back to Patok Desk</a>
-        <a href="../../agent-manifest.json" class="origin-link">Manifest</a>
+      <div class="origin-bar__inner">
+        <div class="origin-bar__group">
+          <a href="../../" class="brand-mark">
+            <span class="brand-mark__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <ellipse cx="12" cy="12" rx="5.5" ry="8.2" transform="rotate(-26 12 12)"/>
+                <path d="M9 6.6c1.4 2.7 4 3.8 3 5.6-1 1.7 1.4 3 3 4.8"/>
+              </svg>
+            </span>
+            plot-predicate-js
+          </a>
+          <span class="origin-host">MIT · 0 dependencies · Browser ESM</span>
+        </div>
+        <nav class="origin-bar__group" aria-label="Playground links">
+          <a href="../../" class="origin-link">Patok Desk</a>
+          <a href="../../agent-manifest.json" class="origin-link">Manifest</a>
+        </nav>
       </div>
     </header>
 
     <main class="shell">
       <section class="masthead">
-        <svg class="hero-ornament" viewBox="0 0 320 200" fill="none" aria-hidden="true">
-          <path d="M24 185c52-42 110-58 175-46 50 9 84-8 118-38" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 5"/>
-          <ellipse cx="268" cy="138" rx="10" ry="14" transform="rotate(-24 268 138)" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M262 128c2.2 4.6 6.6 6.4 5 9.6-1.6 3.2 2.4 5 5 8.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        </svg>
         <div>
-          <p class="masthead__kicker">Open Agentic Web Reusable Community Component · Zero-Server Browser Primitives</p>
-          <h1 class="masthead__title">plot-predicate-js Interactive Playground</h1>
+          <h1 class="masthead__title">plot-predicate-js</h1>
           <p class="masthead__sub">
-            Drop-in MIT ES modules for browser-resident spatial validation, anti-bisection guards, 140-character Consent Card linting, and non-DNS portable QR cards.
+            Zero-dependency MIT browser modules for EUDR geometry checks, anti-bisection guards, 140-char consent linting, and offline QR cards.
           </p>
         </div>
-        <div class="risk-compare">
-          <span class="risk-tag">0 npm runtime dependencies</span>
-          <span class="risk-tag">Strict CSP &amp; Trusted Types</span>
+        <div class="masthead__meta">
+          <span>Runtime deps: <strong>0</strong></span>
+          <span>CSP: <strong>Strict Trusted Types</strong></span>
         </div>
       </section>
 
       <div class="workbench">
-        <div>
-          <section class="panel">
-            <div class="panel__head">
-              <h2 class="panel__title">EUDR Art. 2(28) &amp; 6-Decimal Geometry Validator</h2>
-              <span id="pg-eudr-badge" class="badge badge--pine">READY</span>
+        <div class="workbench__main">
+          <section class="ledger-section">
+            <div class="section-head">
+              <h2 class="section-title">1. EUDR Art. 2(28) Geometry Validator</h2>
+              <span id="pg-eudr-badge" class="status-label">Ready</span>
             </div>
-            <p class="assistant-note">
-              Checks WGS84 [lon, lat], raw &ge;6-decimal precision (preserving trailing zeros), spherical area, and &le;4.0 ha Point vs &gt;4.0 ha Polygon rules.
-            </p>
-            <div class="btn-row">
+            <div class="btn-row" style="margin-top:0;">
               <button type="button" id="btn-run-eudr" class="btn btn--primary">Validate GeoJSON</button>
-              <button type="button" class="btn" data-eudr-preset="point399">3.99 ha Point</button>
-              <button type="button" class="btn" data-eudr-preset="point400">4.00 ha Point</button>
-              <button type="button" class="btn btn--soft-danger" data-eudr-preset="point401">4.01 ha Reject</button>
-              <button type="button" class="btn btn--soft-danger" data-eudr-preset="dec5">5-Dec Reject</button>
-              <button type="button" class="btn btn--soft-danger" data-eudr-preset="swapped">Swapped Reject</button>
+              <button type="button" class="btn" data-eudr-preset="point399">3.99 ha</button>
+              <button type="button" class="btn" data-eudr-preset="point400">4.00 ha</button>
+              <button type="button" class="btn" data-eudr-preset="point401">4.01 ha Reject</button>
+              <button type="button" class="btn" data-eudr-preset="dec5">5-Dec Reject</button>
+              <button type="button" class="btn" data-eudr-preset="swapped">Swapped Reject</button>
             </div>
             <textarea id="pg-eudr-input" class="input-field" rows="5" style="width:100%;margin-top:10px;" aria-label="Raw GeoJSON input"></textarea>
             <pre id="pg-eudr-out" class="mono-box">Click any preset or Validate GeoJSON…</pre>
           </section>
 
-          <section class="panel">
-            <div class="panel__head">
-              <h2 class="panel__title">Anti-Bisection Spatial Probing Guard</h2>
-              <span id="pg-probe-badge" class="badge badge--pine">0 LEAKS</span>
+          <section class="ledger-section">
+            <div class="section-head">
+              <h2 class="section-title">2. Anti-Bisection Probing Guard</h2>
+              <span id="pg-probe-badge" class="status-label">0 leaks</span>
             </div>
-            <p class="assistant-note">
-              Defends private browser predicates against shrinking bounding-box binary search, tripping deterministically on query #3.
-            </p>
-            <div class="btn-row">
-              <button type="button" id="btn-run-probe" class="btn btn--primary">Run 10-Step Binary-Search Attack</button>
+            <div class="btn-row" style="margin-top:0;">
+              <button type="button" id="btn-run-probe" class="btn btn--primary">Run 10-Step Attack</button>
             </div>
-            <pre id="pg-probe-out" class="mono-box">Click Run 10-Step Binary-Search Attack…</pre>
+            <pre id="pg-probe-out" class="mono-box">Click Run 10-Step Attack…</pre>
           </section>
 
-          <section class="panel">
-            <div class="panel__head">
-              <h2 class="panel__title">OAW 140-Char Consent Card &amp; Issue #445 Linter</h2>
-              <span id="pg-oaw-badge" class="badge badge--pine">READY</span>
+          <section class="ledger-section">
+            <div class="section-head">
+              <h2 class="section-title">3. 140-Char Consent &amp; #445 Schema Linter</h2>
+              <span id="pg-oaw-badge" class="status-label">Ready</span>
             </div>
-            <p class="assistant-note">
-              Enforces the 140-character Consent Card window and flags all 17 JSON Schema keywords stripped by upstream sanitizeSchema (Issue #445).
-            </p>
-            <div class="btn-row">
-              <input id="pg-consent-input" class="input-field" type="text" style="flex:1;min-width:220px;" value="Screen KPG-04 (G0.05_2202_-153) | Expires:48h | Trade-off:Shade-Coffee+e-STDB" aria-label="Partner request text">
-              <button type="button" id="btn-lint-oaw" class="btn btn--primary">Lint Request &amp; Schema</button>
-              <button type="button" id="btn-schema-bad" class="btn btn--soft-danger">Load #445 Violation</button>
+            <div class="btn-row" style="margin-top:0;">
+              <input id="pg-consent-input" class="input-field" type="text" style="flex:1;min-width:200px;" value="Screen KPG-04 (G0.05_2202_-153) | Expires:48h | Trade-off:Shade-Coffee+e-STDB" aria-label="Partner request text">
+              <button type="button" id="btn-lint-oaw" class="btn btn--primary">Lint</button>
+              <button type="button" id="btn-schema-bad" class="btn">Load #445 Violation</button>
               <button type="button" id="btn-schema-ok" class="btn">Clean Schema</button>
             </div>
             <textarea id="pg-schema-input" class="input-field" rows="5" style="width:100%;margin-top:10px;" aria-label="Tool inputSchema JSON"></textarea>
-            <pre id="pg-oaw-out" class="mono-box">Click Lint Request &amp; Schema…</pre>
+            <pre id="pg-oaw-out" class="mono-box">Click Lint…</pre>
           </section>
         </div>
 
-        <div>
-          <section class="panel">
-            <div class="panel__head">
-              <h2 class="panel__title">Non-DNS Portable Claim Card + MIT SVG QR</h2>
-              <button type="button" id="btn-build-card" class="btn btn--primary">Generate Card &amp; QR</button>
+        <div class="workbench__side">
+          <section class="ledger-section" style="padding-top:0;">
+            <div class="section-head">
+              <h2 class="section-title">4. Non-DNS Portable QR Card</h2>
+              <button type="button" id="btn-build-card" class="btn btn--primary">Generate QR</button>
             </div>
-            <p class="assistant-note">
-              Emits an RFC 8785 canonical SHA-256 digest (`urn:air:...`), revocation pointer, and offline-scannable SVG QR stamp.
-            </p>
-            <div class="btn-row">
-              <input id="pg-card-lot" class="input-field" type="text" value="KPG-04" style="width:105px;" aria-label="Lot ID">
-              <input id="pg-card-issuer" class="input-field" type="text" value="Koperasi Kopi Menoreh Lestari" style="flex:1;min-width:160px;" aria-label="Issuer label">
+            <div class="btn-row" style="margin-top:0;">
+              <input id="pg-card-lot" class="input-field" type="text" value="KPG-04" style="width:100px;" aria-label="Lot ID">
+              <input id="pg-card-issuer" class="input-field" type="text" value="Koperasi Kopi Menoreh Lestari" style="flex:1;min-width:150px;" aria-label="Issuer label">
             </div>
             <div id="pg-card-qr" style="margin-top:12px;"></div>
             <details class="tech-drawer">
-              <summary>Portable Card Verification Output (JSON)</summary>
-              <pre id="pg-card-out" class="mono-box">Generating portable card…</pre>
+              <summary>Verification JSON</summary>
+              <pre id="pg-card-out" class="mono-box">Generating card…</pre>
             </details>
           </section>
 
-          <section class="panel">
-            <div class="panel__head">
-              <h2 class="panel__title">Drop-In Browser ESM Usage</h2>
-              <span class="badge badge--pine">MIT LICENSE</span>
+          <section class="ledger-section">
+            <div class="section-head">
+              <h2 class="section-title">Drop-In ESM Usage</h2>
+              <span class="section-note">MIT License</span>
             </div>
-            <p class="assistant-note">
-              Copy `packages/plot-predicate-js/src/` into any static Open Agentic Website:
-            </p>
             <pre id="pg-snippet" class="mono-box" style="max-height:360px;">import {
   validateEudrGeoJson,
   AntiBisectionGuard,
@@ -141,18 +121,11 @@
   verifyPortableCard,
 } from "./vendor/plot-predicate-js/index.js";
 
-// 1. Validate raw GeoJSON (&lt;= 4.0 ha Point vs &gt; 4.0 ha Polygon + &gt;= 6 decimals)
 const geomCheck = validateEudrGeoJson(rawGeoJsonString, { declaredAreaHa: 4.59 });
-
-// 2. Block shrinking-box probing attacks on private browser predicates
 const guard = new AntiBisectionGuard({ maxQueriesPerSession: 2, minAreaKm2: 25.0 });
 const decision = guard.checkBboxQuery("buyer::KPG-04", [110.10, -7.70, 110.20, -7.60]);
-
-// 3. Enforce 140-char Consent Card &amp; Issue #445 schema hygiene
 const cardCheck = enforceConsentCard140("Screen KPG-04 | Expires:48h");
 const schemaCheck = lintActionSchema(myTool.inputSchema);
-
-// 4. Emit &amp; verify Non-DNS Portable Claim Card (RFC 8785 SHA-256 + revocation)
 const card = await buildPortableCard({
   slug: "kpg-04",
   lotId: "KPG-04",
@@ -169,8 +142,8 @@ const verified = await verifyPortableCard(card, { revokedLotIds: [] });</pre>
       </div>
 
       <footer class="patok-footer">
-        <span>plot-predicate-js · Reusable Community Library for the Open Agentic Web · MIT License</span>
-        <span>Part of Patok V2.2 · Zero Central Server · 9/9 Automated Unit Tests Passing</span>
+        <span>plot-predicate-js · MIT</span>
+        <span>Part of Patok · 9/9 automated tests passing</span>
       </footer>
     </main>
   </body>

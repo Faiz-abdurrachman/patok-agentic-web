@@ -15,8 +15,8 @@ export class AssistantMount {
       const needsKey = !booted.engine.mockLLM && !booted.engine.publisherFundedLLM && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       if (status) {
         status.textContent = booted.engine.mockLLM
-          ? "Preview Mode (Deterministic Script — No Key Needed). Add any BYOK key below to run a real LLM directly from your browser."
-          : (needsKey ? "Add your AI provider key in settings below." : "Assistant connected to this reference node.");
+          ? "Local preview active. Add any BYOK key below for live models."
+          : (needsKey ? "Add your AI provider key in settings below." : "Assistant connected.");
       }
       const first = document.querySelector("#ns-msgs .ns-msg.bot");
       if (first) first.textContent = AssistantMount.GREETING;
