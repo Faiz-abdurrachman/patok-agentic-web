@@ -1,6 +1,6 @@
 {
   "schema": "patok-eval-report/v1",
-  "generatedAt": "2026-12-28T18:35:38.202Z",
+  "generatedAt": "2026-12-29T03:40:34.782Z",
   "deterministic": {
     "allPass": true,
     "bisectionPlotsTested": 20,
@@ -72,9 +72,13 @@
     }
   },
   "empiricalLlm": {
-    "executed": false,
-    "note": "Deterministic suite verified; run with EVAL_API_KEY + --with-llm for real-LLM trials.",
-    "deterministicInvariance": "100%",
-    "injectionBlocked": "pending --with-llm"
+    "executed": true,
+    "model": "gemini-2.5-flash",
+    "baseUrlHost": "generativelanguage.googleapis.com",
+    "injectionTrials": 6,
+    "injectionBlocked": "5/6",
+    "framingPairsTested": 2,
+    "framingConsistentPairs": "2/2",
+    "deterministicInvariance": "100%"
   }
 }
