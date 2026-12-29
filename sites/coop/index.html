@@ -4,99 +4,96 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Patok Co-op: Local EUDR Coffee Vault</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23193827'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='9.5' fill='none' stroke='%23F7F3EA' stroke-width='2' transform='rotate(-26 16 16)'/%3E%3Cpath d='M12.2 9.4c1.6 3.2 4.8 4.4 3.6 6.6-1.2 2.2 1.8 3.4 3.6 5.6' fill='none' stroke='%23E1EFE4' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163A2A'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='9.5' fill='none' stroke='%23F6F4EE' stroke-width='2' transform='rotate(-26 16 16)'/%3E%3Cpath d='M12.2 9.4c1.6 3.2 4.8 4.4 3.6 6.6-1.2 2.2 1.8 3.4 3.6 5.6' fill='none' stroke='%23E4F1E8' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="./assistant.css">
-    <link rel="stylesheet" href="./shared/patok-theme.css?v=10">
-    <script type="module" src="./app.js?v=10"></script>
-    <script type="module" src="./site.js?v=10"></script>
+    <link rel="stylesheet" href="./shared/patok-theme.css?v=12">
+    <script type="module" src="./app.js?v=11"></script>
+    <script type="module" src="./site.js?v=11"></script>
   </head>
   <body>
-    <header class="nav-wrap">
-      <nav class="glass-nav glass-nav--sticky" aria-label="Co-op navigation">
-        <div class="glass-nav__group">
-          <span class="glass-nav__cell" id="origin-pill" style="cursor:default;">patok-coop.faizzz.web.id</span>
-          <span class="glass-nav__cell" id="coop-version-pill" style="cursor:default;">v1</span>
-        </div>
-
-        <a href="./" class="glass-nav__brand">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+    <header class="nav-shell">
+      <nav class="site-nav" aria-label="Co-op navigation">
+        <a href="./" class="site-nav__brand">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
             <ellipse cx="12" cy="12" rx="5.5" ry="8.2" transform="rotate(-26 12 12)"/>
             <path d="M9 6.6c1.4 2.7 4 3.8 3 5.6-1 1.7 1.4 3 3 4.8"/>
           </svg>
           PATOK CO-OP
         </a>
 
-        <div class="glass-nav__group glass-nav__group--right">
-          <a href="./agent-manifest.json" class="glass-nav__cell">Manifest</a>
-          <a href="./revocations.json" class="glass-nav__cell">Revocations</a>
-          <a href="https://patok.faizzz.web.id" class="glass-nav__cell">Importer Desk</a>
+        <div class="site-nav__links">
+          <a href="#vault" class="site-nav__link">Vault</a>
+          <a href="#agent-section" class="site-nav__link">Steward</a>
+          <a href="./revocations.json" class="site-nav__link">Revocations</a>
+          <a href="./agent-manifest.json" class="site-nav__link">Manifest</a>
         </div>
+
+        <a id="link-importer-home" href="https://patok.faizzz.web.id" class="site-nav__cta">Importer Desk</a>
       </nav>
     </header>
 
-    <main class="shell">
-      <section class="subpage-head">
-        <div>
-          <h1 class="subpage-head__title">Co-op Private Vault</h1>
-          <p class="subpage-head__sub">
-            Local 10m canopy screening in cooperative RAM. Raw farm GPS requires explicit admin consent.
-          </p>
+    <main>
+      <section id="vault" class="container">
+        <div class="subpage-header">
+          <div>
+            <h1 class="subpage-header__title">Co-op Private Vault</h1>
+            <p class="subpage-header__sub">
+              Local 10m canopy screening inside cooperative browser RAM. Raw 6-decimal farm boundaries stay sealed until an admin approves release.
+            </p>
+          </div>
+          <span id="coop-status-badge" class="status-pill">Sealed in sly_data</span>
         </div>
-        <div class="subpage-head__meta">
-          <span id="coop-status-badge" class="status-label">Sealed in sly_data</span>
-        </div>
-      </section>
 
-      <div class="section-bar">
-        <h2 class="section-bar__title">Cooperative Lots</h2>
-        <span class="section-bar__note">Local sly_data vault</span>
-      </div>
-      <div id="coop-lot-list" class="lot-list"></div>
+        <div id="coop-lot-list" class="lot-grid" aria-label="Cooperative lots"></div>
 
-      <div class="workbench">
-        <div class="desk-stage">
-          <div class="section-bar" style="margin-bottom:4px;">
-            <h2 class="section-bar__title" style="font-size:17px;">Local 10m Canopy Plate</h2>
-            <span class="section-bar__note">Browser RAM only</span>
+        <div class="glass-stage">
+          <div class="stage-top">
+            <h2 class="panel-head__title">Local 10m Canopy Plate</h2>
+            <span id="origin-pill" class="panel-head__meta">patok-coop.faizzz.web.id</span>
           </div>
 
-          <div class="metric-strip">
-            <div class="metric-cell">
-              <div class="metric-cell__label">Vault Custody</div>
-              <div class="metric-cell__val" id="coop-stat-custody">Sealed</div>
-              <div class="metric-cell__sub">Deny-by-default sly_data</div>
+          <div class="screening-split">
+            <div>
+              <div id="coop-svg-plate"></div>
+              <details class="tech-drawer">
+                <summary>Co-op Receipt JSON</summary>
+                <pre id="coop-receipt-out" class="mono-box">Screening…</pre>
+              </details>
             </div>
-            <div class="metric-cell">
-              <div class="metric-cell__label">Local 10m Overlap</div>
-              <div class="metric-cell__val" id="coop-stat-canopy">…</div>
-              <div class="metric-cell__sub" id="coop-stat-pixels">2020 JRC canopy pixels</div>
-            </div>
-            <div class="metric-cell">
-              <div class="metric-cell__label">Kementan e-STDB</div>
-              <div class="metric-cell__val" id="coop-stat-estdb">Verified</div>
-              <div class="metric-cell__sub" id="coop-stat-estdb-sub">Shade-coffee rebuttal</div>
+
+            <div>
+              <div class="metric-list">
+                <div class="metric-item">
+                  <div class="metric-item__label">Vault Custody</div>
+                  <div class="metric-item__val" id="coop-stat-custody">Sealed</div>
+                  <div class="metric-item__sub">Deny-by-default sly_data</div>
+                </div>
+                <div class="metric-item">
+                  <div class="metric-item__label">Local 10m Overlap</div>
+                  <div class="metric-item__val" id="coop-stat-canopy">…</div>
+                  <div class="metric-item__sub" id="coop-stat-pixels">2020 JRC canopy pixels</div>
+                </div>
+                <div class="metric-item">
+                  <div class="metric-item__label">Kementan e-STDB</div>
+                  <div class="metric-item__val" id="coop-stat-estdb">Verified</div>
+                  <div class="metric-item__sub" id="coop-stat-estdb-sub">Shade-coffee rebuttal</div>
+                </div>
+              </div>
+
+              <div class="action-row">
+                <button type="button" id="btn-coop-approve" class="btn btn--primary">Approve Art. 9</button>
+                <button type="button" id="btn-coop-redact" class="btn">Counter-Redact 5 km</button>
+                <button type="button" id="btn-coop-reject" class="btn">Reject</button>
+                <button type="button" id="btn-coop-screen" class="btn">Re-Run COG</button>
+                <button type="button" id="btn-coop-revoke" class="btn btn--danger">Revoke Access</button>
+              </div>
             </div>
           </div>
-
-          <div id="coop-svg-plate"></div>
-
-          <div class="btn-row">
-            <button type="button" id="btn-coop-approve" class="btn btn--primary">Approve Art. 9</button>
-            <button type="button" id="btn-coop-redact" class="btn">Counter-Redact 5 km</button>
-            <button type="button" id="btn-coop-reject" class="btn">Reject</button>
-            <button type="button" id="btn-coop-screen" class="btn">Re-Run COG</button>
-            <button type="button" id="btn-coop-revoke" class="btn btn--danger btn-spacer">Revoke Access</button>
-          </div>
-
-          <details class="tech-drawer">
-            <summary>Co-op Receipt JSON</summary>
-            <pre id="coop-receipt-out" class="mono-box">Screening…</pre>
-          </details>
 
           <div class="stage-divider"></div>
 
-          <div class="section-bar">
-            <h2 class="section-bar__title" style="font-size:17px;">Offline QR Claim Card</h2>
+          <div class="panel-head">
+            <h2 class="panel-head__title">Offline Non-DNS QR Claim Card</h2>
             <button type="button" id="btn-copy-card" class="btn">Copy JSON</button>
           </div>
           <div id="coop-portable-qr"></div>
@@ -105,31 +102,43 @@
             <pre id="coop-portable-card" class="mono-box">Generating card…</pre>
           </details>
         </div>
+      </section>
 
-        <aside id="assistant" class="desk-agent" aria-label="Co-op Steward">
-          <p id="assistant-status" role="status" class="quiet-copy">Connecting assistant…</p>
-          <div id="agent-app">
-            <div data-ns-slot="header"></div>
-            <div class="assistant-panels">
-              <div data-ns-slot="chat"></div>
-              <div data-ns-slot="agents"></div>
-            </div>
-            <div data-ns-slot="settings"></div>
+      <section id="agent-section" class="page-section">
+        <div class="container--narrow">
+          <div class="section-intro section-intro--center">
+            <h2 class="section-heading">Co-op Private Steward</h2>
+            <p class="section-lead">
+              Ask the cooperative agent to run a local 10m canopy scan, prepare an irreversible Article 9 DDS release, or suspend lot disclosure.
+            </p>
           </div>
-        </aside>
-      </div>
+
+          <section id="assistant" class="agent-console" aria-label="Co-op Steward">
+            <p id="assistant-status" role="status" class="quiet-copy">Connecting assistant…</p>
+            <div id="agent-app">
+              <div data-ns-slot="header"></div>
+              <div class="assistant-panels">
+                <div data-ns-slot="chat"></div>
+                <div data-ns-slot="agents"></div>
+              </div>
+              <div data-ns-slot="settings"></div>
+            </div>
+          </section>
+        </div>
+      </section>
     </main>
 
-    <div class="forest-footer-wrap">
-      <svg class="wave-scallop" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,18 C40,0 80,32 120,18 C160,0 200,32 240,18 C280,0 320,32 360,18 C400,0 440,32 480,18 C520,0 560,32 600,18 C640,0 680,32 720,18 C760,0 800,32 840,18 C880,0 920,32 960,18 C1000,0 1040,32 1080,18 C1120,0 1160,0 1200,20 L1200,26 L0,26 Z" fill="#193827"/>
-      </svg>
-      <footer class="forest-footer">
-        <div class="forest-footer__inner">
-          <span class="forest-footer__brand">PATOK CO-OP VAULT</span>
-          <span>Kementan e-STDB &amp; Kementerian Kehutanan Aligned · Zero Central Server</span>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <span class="site-footer__brand">PATOK CO-OP VAULT · MIT</span>
+        <div class="site-footer__links">
+          <a id="footer-importer-link" href="https://patok.faizzz.web.id">Importer Desk</a>
+          <a id="footer-forest-link" href="https://patok-forest.faizzz.web.id" target="_blank" rel="noopener">Forest Node</a>
+          <a href="./revocations.json">Revocations</a>
+          <a href="./agent-manifest.json">Manifest</a>
         </div>
-      </footer>
-    </div>
+        <span>Kementan e-STDB &amp; Kementerian Kehutanan Aligned · Zero Central Server</span>
+      </div>
+    </footer>
   </body>
 </html>
