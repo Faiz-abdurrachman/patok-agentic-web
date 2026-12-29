@@ -6,7 +6,7 @@
     <title>Patok: Shade-Grown Coffee, Sealed Farm GPS</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163A2A'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='9.5' fill='none' stroke='%23F6F4EE' stroke-width='2' transform='rotate(-26 16 16)'/%3E%3Cpath d='M12.2 9.4c1.6 3.2 4.8 4.4 3.6 6.6-1.2 2.2 1.8 3.4 3.6 5.6' fill='none' stroke='%23E4F1E8' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="./assistant.css">
-    <link rel="stylesheet" href="./shared/patok-theme.css?v=13">
+    <link rel="stylesheet" href="./shared/patok-theme.css?v=14">
     <script type="module" src="./app.js?v=13"></script>
     <script type="module" src="./site.js?v=11"></script>
   </head>
@@ -120,16 +120,19 @@
       <section id="desk" class="page-section">
         <div class="container">
           <div class="section-intro">
-            <h2 class="section-heading">Origin Coffee &amp; Cacao Lots</h2>
+            <h2 class="section-heading">
+              Origin Coffee &amp; Cacao Lots,
+              <span class="section-heading__fade">screened live in your browser.</span>
+            </h2>
             <p class="section-lead">
-              Pick a lot below to stream live 10m canopy bytes or test how probing attacks stop on Query #3.
+              Pick a smallholder plot below to stream live 10m canopy bytes or test how probing attacks stop on Query #3.
             </p>
           </div>
 
           <div id="lot-list" class="lot-grid" aria-label="Indonesian smallholder lots"></div>
 
-          <div class="glass-stage">
-            <div class="stage-top">
+          <div class="glass-stage canopy-card">
+            <div class="canopy-card__head">
               <div class="subtab-bar" role="tablist" aria-label="Screening tools">
                 <button type="button" class="subtab-btn" role="tab" data-subtab="screening" aria-selected="true">Live Screening</button>
                 <button type="button" class="subtab-btn" role="tab" data-subtab="budget" aria-selected="false">BYOK Cap</button>
@@ -138,101 +141,107 @@
               <span id="lot-status-badge" class="status-pill">Loading…</span>
             </div>
 
-            <div id="subtab-screening">
-              <div class="screening-split">
-                <div>
-                  <div id="survey-svg-plate"></div>
-                  <pre id="probe-log" class="mono-box" hidden></pre>
-                  <details class="tech-drawer">
-                    <summary>Screening Receipt JSON</summary>
-                    <pre id="screen-output" class="mono-box">Screening…</pre>
-                  </details>
-                </div>
+            <svg class="wave-scallop wave-scallop--card" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,0 L1200,0 L1200,5 C1160,20 1120,20 1080,6 C1040,-4 1000,20 960,6 C920,-4 880,20 840,6 C800,-4 760,20 720,6 C680,-4 640,20 600,6 C560,-4 520,20 480,6 C440,-4 400,20 360,6 C320,-4 280,20 240,6 C200,-4 160,20 120,6 C80,-4 40,20 0,6 Z" fill="#163A2A"/>
+            </svg>
 
-                <div>
-                  <div class="metric-list">
-                    <div class="metric-item">
-                      <div class="metric-item__label">Satellite Slice</div>
-                      <div class="metric-item__val" id="stat-cog-bytes">…</div>
-                      <div class="metric-item__sub" id="cog-source-badge">Connecting to Source.coop…</div>
-                    </div>
-                    <div class="metric-item">
-                      <div class="metric-item__label">2020 Canopy</div>
-                      <div class="metric-item__val" id="stat-canopy-pct">…</div>
-                      <div class="metric-item__sub" id="stat-canopy-note">Non-binding · 18% ESSD prior</div>
-                    </div>
-                    <div class="metric-item">
-                      <div class="metric-item__label">Privacy Guard</div>
-                      <div class="metric-item__val" id="stat-privacy-val">0 / 20</div>
-                      <div class="metric-item__sub" id="stat-privacy-note">Halts probing on Query #3</div>
-                    </div>
+            <div class="canopy-card__body">
+              <div id="subtab-screening">
+                <div class="screening-split">
+                  <div>
+                    <div id="survey-svg-plate"></div>
+                    <pre id="probe-log" class="mono-box" hidden></pre>
+                    <details class="tech-drawer">
+                      <summary>Screening Receipt JSON</summary>
+                      <pre id="screen-output" class="mono-box">Screening…</pre>
+                    </details>
                   </div>
 
-                  <div class="action-row">
-                    <button type="button" id="btn-screen-lot" class="btn btn--primary">Screen Lot</button>
-                    <button type="button" id="btn-probe-attack" class="btn">Test Probing</button>
-                    <button type="button" id="btn-sim-expiry" class="btn">Expiry</button>
-                    <button type="button" id="btn-screen-fallback" class="btn">Failover</button>
+                  <div>
+                    <div class="metric-list">
+                      <div class="metric-item">
+                        <div class="metric-item__label">Satellite Slice</div>
+                        <div class="metric-item__val" id="stat-cog-bytes">…</div>
+                        <div class="metric-item__sub" id="cog-source-badge">Connecting to Source.coop…</div>
+                      </div>
+                      <div class="metric-item">
+                        <div class="metric-item__label">2020 Canopy</div>
+                        <div class="metric-item__val" id="stat-canopy-pct">…</div>
+                        <div class="metric-item__sub" id="stat-canopy-note">Non-binding · 18% ESSD prior</div>
+                      </div>
+                      <div class="metric-item">
+                        <div class="metric-item__label">Privacy Guard</div>
+                        <div class="metric-item__val" id="stat-privacy-val">0 / 20</div>
+                        <div class="metric-item__sub" id="stat-privacy-note">Halts probing on Query #3</div>
+                      </div>
+                    </div>
+
+                    <div class="action-row">
+                      <button type="button" id="btn-screen-lot" class="btn btn--primary">Screen Lot</button>
+                      <button type="button" id="btn-probe-attack" class="btn">Test Probing</button>
+                      <button type="button" id="btn-sim-expiry" class="btn">Expiry</button>
+                      <button type="button" id="btn-screen-fallback" class="btn">Failover</button>
+                    </div>
+
+                    <p id="human-verdict-banner" class="verdict-box">
+                      Screening lot against live EU JRC GFC2020 V4 baseline…
+                    </p>
                   </div>
-
-                  <p id="human-verdict-banner" class="verdict-box">
-                    Screening lot against live EU JRC GFC2020 V4 baseline…
-                  </p>
                 </div>
               </div>
-            </div>
 
-            <div id="subtab-budget" hidden>
-              <div class="panel-head">
-                <h3 class="panel-head__title">Direct Browser BYOK Spend Cap</h3>
-                <span id="budget-status-badge" class="status-pill">Cap armed</span>
-              </div>
-              <p class="quiet-copy">
-                API keys stay inside this browser tab and connect directly to Otari, OpenRouter, Gemini, OpenAI, or free local Ollama ($0.00).
-              </p>
-              <p id="budget-meter-text" class="panel-head__meta">$0.0000 / $0.10 cap · 0 tokens</p>
-              <div class="budget-bar"><div id="budget-bar-fill" class="budget-bar__fill"></div></div>
-              <div class="action-row">
-                <label class="panel-head__meta" for="budget-cap-input">Cap ($)</label>
-                <input id="budget-cap-input" class="input-field input-field--compact" type="number" step="0.01" min="0.01" max="2.00" value="0.10">
-                <button type="button" class="btn" data-cap-preset="0.05">$0.05</button>
-                <button type="button" class="btn" data-cap-preset="0.10">$0.10</button>
-                <button type="button" class="btn" data-cap-preset="0.50">$0.50</button>
-                <button type="button" id="btn-export-audit" class="btn btn--primary">Export Audit</button>
-                <button type="button" id="btn-wipe-key" class="btn btn-spacer">Wipe Key</button>
-              </div>
-              <pre id="audit-log-out" class="mono-box" hidden></pre>
-            </div>
-
-            <div id="subtab-proof" hidden>
-              <div class="panel-head">
-                <h3 class="panel-head__title">Offline Non-DNS QR Claim Card</h3>
-                <button type="button" id="btn-verify-card" class="btn btn--primary">Verify SHA-256</button>
-              </div>
-              <p class="quiet-copy">
-                Inspect any portable grower QR claim against its RFC 8785 digest and live cooperative revocations.
-              </p>
-              <div id="portable-card-qr"></div>
-              <details class="tech-drawer">
-                <summary>Portable Card JSON</summary>
-                <div class="stack-gap">
-                  <textarea id="portable-card-input" class="input-field input-field--full" rows="4" aria-label="Portable Claim Card JSON"></textarea>
+              <div id="subtab-budget" hidden>
+                <div class="panel-head">
+                  <h3 class="panel-head__title">Direct Browser BYOK Spend Cap</h3>
+                  <span id="budget-status-badge" class="status-pill">Cap armed</span>
                 </div>
-              </details>
-              <pre id="portable-card-result" class="mono-box" hidden></pre>
-
-              <div class="stage-divider"></div>
-
-              <div class="panel-head">
-                <h3 class="panel-head__title">Verification &amp; Scope</h3>
-                <a class="btn" href="./tools/plot-predicate/">Open Playground</a>
+                <p class="quiet-copy">
+                  API keys stay inside this browser tab and connect directly to Otari, OpenRouter, Gemini, OpenAI, or free local Ollama ($0.00).
+                </p>
+                <p id="budget-meter-text" class="panel-head__meta">$0.0000 / $0.10 cap · 0 tokens</p>
+                <div class="budget-bar"><div id="budget-bar-fill" class="budget-bar__fill"></div></div>
+                <div class="action-row">
+                  <label class="panel-head__meta" for="budget-cap-input">Cap ($)</label>
+                  <input id="budget-cap-input" class="input-field input-field--compact" type="number" step="0.01" min="0.01" max="2.00" value="0.10">
+                  <button type="button" class="btn" data-cap-preset="0.05">$0.05</button>
+                  <button type="button" class="btn" data-cap-preset="0.10">$0.10</button>
+                  <button type="button" class="btn" data-cap-preset="0.50">$0.50</button>
+                  <button type="button" id="btn-export-audit" class="btn btn--primary">Export Audit</button>
+                  <button type="button" id="btn-wipe-key" class="btn btn-spacer">Wipe Key</button>
+                </div>
+                <pre id="audit-log-out" class="mono-box" hidden></pre>
               </div>
-              <p id="eval-provenance-summary" class="quiet-copy">
-                0/20 bisection leaks · Art. 2(28) boundary verified · SSE null-usage cap verified.
-              </p>
-              <p class="quiet-copy quiet-copy--flush">
-                Boundary: EFI GeoRoots handles local GeoJSON editing; Patok handles cross-origin screening and consent. JRC GFC2020 V4 is a non-binding 2020 canopy baseline (18% Indonesia shade-coffee commission error, Bourgoin et al. ESSD 2026).
-              </p>
+
+              <div id="subtab-proof" hidden>
+                <div class="panel-head">
+                  <h3 class="panel-head__title">Offline Non-DNS QR Claim Card</h3>
+                  <button type="button" id="btn-verify-card" class="btn btn--primary">Verify SHA-256</button>
+                </div>
+                <p class="quiet-copy">
+                  Inspect any portable grower QR claim against its RFC 8785 digest and live cooperative revocations.
+                </p>
+                <div id="portable-card-qr"></div>
+                <details class="tech-drawer">
+                  <summary>Portable Card JSON</summary>
+                  <div class="stack-gap">
+                    <textarea id="portable-card-input" class="input-field input-field--full" rows="4" aria-label="Portable Claim Card JSON"></textarea>
+                  </div>
+                </details>
+                <pre id="portable-card-result" class="mono-box" hidden></pre>
+
+                <div class="stage-divider"></div>
+
+                <div class="panel-head">
+                  <h3 class="panel-head__title">Verification &amp; Scope</h3>
+                  <a class="btn" href="./tools/plot-predicate/">Open Playground</a>
+                </div>
+                <p id="eval-provenance-summary" class="quiet-copy">
+                  0/20 bisection leaks · Art. 2(28) boundary verified · SSE null-usage cap verified.
+                </p>
+                <p class="quiet-copy quiet-copy--flush">
+                  Boundary: EFI GeoRoots handles local GeoJSON editing; Patok handles cross-origin screening and consent. JRC GFC2020 V4 is a non-binding 2020 canopy baseline (18% Indonesia shade-coffee commission error, Bourgoin et al. ESSD 2026).
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -241,21 +250,40 @@
       <section id="agent-section" class="page-section">
         <div class="container--narrow">
           <div class="section-intro section-intro--center">
-            <h2 class="section-heading">Live Browser Agent</h2>
+            <h2 class="section-heading">
+              Talk Directly to the
+              <span class="section-heading__fade">Browser Agent.</span>
+            </h2>
             <p class="section-lead">
               Ask the importer agent to evaluate a lot or request partner verification from the cooperative with explicit consent.
             </p>
           </div>
 
-          <section id="assistant" class="agent-console" aria-label="Importer Agent">
-            <p id="assistant-status" role="status" class="quiet-copy">Connecting assistant…</p>
-            <div id="agent-app">
-              <div data-ns-slot="header"></div>
-              <div class="assistant-panels">
-                <div data-ns-slot="chat"></div>
-                <div data-ns-slot="agents"></div>
+          <section id="assistant" class="agent-console canopy-card" aria-label="Importer Agent">
+            <div class="canopy-card__head">
+              <h3 class="canopy-card__title">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <ellipse cx="12" cy="12" rx="5.5" ry="8.2" transform="rotate(-26 12 12)"/>
+                  <path d="M9 6.6c1.4 2.7 4 3.8 3 5.6-1 1.7 1.4 3 3 4.8"/>
+                </svg>
+                Importer Browser Agent
+              </h3>
+              <p id="assistant-status" role="status" class="canopy-card__status">Connecting assistant…</p>
+            </div>
+
+            <svg class="wave-scallop wave-scallop--card" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,0 L1200,0 L1200,5 C1160,20 1120,20 1080,6 C1040,-4 1000,20 960,6 C920,-4 880,20 840,6 C800,-4 760,20 720,6 C680,-4 640,20 600,6 C560,-4 520,20 480,6 C440,-4 400,20 360,6 C320,-4 280,20 240,6 C200,-4 160,20 120,6 C80,-4 40,20 0,6 Z" fill="#163A2A"/>
+            </svg>
+
+            <div class="canopy-card__body">
+              <div id="agent-app">
+                <div data-ns-slot="header"></div>
+                <div class="assistant-panels">
+                  <div data-ns-slot="chat"></div>
+                  <div data-ns-slot="agents"></div>
+                </div>
+                <div data-ns-slot="settings"></div>
               </div>
-              <div data-ns-slot="settings"></div>
             </div>
           </section>
         </div>
