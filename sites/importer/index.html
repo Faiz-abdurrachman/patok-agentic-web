@@ -4,191 +4,195 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Patok: Shade-Grown Coffee, Sealed Farm GPS</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23193827'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='9.5' fill='none' stroke='%23F7F3EA' stroke-width='2' transform='rotate(-26 16 16)'/%3E%3Cpath d='M12.2 9.4c1.6 3.2 4.8 4.4 3.6 6.6-1.2 2.2 1.8 3.4 3.6 5.6' fill='none' stroke='%23E1EFE4' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163A2A'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='9.5' fill='none' stroke='%23F6F4EE' stroke-width='2' transform='rotate(-26 16 16)'/%3E%3Cpath d='M12.2 9.4c1.6 3.2 4.8 4.4 3.6 6.6-1.2 2.2 1.8 3.4 3.6 5.6' fill='none' stroke='%23E4F1E8' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="./assistant.css">
-    <link rel="stylesheet" href="./shared/patok-theme.css?v=10">
-    <script type="module" src="./app.js?v=10"></script>
-    <script type="module" src="./site.js?v=10"></script>
+    <link rel="stylesheet" href="./shared/patok-theme.css?v=12">
+    <script type="module" src="./app.js?v=11"></script>
+    <script type="module" src="./site.js?v=11"></script>
   </head>
   <body>
-    <header class="hero-outer">
-      <div class="landing-hero">
-        <div class="hero-stage">
-          <img
-            src="./assets/hero-menoreh.jpg?v=10"
-            width="1344"
-            height="756"
-            fetchpriority="high"
-            class="hero-photo"
-            alt="Sunlit Indonesian shade-grown Arabica coffee branch with cherries and a ceramic espresso cup on cream linen"
-          >
-          <div class="hero-scrim" aria-hidden="true"></div>
+    <header class="nav-shell">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="./" class="site-nav__brand">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+            <ellipse cx="12" cy="12" rx="5.5" ry="8.2" transform="rotate(-26 12 12)"/>
+            <path d="M9 6.6c1.4 2.7 4 3.8 3 5.6-1 1.7 1.4 3 3 4.8"/>
+          </svg>
+          PATOK
+        </a>
 
-          <nav class="glass-nav" aria-label="Primary navigation">
-            <div class="glass-nav__group" role="group" aria-label="Perspective switcher">
-              <button type="button" class="glass-nav__cell persona-tab" data-persona="importer" aria-pressed="true">Importer</button>
-              <button type="button" class="glass-nav__cell persona-tab" data-persona="coop" aria-pressed="false">Co-op</button>
-              <button type="button" class="glass-nav__cell persona-tab" data-persona="forest" aria-pressed="false">Forest</button>
-            </div>
-
-            <a href="./" class="glass-nav__brand">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
-                <ellipse cx="12" cy="12" rx="5.5" ry="8.2" transform="rotate(-26 12 12)"/>
-                <path d="M9 6.6c1.4 2.7 4 3.8 3 5.6-1 1.7 1.4 3 3 4.8"/>
-              </svg>
-              PATOK
-            </a>
-
-            <div class="glass-nav__group glass-nav__group--right">
-              <a href="#desk" class="glass-nav__cell">Live Desk</a>
-              <a href="./tools/plot-predicate/" class="glass-nav__cell">Playground</a>
-              <a href="./agent-manifest.json" class="glass-nav__cell">Manifest</a>
-            </div>
-          </nav>
-
-          <div class="hero-bottom">
-            <div class="hero-copy">
-              <h1 class="hero-title">Shade Coffee,<br>Sealed Farm GPS.</h1>
-              <p class="hero-sub">
-                Screen Indonesian coffee lots on live 10m EU satellites while raw farmer coordinates stay inside the cooperative browser.
-              </p>
-            </div>
-            <div class="hero-actions">
-              <a href="#desk" class="pill-cta pill-cta--cream">Screen Live Lot</a>
-              <button type="button" id="hero-open-coop" class="pill-cta pill-cta--glass">Try Co-op Vault</button>
-            </div>
-          </div>
+        <div class="site-nav__links">
+          <a href="#how-it-works" class="site-nav__link">How It Works</a>
+          <a href="#desk" class="site-nav__link">Live Desk</a>
+          <a href="#agent-section" class="site-nav__link">Agent</a>
+          <a href="./tools/plot-predicate/" class="site-nav__link">Playground</a>
         </div>
 
-        <div class="hero-ribbon" aria-label="Protocol highlights">
-          <span id="origin-pill">patok.faizzz.web.id</span>
-          <span class="hero-ribbon__sep" aria-hidden="true">+</span>
-          <span>Live 10m EU JRC Satellite</span>
-          <span class="hero-ribbon__sep" aria-hidden="true">+</span>
-          <span>Indonesia Standard Risk (EU) 2025/1093</span>
-          <span class="hero-ribbon__sep" aria-hidden="true">+</span>
-          <span>Zero Central Server</span>
-        </div>
-
-        <svg class="wave-scallop" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,0 L1200,0 L1200,6 C1160,26 1120,26 1080,8 C1040,-6 1000,26 960,8 C920,-6 880,26 840,8 C800,-6 760,26 720,8 C680,-6 640,26 600,8 C560,-6 520,26 480,8 C440,-6 400,26 360,8 C320,-6 280,26 240,8 C200,-6 160,26 120,8 C80,-6 40,26 0,8 Z" fill="#193827"/>
-          <path d="M0,8 C40,26 80,-6 120,8 C160,26 200,-6 240,8 C280,26 320,-6 360,8 C400,26 440,-6 480,8 C520,26 560,-6 600,8 C640,26 680,-6 720,8 C760,26 800,-6 840,8 C880,26 920,-6 960,8 C1000,26 1040,-6 1080,8 C1120,26 1160,26 1200,6 L1200,26 L0,26 Z" fill="#F7F3EA"/>
-        </svg>
-      </div>
+        <a href="#desk" class="site-nav__cta">Screen Lot</a>
+      </nav>
     </header>
 
-    <section class="story-band" aria-label="How Patok works">
-      <div class="story-icons">
-        <div class="story-icon-item">
-          <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 40c9-10 19-20 31-26"/>
-            <path d="M23 28c-8-5-11-12-8-18 7 1 13 5 14 13"/>
-            <path d="M31 23c9-2 15 2 16 9-7 4-14 3-18-3"/>
-            <circle cx="26" cy="36" r="4"/>
-            <circle cx="35" cy="39" r="3.5"/>
-          </svg>
-          <span>14.4 KB Live Canopy</span>
-        </div>
-        <div class="story-icon-item">
-          <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M28 8 12 14v14c0 10.5 6.8 18.2 16 21 9.2-2.8 16-10.5 16-21V14L28 8Z"/>
-            <path d="M22 28l4 4 9-9"/>
-          </svg>
-          <span>0 / 20 Probing Leaks</span>
-        </div>
-        <div class="story-icon-item">
-          <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="13" y="25" width="30" height="20" rx="6"/>
-            <path d="M20 25v-6a8 8 0 0 1 16 0v6"/>
-            <circle cx="28" cy="35" r="2.5"/>
-          </svg>
-          <span>Co-op Owns Consent</span>
+    <section class="hero-section" aria-label="Patok introduction">
+      <div class="hero-card">
+        <img
+          src="./assets/hero-menoreh.jpg?v=11"
+          width="1344"
+          height="756"
+          fetchpriority="high"
+          class="hero-card__photo"
+          alt="Sunlit Menoreh highland shade-grown Arabica coffee trees with ripe red cherries and a wooden survey boundary stake"
+        >
+        <div class="hero-card__scrim" aria-hidden="true"></div>
+
+        <div class="hero-card__content">
+          <div class="hero-card__copy">
+            <h1 class="hero-card__title">Shade Coffee,<br>Sealed Farm GPS.</h1>
+            <p class="hero-card__sub">
+              Screen Indonesian coffee and cacao lots on live 10m EU satellites while raw farmer coordinates stay sealed inside the cooperative browser.
+            </p>
+            <div class="hero-card__actions">
+              <a href="#desk" class="btn btn--hero-cream">Screen Live Lot</a>
+              <a href="#how-it-works" class="btn btn--hero-glass">How It Works</a>
+            </div>
+          </div>
+
+          <div class="hero-card__note" aria-label="Origin provenance">
+            <div id="origin-pill">patok.faizzz.web.id</div>
+            <div>Live 10m EU JRC GFC2020 V4</div>
+            <div>Zero Central Server</div>
+          </div>
         </div>
       </div>
-
-      <p class="story-quote">
-        Our rule is dead simple: check Indonesian shade-grown coffee directly in the browser,
-        <span class="story-quote__fade">keep raw 6-decimal GPS sealed on the cooperative's origin, and let real people approve or revoke every release.</span>
-      </p>
     </section>
 
-    <main id="desk" class="shell">
-      <!-- PERSONA 1: EU Importer Flagship Desk -->
-      <div id="view-persona-importer">
-        <div class="section-bar">
-          <h2 class="section-bar__title">Origin Coffee &amp; Cacao Lots</h2>
-          <span class="section-bar__note">Art. 2(28): &le;4.0 ha Point · &gt;4.0 ha Polygon</span>
-        </div>
-        <div id="lot-list" class="lot-list"></div>
+    <main>
+      <section id="how-it-works" class="page-section">
+        <div class="container">
+          <div class="section-intro">
+            <h2 class="section-heading">Three Independent Origins. Zero Shared Server.</h2>
+            <p class="section-lead">
+              European importers and Indonesian smallholder cooperatives never upload private farm maps to one central platform. Each party runs its own website and verifies claims directly in the browser.
+            </p>
+          </div>
 
-        <div class="workbench">
-          <div class="desk-stage">
-            <div class="subtab-bar" role="tablist" aria-label="Importer views">
-              <button type="button" class="subtab-btn" role="tab" data-subtab="screening" aria-selected="true">Live Screening</button>
-              <button type="button" class="subtab-btn" role="tab" data-subtab="budget" aria-selected="false">BYOK Cap</button>
-              <button type="button" class="subtab-btn" role="tab" data-subtab="proof" aria-selected="false">QR &amp; Proof</button>
-            </div>
-
-            <!-- SUB-TAB 1: Live Screening -->
-            <div id="subtab-screening">
-              <div class="section-bar" style="margin-bottom:4px;">
-                <h3 class="section-bar__title" style="font-size:17px;">Cadastral Privacy Plate</h3>
-                <span id="lot-status-badge" class="status-label">Loading…</span>
-              </div>
-
-              <div class="metric-strip">
-                <div class="metric-cell">
-                  <div class="metric-cell__label">Satellite Slice</div>
-                  <div class="metric-cell__val" id="stat-cog-bytes">…</div>
-                  <div class="metric-cell__sub" id="cog-source-badge">Connecting to Source.coop…</div>
-                </div>
-                <div class="metric-cell">
-                  <div class="metric-cell__label">2020 Canopy</div>
-                  <div class="metric-cell__val" id="stat-canopy-pct">…</div>
-                  <div class="metric-cell__sub" id="stat-canopy-note">Non-binding · 18% ESSD prior</div>
-                </div>
-                <div class="metric-cell">
-                  <div class="metric-cell__label">Privacy Guard</div>
-                  <div class="metric-cell__val" id="stat-privacy-val">0 / 20</div>
-                  <div class="metric-cell__sub" id="stat-privacy-note">Halts probing on Query #3</div>
-                </div>
-              </div>
-
-              <div id="survey-svg-plate"></div>
-
-              <div class="btn-row">
-                <button type="button" id="btn-screen-lot" class="btn btn--primary">Screen Lot</button>
-                <button type="button" id="btn-probe-attack" class="btn">Test Probing</button>
-                <button type="button" id="btn-sim-expiry" class="btn">Expiry</button>
-                <button type="button" id="btn-screen-fallback" class="btn">Failover</button>
-              </div>
-
-              <p id="human-verdict-banner" class="verdict-note">
-                Screening lot against live EU JRC GFC2020 V4 baseline…
+          <div class="flow-grid">
+            <article class="flow-card">
+              <span class="flow-card__step">01 · EU Importer Desk (You Are Here)</span>
+              <h3 class="flow-card__title">Screen Without Seeing GPS</h3>
+              <span class="flow-card__host">patok.faizzz.web.id</span>
+              <p class="flow-card__text">
+                Pick a coffee or cacao lot below, fetch a live 10m satellite slice in your browser, and verify anti-probing guards on a coarse 5 km cell.
               </p>
+              <div class="flow-card__foot">
+                <a href="#desk" class="btn btn--quiet">Jump to Live Desk</a>
+              </div>
+            </article>
 
-              <pre id="probe-log" class="mono-box" hidden></pre>
+            <article class="flow-card">
+              <span class="flow-card__step">02 · Co-op Private Vault</span>
+              <h3 class="flow-card__title">Farmers Own Every Release</h3>
+              <span class="flow-card__host">patok-coop.faizzz.web.id</span>
+              <p class="flow-card__text">
+                Raw 6-decimal boundaries and Kementan e-STDB permits stay sealed in cooperative browser RAM. Admins approve Art. 9 release or revoke access anytime.
+              </p>
+              <div class="flow-card__foot">
+                <a id="link-coop-standalone" href="https://patok-coop.faizzz.web.id" target="_blank" rel="noopener" class="btn btn--quiet">Open Co-op Vault</a>
+              </div>
+            </article>
 
-              <details class="tech-drawer">
-                <summary>Screening Receipt JSON</summary>
-                <pre id="screen-output" class="mono-box">Screening…</pre>
-              </details>
+            <article class="flow-card">
+              <span class="flow-card__step">03 · Forest Reference Node</span>
+              <h3 class="flow-card__title">Public 5 km Satellite Pointers</h3>
+              <span class="flow-card__host">patok-forest.faizzz.web.id</span>
+              <p class="flow-card__text">
+                Open leaf service returning compact (&lt; 2 KB) EU JRC GFC2020 V4 byte-range pointers for coarse cells with zero farm coordinates.
+              </p>
+              <div class="flow-card__foot">
+                <a id="link-forest-standalone" href="https://patok-forest.faizzz.web.id" target="_blank" rel="noopener" class="btn btn--quiet">Open Forest Node</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="desk" class="page-section">
+        <div class="container">
+          <div class="section-intro">
+            <h2 class="section-heading">Live Screening Desk</h2>
+            <p class="section-lead">
+              Select a Menoreh, Gunungkidul, or Temanggung lot below. Click Screen Lot to stream live 10m canopy bytes, or Test Probing to watch bisection attacks halt on Query #3.
+            </p>
+          </div>
+
+          <div id="lot-list" class="lot-grid" aria-label="Indonesian smallholder lots"></div>
+
+          <div class="glass-stage">
+            <div class="stage-top">
+              <div class="subtab-bar" role="tablist" aria-label="Screening tools">
+                <button type="button" class="subtab-btn" role="tab" data-subtab="screening" aria-selected="true">Live Screening</button>
+                <button type="button" class="subtab-btn" role="tab" data-subtab="budget" aria-selected="false">BYOK Cap</button>
+                <button type="button" class="subtab-btn" role="tab" data-subtab="proof" aria-selected="false">QR &amp; Proof</button>
+              </div>
+              <span id="lot-status-badge" class="status-pill">Loading…</span>
             </div>
 
-            <!-- SUB-TAB 2: Direct BYOK Spend Cap -->
+            <div id="subtab-screening">
+              <div class="screening-split">
+                <div>
+                  <div id="survey-svg-plate"></div>
+                  <pre id="probe-log" class="mono-box" hidden></pre>
+                  <details class="tech-drawer">
+                    <summary>Screening Receipt JSON</summary>
+                    <pre id="screen-output" class="mono-box">Screening…</pre>
+                  </details>
+                </div>
+
+                <div>
+                  <div class="metric-list">
+                    <div class="metric-item">
+                      <div class="metric-item__label">Satellite Slice</div>
+                      <div class="metric-item__val" id="stat-cog-bytes">…</div>
+                      <div class="metric-item__sub" id="cog-source-badge">Connecting to Source.coop…</div>
+                    </div>
+                    <div class="metric-item">
+                      <div class="metric-item__label">2020 Canopy</div>
+                      <div class="metric-item__val" id="stat-canopy-pct">…</div>
+                      <div class="metric-item__sub" id="stat-canopy-note">Non-binding · 18% ESSD prior</div>
+                    </div>
+                    <div class="metric-item">
+                      <div class="metric-item__label">Privacy Guard</div>
+                      <div class="metric-item__val" id="stat-privacy-val">0 / 20</div>
+                      <div class="metric-item__sub" id="stat-privacy-note">Halts probing on Query #3</div>
+                    </div>
+                  </div>
+
+                  <div class="action-row">
+                    <button type="button" id="btn-screen-lot" class="btn btn--primary">Screen Lot</button>
+                    <button type="button" id="btn-probe-attack" class="btn">Test Probing</button>
+                    <button type="button" id="btn-sim-expiry" class="btn">Expiry</button>
+                    <button type="button" id="btn-screen-fallback" class="btn">Failover</button>
+                  </div>
+
+                  <p id="human-verdict-banner" class="verdict-box">
+                    Screening lot against live EU JRC GFC2020 V4 baseline…
+                  </p>
+                </div>
+              </div>
+            </div>
+
             <div id="subtab-budget" hidden>
-              <div class="section-bar">
-                <h3 class="section-bar__title" style="font-size:17px;">BYOK Spend Cap</h3>
-                <span id="budget-status-badge" class="status-label">Cap armed</span>
+              <div class="panel-head">
+                <h3 class="panel-head__title">Direct Browser BYOK Spend Cap</h3>
+                <span id="budget-status-badge" class="status-pill">Cap armed</span>
               </div>
               <p class="quiet-copy">
-                Keys stay inside your browser tab and talk directly to Otari, OpenRouter, Gemini, OpenAI, or free local Ollama ($0.00).
+                API keys stay inside this browser tab and connect directly to Otari, OpenRouter, Gemini, OpenAI, or free local Ollama ($0.00).
               </p>
-              <p id="budget-meter-text" class="section-bar__note" style="margin:0;">$0.0000 / $0.10 cap · 0 tokens</p>
+              <p id="budget-meter-text" class="panel-head__meta">$0.0000 / $0.10 cap · 0 tokens</p>
               <div class="budget-bar"><div id="budget-bar-fill" class="budget-bar__fill"></div></div>
-              <div class="btn-row">
-                <label class="section-bar__note" for="budget-cap-input">Cap ($)</label>
-                <input id="budget-cap-input" class="input-field" type="number" step="0.01" min="0.01" max="2.00" value="0.10" style="width:82px;">
+              <div class="action-row">
+                <label class="panel-head__meta" for="budget-cap-input">Cap ($)</label>
+                <input id="budget-cap-input" class="input-field input-field--compact" type="number" step="0.01" min="0.01" max="2.00" value="0.10">
                 <button type="button" class="btn" data-cap-preset="0.05">$0.05</button>
                 <button type="button" class="btn" data-cap-preset="0.10">$0.10</button>
                 <button type="button" class="btn" data-cap-preset="0.50">$0.50</button>
@@ -198,40 +202,50 @@
               <pre id="audit-log-out" class="mono-box" hidden></pre>
             </div>
 
-            <!-- SUB-TAB 3: Offline QR Card & Scope -->
             <div id="subtab-proof" hidden>
-              <div class="section-bar">
-                <h3 class="section-bar__title" style="font-size:17px;">Offline QR Claim Card</h3>
+              <div class="panel-head">
+                <h3 class="panel-head__title">Offline Non-DNS QR Claim Card</h3>
                 <button type="button" id="btn-verify-card" class="btn btn--primary">Verify SHA-256</button>
               </div>
               <p class="quiet-copy">
-                Check any non-DNS grower QR card against its RFC 8785 digest and live cooperative revocations.
+                Inspect any portable grower QR claim against its RFC 8785 digest and live cooperative revocations.
               </p>
               <div id="portable-card-qr"></div>
               <details class="tech-drawer">
                 <summary>Portable Card JSON</summary>
-                <div style="padding-top:8px;">
-                  <textarea id="portable-card-input" class="input-field" rows="4" style="width:100%;" aria-label="Portable Claim Card JSON"></textarea>
+                <div class="stack-gap">
+                  <textarea id="portable-card-input" class="input-field input-field--full" rows="4" aria-label="Portable Claim Card JSON"></textarea>
                 </div>
               </details>
               <pre id="portable-card-result" class="mono-box" hidden></pre>
 
               <div class="stage-divider"></div>
 
-              <div class="section-bar">
-                <h3 class="section-bar__title" style="font-size:17px;">Verification &amp; Scope</h3>
+              <div class="panel-head">
+                <h3 class="panel-head__title">Verification &amp; Honest Scope</h3>
                 <a class="btn" href="./tools/plot-predicate/">Open Playground</a>
               </div>
               <p id="eval-provenance-summary" class="quiet-copy">
                 0/20 bisection leaks · Art. 2(28) boundary verified · SSE null-usage cap verified.
               </p>
-              <p class="quiet-copy" style="margin-bottom:0;">
+              <p class="quiet-copy quiet-copy--flush">
                 Boundary: EFI GeoRoots handles local GeoJSON editing; Patok handles cross-origin screening and consent. JRC GFC2020 V4 is a non-binding 2020 canopy baseline (18% Indonesia shade-coffee commission error, Bourgoin et al. ESSD 2026).
               </p>
             </div>
           </div>
+        </div>
+      </section>
 
-          <aside id="assistant" class="desk-agent" aria-label="Importer Agent">
+      <section id="agent-section" class="page-section">
+        <div class="container--narrow">
+          <div class="section-intro section-intro--center">
+            <h2 class="section-heading">Live Browser Agent</h2>
+            <p class="section-lead">
+              Ask the importer agent to evaluate a lot, check why TMG-09 halts cleanly, or contact the independent Co-op Vault across origins with explicit consent.
+            </p>
+          </div>
+
+          <section id="assistant" class="agent-console" aria-label="Importer Agent">
             <p id="assistant-status" role="status" class="quiet-copy">Connecting assistant…</p>
             <div id="agent-app">
               <div data-ns-slot="header"></div>
@@ -241,39 +255,22 @@
               </div>
               <div data-ns-slot="settings"></div>
             </div>
-          </aside>
+          </section>
         </div>
-      </div>
-
-      <!-- PERSONA 2: Lazy-Mounted Independent Co-op Origin -->
-      <section id="view-persona-coop" class="persona-view" hidden>
-        <div class="section-bar">
-          <h2 class="section-bar__title">Co-op Private Vault (patok-coop.faizzz.web.id)</h2>
-          <a id="link-coop-standalone" href="https://patok-coop.faizzz.web.id" target="_blank" rel="noopener" class="btn">Open Standalone</a>
-        </div>
-        <div id="coop-iframe-mount"></div>
-      </section>
-
-      <!-- PERSONA 3: Lazy-Mounted Independent Forest Origin -->
-      <section id="view-persona-forest" class="persona-view" hidden>
-        <div class="section-bar">
-          <h2 class="section-bar__title">Forest Reference Node (patok-forest.faizzz.web.id)</h2>
-          <a id="link-forest-standalone" href="https://patok-forest.faizzz.web.id" target="_blank" rel="noopener" class="btn">Open Standalone</a>
-        </div>
-        <div id="forest-iframe-mount"></div>
       </section>
     </main>
 
-    <div class="forest-footer-wrap">
-      <svg class="wave-scallop" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,18 C40,0 80,32 120,18 C160,0 200,32 240,18 C280,0 320,32 360,18 C400,0 440,32 480,18 C520,0 560,32 600,18 C640,0 680,32 720,18 C760,0 800,32 840,18 C880,0 920,32 960,18 C1000,0 1040,32 1080,18 C1120,0 1160,0 1200,20 L1200,26 L0,26 Z" fill="#193827"/>
-      </svg>
-      <footer class="forest-footer">
-        <div class="forest-footer__inner">
-          <span class="forest-footer__brand">PATOK · MIT · plot-predicate-js</span>
-          <span>(EU) 2023/1115 · (EU) 2025/1093 · (EU) 2025/2650 Art. 4a · ESSD 2026</span>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <span class="site-footer__brand">PATOK · MIT · plot-predicate-js</span>
+        <div class="site-footer__links">
+          <a id="footer-coop-link" href="https://patok-coop.faizzz.web.id" target="_blank" rel="noopener">Co-op Vault</a>
+          <a id="footer-forest-link" href="https://patok-forest.faizzz.web.id" target="_blank" rel="noopener">Forest Node</a>
+          <a href="./tools/plot-predicate/">Playground</a>
+          <a href="./agent-manifest.json">Manifest</a>
         </div>
-      </footer>
-    </div>
+        <span>(EU) 2023/1115 · (EU) 2025/1093 · ESSD 2026</span>
+      </div>
+    </footer>
   </body>
 </html>
