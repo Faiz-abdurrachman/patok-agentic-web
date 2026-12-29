@@ -194,3 +194,77 @@ test("MIT Nayuki QR encoder builds compact scannable matrix for KPG-04 non-DNS p
   assert.ok(encoded.text.includes("rev=https://patok-coop.faizzz.web.id/revocations.json"));
 });
 
+test("Security regression F-4: AntiBisectionGuard blocks WGS84 slivers, NaN, reversed 1D intervals, and persists session locks", () => {
+  const guard = new AntiBisectionGuard({ maxQueriesPerSession: 2, minAreaKm2: 25.0, shrinkRatioThreshold: 0.65 });
+
+  // 1.4m x 18,000km longitude sliver has area >= 25 km^2 but violates per-axis 5 km floor
+  const sliver = guard.checkBboxQuery("s-sliver", [110.116000, -80, 110.116013, 80]);
+  assert.equal(sliver.allowed, false);
+  assert.equal(sliver.code, "PROBE_BLOCKED_BELOW_GRID_FLOOR");
+  // Subsequent valid query on the same session must stay permanently locked
+  const retryAfterLock = guard.checkBboxQuery("s-sliver", [110.0, -7.8, 110.2, -7.6]);
+  assert.equal(retryAfterLock.allowed, false);
+  assert.equal(retryAfterLock.code, "PROBE_BLOCKED_SESSION_LOCKED");
+
+  // Out-of-bounds latitude and NaN coordinates must fail closed
+  assert.equal(guard.checkBboxQuery("s-oob", [110.0, -7.7, 110.01, 727.65]).allowed, false);
+  assert.equal(guard.checkBboxQuery("s-nan", [NaN, -7.7, 110.2, -7.5]).allowed, false);
+
+  // Reversed 1D interval [60, 49] after [50, 100] must normalize and trip bisection lock
+  assert.equal(guard.checkIntervalQuery("s-1d", [50, 100]).allowed, true);
+  const revProbe = guard.checkIntervalQuery("s-1d", [60, 49]);
+  assert.equal(revProbe.allowed, false);
+  assert.equal(revProbe.code, "PROBE_BLOCKED_BISECTION_DETECTED");
+
+  // Serialized export/import must preserve locked sessions across bridge iframe reloads
+  const hydrated = new AntiBisectionGuard({ maxQueriesPerSession: 2, minAreaKm2: 25.0 });
+  hydrated.importState(guard.exportState());
+  assert.equal(hydrated.checkBboxQuery("s-sliver", [110.0, -7.8, 110.2, -7.6]).code, "PROBE_BLOCKED_SESSION_LOCKED");
+});
+
+test("Security regression F-2: verifyPortableCard rejects URN mismatch, wrong schema, NO_AGREEMENT cards, and whitespace/case revocation bypass", async () => {
+  const valid = await buildPortableCard({
+    slug: "kpg-04",
+    lotId: "KPG-04",
+    issuerLabel: "Koperasi Kopi Menoreh Lestari",
+    coarseCellId: "G0.05_2202_-153",
+    predicateStatus: "2020_CANOPY_BASELINE_FLAG_NEEDS_AGROFORESTRY_PROOF",
+    expiresAt: new Date(Date.now() + 86_400_000).toISOString(),
+    revocationUrl: "https://patok-coop.faizzz.web.id/revocations.json",
+  });
+
+  // Forged URN prefix mismatch
+  const badUrn = await verifyPortableCard({ ...valid, urn: "urn:air:patok:kpg-04:000000000000" });
+  assert.equal(badUrn.ok, false);
+  assert.equal(badUrn.status, "URN_MISMATCH");
+
+  // Whitespace / lowercase lotId revocation bypass attempt
+  const padded = await buildPortableCard({
+    slug: "lot-revoked-001",
+    lotId: " lot-revoked-001 ",
+    issuerLabel: "Koperasi Kopi Menoreh Lestari",
+    coarseCellId: "G0.05_2202_-153",
+    predicateStatus: "2020_CANOPY_BASELINE_CLEAR_NON_BINDING",
+    expiresAt: new Date(Date.now() + 86_400_000).toISOString(),
+    revocationUrl: "https://patok-coop.faizzz.web.id/revocations.json",
+  });
+  const revCheck = await verifyPortableCard(padded, { revokedLotIds: ["LOT-REVOKED-001"] });
+  assert.equal(revCheck.ok, false);
+  assert.equal(revCheck.status, "REVOKED");
+
+  // NO_AGREEMENT card must never return VERIFIED_ACTIVE
+  const noAgree = await buildPortableCard({
+    slug: "tmg-09",
+    lotId: "TMG-09",
+    issuerLabel: "Koperasi Sindoro",
+    coarseCellId: "G0.05_2199_-147",
+    predicateStatus: "NO_AGREEMENT_INSUFFICIENT_LAND_USE_EVIDENCE",
+    expiresAt: new Date(Date.now() + 86_400_000).toISOString(),
+    revocationUrl: "https://patok-coop.faizzz.web.id/revocations.json",
+  });
+  const noAgreeCheck = await verifyPortableCard(noAgree);
+  assert.equal(noAgreeCheck.ok, false);
+  assert.equal(noAgreeCheck.status, "PREDICATE_NO_AGREEMENT");
+});
+
+

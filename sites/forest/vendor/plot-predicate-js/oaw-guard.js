@@ -193,25 +193,48 @@ export async function buildPortableCard(payload) {
  * @param {number} [nowMs=Date.now()]
  */
 export async function verifyPortableCard(card, revocationList = {}, nowMs = Date.now()) {
-  if (!card || !card.payload || !card.digest_sha256) {
-    return { ok: false, status: "INVALID_CARD", reason: "Missing payload or digest_sha256." };
+  if (!card || !card.payload || typeof card.payload !== "object" || !card.digest_sha256 || typeof card.urn !== "string") {
+    return { ok: false, status: "INVALID_CARD", reason: "Missing urn, payload, or digest_sha256." };
+  }
+  if (card.payload.schema !== "patok-portable-claim/v1") {
+    return { ok: false, status: "INVALID_SCHEMA", reason: `Unexpected card schema "${card.payload.schema || "missing"}".` };
+  }
+  const normalizedLotId = String(card.payload.lotId || "").trim().toUpperCase();
+  if (!normalizedLotId || !card.payload.coarseCellId || !card.payload.issuerLabel) {
+    return { ok: false, status: "INVALID_CARD", reason: "Card payload missing required lotId, issuerLabel, or coarseCellId." };
   }
   const computed = await sha256Hex(canonicalJson(card.payload));
-  if (computed !== card.digest_sha256) {
+  const declaredDigest = String(card.digest_sha256).trim().toLowerCase();
+  if (computed !== declaredDigest) {
     return { ok: false, status: "DIGEST_MISMATCH", reason: "Card payload was modified; SHA-256 mismatch." };
   }
-  const revokedLots = new Set(revocationList.revokedLotIds || []);
-  const revokedDigests = new Set(revocationList.revokedDigests || []);
-  if (revokedLots.has(card.payload.lotId) || revokedDigests.has(card.digest_sha256)) {
-    return { ok: false, status: "REVOKED", reason: `REVOKED — do not query (${card.payload.lotId} withdrawn by custodian).` };
+  const expectedUrnRe = new RegExp(`^urn:air:patok:[a-z0-9-]+:${computed.slice(0, 12)}$`);
+  if (!expectedUrnRe.test(card.urn)) {
+    return { ok: false, status: "URN_MISMATCH", reason: `Card URN "${card.urn}" does not match digest prefix ${computed.slice(0, 12)}.` };
+  }
+  const revokedLots = new Set((revocationList.revokedLotIds || []).map((id) => String(id).trim().toUpperCase()));
+  const revokedDigests = new Set((revocationList.revokedDigests || []).map((d) => String(d).trim().toLowerCase()));
+  if (revokedLots.has(normalizedLotId) || revokedDigests.has(computed)) {
+    return { ok: false, status: "REVOKED", reason: `REVOKED — do not query (${normalizedLotId} withdrawn by custodian).` };
   }
   const fresh = checkOfferFreshness(card.payload, nowMs);
   if (!fresh.ok) {
     return { ok: false, status: fresh.code, reason: `Claim expired at ${card.payload.expires_at}.` };
   }
+  if (String(card.payload.predicateStatus || "").toUpperCase().startsWith("NO_AGREEMENT")) {
+    return {
+      ok: false,
+      status: "PREDICATE_NO_AGREEMENT",
+      reason: `Card explicitly records ${card.payload.predicateStatus}; lot is not eligible for pre-qualification.`,
+      urn: card.urn,
+      digest_sha256: computed,
+    };
+  }
   return {
     ok: true,
     status: "VERIFIED_ACTIVE",
+    integrityMode: "sha256_canonical_envelope",
+    authNotice: "Canonical SHA-256 integrity and revocation verified (custodian asymmetric Ed25519/SCITT signature queued for v2).",
     reason: `Digest verified (${card.urn}), not revoked, active until ${card.payload.expires_at}.`,
     urn: card.urn,
     digest_sha256: computed,
