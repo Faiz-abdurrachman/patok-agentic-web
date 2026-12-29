@@ -41,7 +41,7 @@ export function renderPortableCardQr(containerEl, card) {
   const encoded = encodePortableCardQr(card);
   if (!encoded) {
     const empty = document.createElement("p");
-    empty.className = "section-note";
+    empty.className = "quiet-copy";
     empty.textContent = "No active portable card QR (lot revoked or blocked).";
     containerEl.appendChild(empty);
     return null;
@@ -65,7 +65,7 @@ export function renderPortableCardQr(containerEl, card) {
   const bg = document.createElementNS(SVG_NS, "rect");
   bg.setAttribute("width", String(total));
   bg.setAttribute("height", String(total));
-  bg.setAttribute("fill", "#FDFBF7");
+  bg.setAttribute("fill", "#FDFCF9");
   svg.appendChild(bg);
 
   const pathParts = [];
@@ -78,7 +78,7 @@ export function renderPortableCardQr(containerEl, card) {
   }
   const path = document.createElementNS(SVG_NS, "path");
   path.setAttribute("d", pathParts.join(""));
-  path.setAttribute("fill", "#193827");
+  path.setAttribute("fill", "#163A2A");
   svg.appendChild(path);
 
   const meta = document.createElement("div");
@@ -89,11 +89,11 @@ export function renderPortableCardQr(containerEl, card) {
   urn.textContent = card?.urn || text.slice(0, 48);
 
   const detail = document.createElement("div");
-  detail.className = "section-note";
+  detail.className = "qr-plate__line";
   detail.textContent = `QR v${qr.version} (${qr.size}x${qr.size} · ${text.length} B · offline scan ready)`;
 
   const rev = document.createElement("div");
-  rev.className = "section-note";
+  rev.className = "qr-plate__line";
   rev.textContent = card?.payload?.revocation_url
     ? `Revocations: ${card.payload.revocation_url}`
     : "RFC 8785 SHA-256 verified";

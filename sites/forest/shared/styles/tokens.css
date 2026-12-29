@@ -1,0 +1,67 @@
+/* ==========================================================================
+   PATOK DESIGN TOKENS (V5: Canopy Green & Warm Mist Liquid Glass)
+   8px spacing grid · WCAG AA/AAA verified contrast · Zero magic numbers
+   ========================================================================== */
+
+:root {
+  /* Color Palette: Controlled Canopy Green + Warm Mist Cream */
+  --color-canvas: #F6F4EE;
+  --color-surface: #FDFCF9;
+  --color-surface-recessed: #EEEAE0;
+  --color-glass: rgba(255, 255, 255, 0.78);
+  --color-glass-strong: rgba(255, 255, 255, 0.88);
+
+  --color-forest: #163A2A;
+  --color-forest-hover: #1E4D38;
+  --color-leaf: #2D6E4E;
+  --color-sage-wash: #E4F1E8;
+  --color-sage-tint: #CFE4D6;
+
+  --color-ink: #19221D;
+  --color-ink-secondary: #4D5B53;
+  --color-ink-muted: #5C6961;
+
+  --color-clay: #A83E28;
+  --color-clay-soft: #F7E7E2;
+
+  --color-border: rgba(22, 58, 42, 0.13);
+  --color-border-strong: rgba(22, 58, 42, 0.28);
+  --color-glass-rim: rgba(255, 255, 255, 0.92);
+
+  /* Typography: CSP-Safe Rounded-Modern & Technical Mono */
+  --font-display: "Avenir Next", "Nunito", ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* 8px Spacing Scale (ui-ux-pro-max spacing rhythm) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 56px;
+  --space-10: 72px;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Elevation & Glass Refraction */
+  --shadow-glass:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 42px -24px rgba(22, 58, 42, 0.22),
+    0 2px 8px -4px rgba(22, 58, 42, 0.08);
+  --shadow-card-hover: 0 16px 32px -20px rgba(22, 58, 42, 0.28);
+  --blur-glass: blur(20px) saturate(165%);
+
+  /* Layout */
+  --container-max: 1240px;
+  --container-narrow: 940px;
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+}
