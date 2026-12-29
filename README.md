@@ -12,6 +12,8 @@ Indonesian shade-coffee cooperatives must prove EU deforestation baselines witho
 
 ## 60-Second Judge Walkthrough
 
+- **Demo Video (`1:56`, 100% real voice + live browser footage):** https://youtu.be/StbTSkZgZSU
+
 1. **EU Importer Desk (`https://patok.faizzz.web.id`):** Click **`Screen Live Lot`** on Menoreh Arabica **`KPG-04`** (`14.4 KB` live HTTP 206 read from `data.source.coop`, `77.9%` non-binding 2020 canopy baseline + `ESSD 2026` 18% false-positive rebuttal + `e-STDB`), click **`Test Probing`** (Query #3 hard-blocked as `NO_AGREEMENT`), then inspect the **`BYOK Cap`** tab (`$0.10` cap, `Export Audit` -> `prompts_logged: 0`) and live **Browser Agent**.
 2. **Co-op Private Vault (`https://patok-coop.faizzz.web.id`):** Inspect the local 10m canopy scanline in co-op RAM, scannable offline non-DNS QR card (`urn:air:patok:...`), and native `<dialog>` gates for **`Approve Art. 9`**, **`Counter-Redact 5 km`**, **`Reject`**, and **`Revoke Access`**.
 3. **Public Forest Commons & MIT Playground:** Query `https://patok-forest.faizzz.web.id` (`< 2 KB` pointers) and test all four zero-dependency modules interactively at `https://patok.faizzz.web.id/tools/plot-predicate/`.
