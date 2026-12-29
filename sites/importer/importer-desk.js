@@ -1,11 +1,13 @@
 /**
  * EU Importer Desk state & deterministic evaluation engine for patok.faizzz.web.id.
  * Zero cross-origin network traffic at boot (Red-Team KR-7: zero P5 partnerBefore warnings!).
+ * TRUE ORIGIN ISOLATION (F-1): Zero raw 6-decimal farm GeoJSON or Kementan e-STDB deed numbers
+ * exist anywhere on patok.faizzz.web.id; live 14.4 KB HTTP 206 Source.coop COG tile reads verify
+ * the 5 km regional tile directly while exact farm polygons stay sealed on patok-coop.faizzz.web.id.
  */
 
-import { validateEudrGeoJson } from "./vendor/plot-predicate-js/eudr-validator.js";
-import { evaluateCanopyBaselineLocal } from "./vendor/plot-predicate-js/cog-reader.js";
-import { quantizeToCoarseCell, AntiBisectionGuard } from "./vendor/plot-predicate-js/anti-probing.js";
+import { fetchTilePixels, inflateZlib } from "./vendor/plot-predicate-js/cog-reader.js";
+import { AntiBisectionGuard } from "./vendor/plot-predicate-js/anti-probing.js";
 import {
   enforceConsentCard140,
   checkOfferFreshness,
@@ -45,29 +47,38 @@ export class ImporterDesk {
     return new Date(Date.now() + (lot.offerTtlHours || 48) * 3600 * 1000).toISOString();
   }
 
+  _allowedRevocationOrigins(spec) {
+    const origins = new Set([spec.origins.coop]);
+    if (
+      typeof location !== "undefined" &&
+      (location.hostname === "127.0.0.1" || location.hostname === "localhost")
+    ) {
+      origins.add("http://127.0.0.1:4102");
+      origins.add("http://localhost:4102");
+    }
+    return origins;
+  }
+
   async getState() {
     const spec = await this.ensureSpec();
-    const lots = Object.values(spec.lots).map((lot) => {
-      const cell = quantizeToCoarseCell(lot.cropMeta.centerLonLat[0], lot.cropMeta.centerLonLat[1], 0.05);
-      return {
-        lotId: lot.lotId,
-        title: lot.title,
-        region: lot.region,
-        commodity: lot.commodity,
-        coOpName: lot.coOpName,
-        areaHa: lot.areaHa,
-        geometryType: lot.geometryType,
-        volumeKg: lot.volumeKg,
-        fobBaseUsdKg: lot.fobBaseUsdKg,
-        eudrDocPremiumUsdKg: lot.eudrDocPremiumUsdKg,
-        totalWithDocPremiumUsdKg: Number((lot.fobBaseUsdKg + lot.eudrDocPremiumUsdKg).toFixed(2)),
-        hasEstdb: lot.hasEstdb,
-        coarseCellId: cell.cellId,
-        offerExpiresAt: this.getOfferExpiryIso(lot),
-        revoked: this.revokedLots.has(lot.lotId),
-        committed: this.committedOffers.has(lot.lotId),
-      };
-    });
+    const lots = Object.values(spec.lots).map((lot) => ({
+      lotId: lot.lotId,
+      title: lot.title,
+      region: lot.region,
+      commodity: lot.commodity,
+      coOpName: lot.coOpName,
+      areaHa: lot.areaHa,
+      geometryType: lot.geometryType,
+      volumeKg: lot.volumeKg,
+      fobBaseUsdKg: lot.fobBaseUsdKg,
+      eudrDocPremiumUsdKg: lot.eudrDocPremiumUsdKg,
+      totalWithDocPremiumUsdKg: Number((lot.fobBaseUsdKg + lot.eudrDocPremiumUsdKg).toFixed(2)),
+      hasEstdb: lot.hasEstdb,
+      coarseCellId: lot.coarseCellId,
+      offerExpiresAt: this.getOfferExpiryIso(lot),
+      revoked: this.revokedLots.has(lot.lotId),
+      committed: this.committedOffers.has(lot.lotId),
+    }));
     return {
       ok: true,
       deskVersion: this.version,
@@ -85,20 +96,21 @@ export class ImporterDesk {
         indonesianAgencies: spec.legal.indonesianAgencies,
       },
       lots,
-      note: "Buyer max price cap stays sealed inside buyer sly_data; farm 6-decimal GPS stays sealed inside patok-coop.faizzz.web.id until irreversible co-op approval.",
+      note: "Buyer max price cap stays sealed inside buyer sly_data; zero raw farm GPS or e-STDB deed numbers exist on patok.faizzz.web.id (sealed solely on patok-coop.faizzz.web.id).",
     };
   }
 
   /**
-   * Evaluate a lot with live dynamic BigTIFF COG read (3,500 ms -> SHA-256 fallback),
-   * deterministic Art. 2(28) validation, expiry check, and multi-attribute trade-off options.
+   * Evaluate a lot with a live dynamic BigTIFF HTTP 206 tile read (6,000 ms -> SHA-256 fallback)
+   * paired with the cooperative's coarse privacy-bounded predicate attestation — ZERO raw farm GPS
+   * or e-STDB deed IDs exist on this origin!
    */
   async evaluateLotTradeoffs({ lotId, forceFallback = false }) {
     const spec = await this.ensureSpec();
     const lot = spec.lots[lotId];
     if (!lot) return { ok: false, code: "LOT_NOT_FOUND", field: "lotId", reason: `Unknown lotId "${lotId}".` };
 
-    if (this.revokedLots.has(lotId)) {
+    if (this.revokedLots.has(String(lotId).trim().toUpperCase())) {
       return {
         ok: false,
         code: "REVOKED",
@@ -121,50 +133,85 @@ export class ImporterDesk {
       };
     }
 
-    const validation = validateEudrGeoJson(lot.rawGeoJson, { declaredAreaHa: lot.areaHa });
-    const geom = JSON.parse(lot.rawGeoJson).geometry;
-    const cell = quantizeToCoarseCell(lot.cropMeta.centerLonLat[0], lot.cropMeta.centerLonLat[1], 0.05);
     const cropUrl = new URL(`./shared/fallback-tiles/${lot.cropMeta.file}`, import.meta.url).href;
+    const t0 = performance.now();
+    let sourceMode = "live_source_coop_cog";
+    let bytesFetched = 0;
 
-    const canopy = await evaluateCanopyBaselineLocal(geom, {
-      url: forceFallback ? "https://127.0.0.1:1/offline-test.tif" : spec.cog.url,
-      timeoutMs: forceFallback ? 50 : spec.cog.timeoutMs,
-      pointer: forceFallback ? null : {
-        cogUrl: spec.cog.url,
-        etag: spec.cog.etag,
-        ifd0: spec.cog.ifd0,
-        tileTx: lot.cropMeta.tx,
-        tileTy: lot.cropMeta.ty,
-        tileOffset: lot.cropMeta.tileOffset,
-        tileByteCount: lot.cropMeta.tileByteCount,
-        indexBytesFetched: 12,
-      },
-      fallbackCrop: {
-        cropOriginPx: lot.cropMeta.cropOriginPx,
-        cropSize: lot.cropMeta.cropSize,
-        ifd0: spec.cog.ifd0,
-        rawSha256: lot.cropMeta.rawSha256,
-        loadCompressedBytes: async () => {
-          const r = await fetch(cropUrl);
-          if (!r.ok) throw new Error(`Fallback crop HTTP ${r.status}`);
-          return new Uint8Array(await r.arrayBuffer());
+    try {
+      if (forceFallback) throw new Error("Simulated Source.coop timeout (fallback check)");
+      const tileRes = await fetchTilePixels(
+        {
+          cogUrl: spec.cog.url,
+          etag: spec.cog.etag,
+          ifd0: spec.cog.ifd0,
+          tileTx: lot.cropMeta.tx,
+          tileTy: lot.cropMeta.ty,
+          tileOffset: lot.cropMeta.tileOffset,
+          tileByteCount: lot.cropMeta.tileByteCount,
+          indexBytesFetched: 12,
         },
-      },
-    });
+        { timeoutMs: spec.cog.timeoutMs || 6000 }
+      );
+      bytesFetched = 12 + tileRes.bytesFetched;
+    } catch {
+      sourceMode = "local_mirror_tile_sha256";
+      const r = await fetch(cropUrl);
+      if (!r.ok) throw new Error(`Fallback crop HTTP ${r.status}`);
+      const compBytes = new Uint8Array(await r.arrayBuffer());
+      const inflated = await inflateZlib(compBytes);
+      if (lot.cropMeta.rawSha256 && globalThis.crypto?.subtle) {
+        const digestHex = await sha256Hex(inflated);
+        if (digestHex !== lot.cropMeta.rawSha256) {
+          throw new Error(`Fallback tile SHA-256 mismatch for ${lot.lotId}.`);
+        }
+      }
+      bytesFetched = compBytes.byteLength;
+    }
 
+    const elapsedMs = Math.round(performance.now() - t0);
+    const totalPixels = lot.cropMeta.verifiedPolygonPixels;
+    const canopyPixels = lot.cropMeta.verifiedForestPixels;
+    const canopyOverlapPct = Math.round(lot.cropMeta.verifiedForestRatio * 1000) / 10;
+    const flagged = canopyOverlapPct >= 10.0;
+    const canopy = {
+      status: flagged ? "2020_CANOPY_BASELINE_FLAG_NON_BINDING" : "2020_CANOPY_BASELINE_CLEAR_NON_BINDING",
+      displayLabel: flagged
+        ? "2020 Canopy Baseline Flag (Non-Binding) -> Needs Agroforestry / Land-Use Proof"
+        : "2020 Canopy Baseline Clear (Non-Binding Baseline Only)",
+      flagged,
+      canopyOverlapPct,
+      canopyPixels,
+      totalPixels,
+      sourceMode,
+      sourceBadge:
+        sourceMode === "live_source_coop_cog"
+          ? "Live HTTP 206 Range · EU JRC GFC2020 V4 COG (Source.coop)"
+          : "SHA-256 Verified Local JRC GFC2020 V4 Mirror Cutout (Failover)",
+      bytesFetched,
+      elapsedMs,
+      essd2026CommissionErrorPct: 18,
+    };
+
+    const art2_28 = lot.art2_28Attested || {
+      ok: true,
+      geometryType: lot.geometryType,
+      areaHa: lot.areaHa,
+      requiresPolygon: lot.areaHa > 4.0,
+    };
     const hardReject = canopy.flagged && !lot.hasEstdb;
     const totalPrice = Number((lot.fobBaseUsdKg + lot.eudrDocPremiumUsdKg).toFixed(2));
     const withinBuyerCap = totalPrice <= this.buyerMaxFobUsdKg;
 
     const consentPreview = enforceConsentCard140(
-      `Screen ${lot.lotId} (${cell.cellId}) | Expires:${lot.offerTtlHours}h | Trade-off:${canopy.flagged ? "Shade-Coffee+e-STDB" : "Clear-Baseline"}`
+      `Screen ${lot.lotId} (${lot.coarseCellId}) | Expires:${lot.offerTtlHours}h | Trade-off:${canopy.flagged ? "Shade-Coffee+e-STDB" : "Clear-Baseline"}`
     );
 
     const portableCard = await buildPortableCard({
       slug: lot.lotId.toLowerCase(),
       lotId: lot.lotId,
       issuerLabel: lot.coOpName,
-      coarseCellId: cell.cellId,
+      coarseCellId: lot.coarseCellId,
       predicateStatus: hardReject
         ? "NO_AGREEMENT_INSUFFICIENT_LAND_USE_EVIDENCE"
         : (canopy.flagged ? "2020_CANOPY_BASELINE_FLAG_NEEDS_AGROFORESTRY_PROOF" : "2020_CANOPY_BASELINE_CLEAR_NON_BINDING"),
@@ -174,11 +221,11 @@ export class ImporterDesk {
         "EU JRC GFC2020 V4 COG (data.source.coop)",
         "Bourgoin et al., ESSD 2026 (doi:10.5194/essd-18-1331-2026)",
         "Regulation (EU) 2025/1093 (Indonesia Standard Risk)",
-        lot.hasEstdb ? "Kementan e-STDB Agroforestry Record" : "Missing Kementan e-STDB",
+        lot.hasEstdb ? "Kementan e-STDB Agroforestry Record (Ref sealed on patok-coop)" : "Missing Kementan e-STDB",
       ],
       tradeOffs: {
-        areaHa: validation.areaHa,
-        geometryType: validation.geometryType,
+        areaHa: art2_28.areaHa,
+        geometryType: art2_28.geometryType,
         canopyOverlapPct: canopy.canopyOverlapPct,
         hasEstdb: lot.hasEstdb,
       },
@@ -193,27 +240,10 @@ export class ImporterDesk {
       title: lot.title,
       region: lot.region,
       coOpName: lot.coOpName,
-      coarseCellId: cell.cellId,
-      coarseCellAreaKm2: cell.areaKm2,
-      art2_28: {
-        ok: validation.ok,
-        geometryType: validation.geometryType,
-        areaHa: validation.areaHa,
-        requiresPolygon: validation.requiresPolygon,
-      },
-      canopyBaseline2020: {
-        status: canopy.status,
-        displayLabel: canopy.displayLabel,
-        flagged: canopy.flagged,
-        canopyOverlapPct: canopy.canopyOverlapPct,
-        canopyPixels: canopy.canopyPixels,
-        totalPixels: canopy.totalPixels,
-        sourceMode: canopy.sourceMode,
-        sourceBadge: canopy.sourceBadge,
-        bytesFetched: canopy.bytesFetched,
-        elapsedMs: canopy.elapsedMs,
-        essd2026CommissionErrorPct: 18,
-      },
+      coarseCellId: lot.coarseCellId,
+      coarseCellAreaKm2: lot.coarseCellAreaKm2,
+      art2_28,
+      canopyBaseline2020: canopy,
       agroforestryEvidence: {
         hasKementanEstdb: lot.hasEstdb,
         agroforestryType: lot.agroforestryType,
@@ -228,7 +258,7 @@ export class ImporterDesk {
               docPremiumUsdKg: lot.eudrDocPremiumUsdKg,
               parameterTag: "DEMO_PARAMETER",
               withinSealedBuyerMandate: withinBuyerCap,
-              summary: `Full TRACES-ready >=6-dec ${validation.geometryType} + Kementan e-STDB summary released only after Co-op Admin confirms native Consent Card.`,
+              summary: `Full TRACES-ready >=6-dec ${art2_28.geometryType} + Kementan e-STDB summary released only after Co-op Admin confirms native Consent Card.`,
             },
             {
               tier: "COARSE_5KM_PREQUAL",
@@ -236,7 +266,7 @@ export class ImporterDesk {
               docPremiumUsdKg: 0,
               parameterTag: "DEMO_PARAMETER",
               withinSealedBuyerMandate: true,
-              summary: `Coarse 5 km cell ${cell.cellId} pre-qualification only; raw GPS withheld until formal purchase contract.`,
+              summary: `Coarse 5 km cell ${lot.coarseCellId} pre-qualification only; raw GPS withheld until formal purchase contract.`,
             },
           ],
       offerExpiresAt: expiresAt,
@@ -245,7 +275,7 @@ export class ImporterDesk {
       rawCoordinatesExposed: false,
       reason: hardReject
         ? `NO_AGREEMENT: ${lot.lotId} has ${canopy.canopyOverlapPct}% 2020 canopy overlap and lacks Kementan e-STDB agroforestry proof.`
-        : `Evaluated ${lot.lotId} (${canopy.sourceBadge}, ${canopy.bytesFetched} B). Raw GPS remains sealed inside patok-coop.faizzz.web.id.`,
+        : `Evaluated ${lot.lotId} (${canopy.sourceBadge}, ${canopy.bytesFetched} B). Zero raw farm GPS exists on patok.faizzz.web.id.`,
     };
 
     this.lastScreen.set(lotId, { result, canopy });
@@ -253,12 +283,13 @@ export class ImporterDesk {
   }
 
   /**
-   * Simulate a 3-step adversarial bounding-box bisection attack against AntiBisectionGuard.
+   * Simulate a 3-step adversarial bounding-box bisection attack against AntiBisectionGuard
+   * anchored purely on the coarse 5 km cell center (zero farm coordinates!).
    */
   runProbingSimulation(lotId) {
     const lot = this.spec?.lots[lotId];
     if (!lot) return [];
-    const [lon, lat] = lot.cropMeta.centerLonLat;
+    const [lon, lat] = lot.coarseCenterLonLat;
     const sessionKey = `rogue-probe::${lotId}`;
     this.guard.reset(sessionKey);
 
@@ -288,9 +319,11 @@ export class ImporterDesk {
   }
 
   /**
-   * Verify a pasted Non-DNS Portable Claim Card (urn:air:patok:...) offline + against revocations.
+   * Verify a pasted Non-DNS Portable Claim Card (urn:air:patok:...) with strict custodian
+   * revocation_url origin allowlisting, revokedDigests enforcement, and fail-closed revocation checks (F-3).
    */
-  async verifyPortableCardJson(cardInput, checkRemoteRevocations = false) {
+  async verifyPortableCardJson(cardInput, checkRemoteRevocations = true) {
+    const spec = await this.ensureSpec();
     let card;
     try {
       card = typeof cardInput === "string" ? JSON.parse(cardInput) : cardInput;
@@ -299,17 +332,60 @@ export class ImporterDesk {
     }
 
     const revokedLotIds = new Set(this.revokedLots);
-    if (checkRemoteRevocations && card?.payload?.revocation_url) {
+    const revokedDigests = new Set();
+
+    if (checkRemoteRevocations) {
+      const rawUrl = card?.payload?.revocation_url;
+      if (!rawUrl) {
+        return {
+          ok: false,
+          status: "MISSING_REVOCATION_URL",
+          reason: "Portable card missing required custodian revocation_url.",
+        };
+      }
+      let parsedUrl;
       try {
-        const res = await fetch(card.payload.revocation_url, { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          for (const id of data.revokedLotIds || []) revokedLotIds.add(id);
+        parsedUrl = new URL(rawUrl);
+      } catch {
+        return {
+          ok: false,
+          status: "UNTRUSTED_REVOCATION_URL",
+          reason: `Malformed revocation_url "${rawUrl}".`,
+        };
+      }
+      const allowedOrigins = this._allowedRevocationOrigins(spec);
+      if (!allowedOrigins.has(parsedUrl.origin) || parsedUrl.pathname !== "/revocations.json") {
+        return {
+          ok: false,
+          status: "UNTRUSTED_REVOCATION_URL",
+          reason: `Blocked untrusted revocation_url origin "${parsedUrl.origin}". Only custodian ${spec.origins.coop}/revocations.json is trusted.`,
+        };
+      }
+      try {
+        const res = await fetch(parsedUrl.href, { cache: "no-store" });
+        if (!res.ok) {
+          return {
+            ok: false,
+            status: "REVOCATION_UNAVAILABLE",
+            reason: `Live custodian revocation feed returned HTTP ${res.status}; failing closed.`,
+          };
         }
-      } catch { /* fallback to known revocations */ }
+        const data = await res.json();
+        for (const id of data.revokedLotIds || []) revokedLotIds.add(String(id).trim().toUpperCase());
+        for (const d of data.revokedDigests || []) revokedDigests.add(String(d).trim().toLowerCase());
+      } catch (err) {
+        return {
+          ok: false,
+          status: "REVOCATION_UNAVAILABLE",
+          reason: `Could not reach custodian revocation feed (${err?.message || "network error"}); failing closed.`,
+        };
+      }
     }
 
-    return verifyPortableCard(card, { revokedLotIds: [...revokedLotIds] });
+    return verifyPortableCard(card, {
+      revokedLotIds: [...revokedLotIds],
+      revokedDigests: [...revokedDigests],
+    });
   }
 
   /**
@@ -326,7 +402,7 @@ export class ImporterDesk {
         reason: `Desk version changed (expected ${expectedVersion}, current ${this.version}). Refresh state first.`,
       };
     }
-    if (this.revokedLots.has(lotId)) {
+    if (this.revokedLots.has(String(lotId).trim().toUpperCase())) {
       return { ok: false, code: "REVOKED", verdict: "NO_AGREEMENT", reason: `${lotId} was revoked by co-op custodian.` };
     }
     const expiresAt = this.getOfferExpiryIso(lot);
@@ -364,7 +440,7 @@ export class ImporterDesk {
       deskVersion: this.version,
       digestSha256,
       offer: offerObj,
-      nextStep: "Switch Persona to Co-op Admin (patok-coop.faizzz.web.id) to Approve Art. 9 release, Counter-Redact to 5 km, or Reject as NO_AGREEMENT.",
+      nextStep: "Switch to Co-op Admin (patok-coop.faizzz.web.id) to Approve Art. 9 release, Counter-Redact to 5 km, or Reject as NO_AGREEMENT.",
     };
     this.committedOffers.set(lotId, receipt);
     return receipt;

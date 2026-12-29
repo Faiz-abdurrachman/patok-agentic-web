@@ -9,7 +9,7 @@
     "softWarnUsd": 0.05,
     "defaultHardStopUsd": 0.1,
     "minUsd": 0.01,
-    "maxUsd": 2.0,
+    "maxUsd": 2,
     "presetsUsd": [
       0.05,
       0.1,
@@ -27,10 +27,10 @@
       "height": 1680000,
       "tileWidth": 1024,
       "tileLength": 1024,
-      "originX": -180.0,
-      "originY": 80.0,
-      "scaleX": 8.333333333333333e-05,
-      "scaleY": 8.333333333333333e-05,
+      "originX": -180,
+      "originY": 80,
+      "scaleX": 0.00008333333333333333,
+      "scaleY": 0.00008333333333333333,
       "tilesAcross": 4219,
       "tileOffsetsOffset": 4576,
       "tileByteCountsOffset": 55391608,
@@ -54,7 +54,7 @@
     },
     "bannedStrings": [
       "geotiff.js",
-      "58%\u201360%",
+      "58%–60%",
       "58%-60%",
       "EUDR Compliant",
       "KemenLHK",
@@ -75,28 +75,26 @@
       "eudrDocPremiumUsdKg": 0.35,
       "premiumTag": "DEMO_PARAMETER",
       "hasEstdb": true,
-      "estdbRef": "e-STDB-DIY-KPG-2026-0418",
       "agroforestryType": "Multi-strata shade coffee (dadap & sengon canopy, non-forest agricultural land per EUDR/FAO)",
       "offerTtlHours": 48,
-      "rawGeoJson": "{\"type\":\"Feature\",\"properties\":{\"lot_id\":\"KPG-04\",\"area_ha\":4.5895,\"commodity\":\"coffee\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[110.115705, -7.644987], [110.117878, -7.644952], [110.117835, -7.643263], [110.115662, -7.643229], [110.115705, -7.644987]]]}}",
+      "coarseCellId": "G0.05_2202_-153",
+      "coarseCellAreaKm2": 30.71,
+      "coarseCenterLonLat": [
+        110.125,
+        -7.625
+      ],
+      "art2_28Attested": {
+        "ok": true,
+        "geometryType": "Polygon",
+        "areaHa": 4.5895,
+        "requiresPolygon": true
+      },
       "cropMeta": {
         "file": "kpg-04.crop.bin.zlib",
         "tx": 3399,
         "ty": 1027,
         "tileOffset": 33670020713,
         "tileByteCount": 14753,
-        "cropOriginPx": [
-          3481337,
-          1051665
-        ],
-        "cropSize": [
-          128,
-          128
-        ],
-        "centerLonLat": [
-          110.116792,
-          -7.644125
-        ],
         "rawSha256": "a58ce7fb05f9711c6d3278283103b41912dd0e52b8180012d8bfd61f318f6ff9",
         "compressedBytes": 609,
         "verifiedPolygonPixels": 543,
@@ -118,31 +116,28 @@
       "eudrDocPremiumUsdKg": 0.25,
       "premiumTag": "DEMO_PARAMETER",
       "hasEstdb": true,
-      "estdbRef": "e-STDB-DIY-GK-2026-1102",
       "agroforestryType": "Open smallholder cacao garden (<= 4.0 ha single Point allowed under EUDR Art. 2(28))",
       "offerTtlHours": 48,
-      "rawGeoJson": "{\"type\":\"Feature\",\"properties\":{\"lot_id\":\"NGL-11\",\"area_ha\":1.8,\"commodity\":\"cacao\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[110.500625, -7.813958]}}",
+      "coarseCellId": "G0.05_2210_-157",
+      "coarseCellAreaKm2": 30.69,
+      "coarseCenterLonLat": [
+        110.525,
+        -7.825
+      ],
+      "art2_28Attested": {
+        "ok": true,
+        "geometryType": "Point",
+        "areaHa": 1.8,
+        "requiresPolygon": false
+      },
       "cropMeta": {
         "file": "ngl-11.crop.bin.zlib",
         "tx": 3404,
         "ty": 1029,
         "tileOffset": 33709714362,
         "tileByteCount": 2479,
-        "cropOriginPx": [
-          3485943,
-          1053703
-        ],
-        "cropSize": [
-          128,
-          128
-        ],
-        "centerLonLat": [
-          110.500625,
-          -7.813958
-        ],
         "rawSha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
-        "compressedBytes": 39,
-        "verifiedPointPixel": 0
+        "compressedBytes": 39
       }
     },
     "TMG-09": {
@@ -155,31 +150,29 @@
       "geometryType": "Polygon",
       "volumeKg": 3100,
       "fobBaseUsdKg": 4.2,
-      "eudrDocPremiumUsdKg": 0.0,
+      "eudrDocPremiumUsdKg": 0,
       "premiumTag": "DEMO_PARAMETER",
       "hasEstdb": false,
-      "estdbRef": null,
       "agroforestryType": "Missing Kementan e-STDB & non-forest land-use proof",
       "offerTtlHours": 24,
-      "rawGeoJson": "{\"type\":\"Feature\",\"properties\":{\"lot_id\":\"TMG-09\",\"area_ha\":6.1879,\"commodity\":\"coffee\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[109.977698, -7.303959], [109.980219, -7.303919], [109.980169, -7.301958], [109.977647, -7.301918], [109.977698, -7.303959]]]}}",
+      "coarseCellId": "G0.05_2199_-147",
+      "coarseCellAreaKm2": 30.73,
+      "coarseCenterLonLat": [
+        109.975,
+        -7.325
+      ],
+      "art2_28Attested": {
+        "ok": true,
+        "geometryType": "Polygon",
+        "areaHa": 6.1879,
+        "requiresPolygon": true
+      },
       "cropMeta": {
         "file": "tmg-09.crop.bin.zlib",
         "tx": 3398,
         "ty": 1023,
         "tileOffset": 33588691039,
         "tileByteCount": 14099,
-        "cropOriginPx": [
-          3479683,
-          1047571
-        ],
-        "cropSize": [
-          128,
-          128
-        ],
-        "centerLonLat": [
-          109.978958,
-          -7.302958
-        ],
         "rawSha256": "5fcc779831e46296e53e9323a58f46f3497c4adc5e4b296e351a6d7fcac31fd1",
         "compressedBytes": 427,
         "verifiedPolygonPixels": 726,
@@ -201,29 +194,24 @@
       "eudrDocPremiumUsdKg": 0.35,
       "premiumTag": "DEMO_PARAMETER",
       "hasEstdb": true,
-      "estdbRef": "e-STDB-DIY-KPG-2026-0001-WITHDRAWN",
-      "revoked": true,
-      "revokedAt": "2026-12-28T09:00:00Z",
-      "revocationReason": "Co-op custodian withdrew pre-qualification offer after buyer failed verification.",
-      "rawGeoJson": "{\"type\":\"Feature\",\"properties\":{\"lot_id\":\"LOT-REVOKED-001\",\"area_ha\":4.5895,\"commodity\":\"coffee\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[110.115705, -7.644987], [110.117878, -7.644952], [110.117835, -7.643263], [110.115662, -7.643229], [110.115705, -7.644987]]]}}",
+      "coarseCellId": "G0.05_2202_-153",
+      "coarseCellAreaKm2": 30.71,
+      "coarseCenterLonLat": [
+        110.125,
+        -7.625
+      ],
+      "art2_28Attested": {
+        "ok": true,
+        "geometryType": "Polygon",
+        "areaHa": 4.5895,
+        "requiresPolygon": true
+      },
       "cropMeta": {
         "file": "kpg-04.crop.bin.zlib",
         "tx": 3399,
         "ty": 1027,
         "tileOffset": 33670020713,
         "tileByteCount": 14753,
-        "cropOriginPx": [
-          3481337,
-          1051665
-        ],
-        "cropSize": [
-          128,
-          128
-        ],
-        "centerLonLat": [
-          110.116792,
-          -7.644125
-        ],
         "rawSha256": "a58ce7fb05f9711c6d3278283103b41912dd0e52b8180012d8bfd61f318f6ff9",
         "compressedBytes": 609,
         "verifiedPolygonPixels": 543,

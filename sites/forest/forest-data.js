@@ -65,14 +65,20 @@ export function parseCoarseCellId(cellId) {
 export async function getReferenceState() {
   const spec = await loadSpec();
   let revFile = { status: "ACTIVE", revokedCellIds: [] };
+  let revocationUnavailable = false;
   try {
     const res = await fetch(REVOCATIONS_URL, { cache: "no-store" });
     if (res.ok) revFile = await res.json();
-  } catch { /* fallback to ACTIVE */ }
+    else revocationUnavailable = true;
+  } catch {
+    revocationUnavailable = true;
+  }
 
-  const effectiveStatus = localDatasetRevoked || revFile.status === "REVOKED" ? "REVOKED" : "ACTIVE";
+  const effectiveStatus = localDatasetRevoked || revFile.status === "REVOKED"
+    ? "REVOKED"
+    : (revocationUnavailable ? "REVOCATION_UNAVAILABLE" : "ACTIVE");
   return {
-    ok: true,
+    ok: !revocationUnavailable,
     node: "patok-forest.faizzz.web.id",
     datasetId: "JRC_GFC2020_V4_COG",
     status: effectiveStatus,
@@ -115,12 +121,14 @@ export async function checkCanopyBaseline({ cellId, simulateLiveLookup = true })
   }
 
   const state = await getReferenceState();
-  if (state.status === "REVOKED") {
+  if (state.status === "REVOKED" || state.status === "REVOCATION_UNAVAILABLE") {
     return {
       ok: false,
-      status: "REVOKED",
+      status: state.status,
       cellId,
-      reason: "REVOKED — do not query. Custodian paused JRC GFC2020 V4 reference dataset distribution.",
+      reason: state.status === "REVOKED"
+        ? "REVOKED — do not query. Custodian paused JRC GFC2020 V4 reference dataset distribution."
+        : "Revocation feed unavailable; failing closed until /revocations.json is reachable.",
     };
   }
 
@@ -128,7 +136,7 @@ export async function checkCanopyBaseline({ cellId, simulateLiveLookup = true })
   let pointerMode = "live_cog_index_range";
   let tileTx, tileTy, tileOffset, tileByteCount, etag, elapsedMs = 0;
 
-  // Match known regional tile metadata as instant fallback if Source.coop index times out (>3500 ms)
+  // Match known regional tile metadata as instant fallback if Source.coop index times out (>6000 ms)
   const fallbackByCell = {
     "G0.05_2202_-153": spec.lots["KPG-04"].cropMeta,
     "G0.05_2210_-157": spec.lots["NGL-11"].cropMeta,
@@ -139,7 +147,7 @@ export async function checkCanopyBaseline({ cellId, simulateLiveLookup = true })
     try {
       const livePtr = await resolveTilePointer(parsed.centerLon, parsed.centerLat, {
         url: spec.cog.url || DEFAULT_JRC_COG_URL,
-        timeoutMs: spec.cog.timeoutMs || 3500,
+        timeoutMs: spec.cog.timeoutMs || 6000,
         knownIfd0: spec.cog.ifd0,
         expectedEtag: spec.cog.etag,
       });
