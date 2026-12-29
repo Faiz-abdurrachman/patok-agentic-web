@@ -22,7 +22,7 @@
   --color-ink: #19221D;
   --color-ink-secondary: #4D5B53;
   --color-ink-muted: #5C6961;
-  --color-ink-fade: #8A938C;
+  --color-ink-fade: #637068;
 
   --color-clay: #A83E28;
   --color-clay-soft: #F7E7E2;
@@ -336,9 +336,9 @@ select:disabled {
   justify-content: center;
   gap: 10px var(--space-6);
   font-family: var(--font-display);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 
@@ -505,9 +505,7 @@ select:disabled {
   padding: var(--space-5) var(--space-4);
   border-radius: var(--radius-lg);
   border: 1.5px solid rgba(22, 58, 42, 0.16);
-  background: var(--color-glass-strong);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-sans);
   overflow: hidden;
@@ -547,7 +545,7 @@ select:disabled {
 .lot-card__area {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--color-ink-muted);
   white-space: nowrap;
   flex-shrink: 0;
@@ -568,7 +566,7 @@ select:disabled {
 
 .lot-card__state {
   font-family: var(--font-display);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--color-leaf);
   margin-top: auto;
@@ -577,16 +575,14 @@ select:disabled {
 .lot-card__state--alert {
   background: var(--color-clay);
   color: var(--color-surface);
-  padding: 2px 10px;
+  padding: 3px 10px;
   border-radius: var(--radius-pill);
 }
 
 /* Signature Canopy Green Scalloped Showcase Frame (Unifies Sec 3, Sec 4 & Subpages) */
 .canopy-card,
 .glass-stage {
-  background: var(--color-glass-strong);
-  backdrop-filter: var(--blur-glass);
-  -webkit-backdrop-filter: var(--blur-glass);
+  background: var(--color-surface);
   border: 1.5px solid rgba(22, 58, 42, 0.14);
   box-shadow: var(--shadow-glass);
   border-radius: var(--radius-xl);
@@ -659,8 +655,6 @@ select:disabled {
   border-radius: var(--radius-pill);
   background: rgba(253, 252, 249, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.24);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 
 .subtab-btn {
@@ -721,6 +715,10 @@ select:disabled {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+.metric-list--spaced {
+  margin-bottom: var(--space-6);
+}
+
 .metric-item {
   min-width: 0;
 }
@@ -752,7 +750,7 @@ select:disabled {
 
 .metric-item__sub {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.4;
   color: var(--color-ink-muted);
   margin-top: 4px;
@@ -1049,7 +1047,7 @@ select:disabled {
 .qr-plate__meta {
   min-width: 0;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--color-ink-muted);
   line-height: 1.6;
 }
@@ -1065,7 +1063,7 @@ select:disabled {
 
 .qr-plate__line {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--color-ink-muted);
   margin-top: 2px;
   overflow-wrap: anywhere;
@@ -1081,9 +1079,7 @@ select:disabled {
    SECTION 3B: SCALLOPED CANOPY AGENT CONSOLE (ALWAYS DOM-VISIBLE)
    ========================================================================== */
 .agent-console {
-  background: var(--color-glass-strong);
-  backdrop-filter: var(--blur-glass);
-  -webkit-backdrop-filter: var(--blur-glass);
+  background: var(--color-surface);
   border: 1.5px solid rgba(22, 58, 42, 0.14);
   border-radius: var(--radius-xl);
   overflow: hidden;
@@ -1238,7 +1234,7 @@ dialog.assistant-review p {
 /* Playground Two-Column Balanced Grid */
 .playground-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.14fr) minmax(390px, 0.86fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: var(--space-6);
 }
@@ -1282,10 +1278,14 @@ dialog.assistant-review p {
 .site-footer__links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-5);
+  gap: var(--space-2) var(--space-5);
 }
 
 .site-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 2px;
   color: rgba(246, 244, 238, 0.92);
   text-decoration: none;
   font-weight: 600;
@@ -1316,8 +1316,8 @@ dialog.assistant-review p {
   .site-nav {
     grid-template-columns: 1fr;
     justify-items: center;
-    padding: 10px 12px;
-    gap: var(--space-1);
+    padding: 8px 10px;
+    gap: 2px;
   }
   .site-nav__brand {
     order: -1;
@@ -1346,17 +1346,20 @@ dialog.assistant-review p {
     padding-right: var(--space-4);
   }
   .hero-card {
-    min-height: 460px;
+    min-height: 490px;
     padding: var(--space-4) var(--space-4) var(--space-6);
   }
   .hero-card__content {
-    margin-top: 72px;
+    margin-top: 52px;
     padding: 0 var(--space-2);
   }
   .hero-ribbon {
-    font-size: 10.5px;
-    gap: 8px 14px;
+    font-size: 12px;
+    gap: 8px 18px;
     padding: 12px var(--space-4);
+  }
+  .hero-ribbon__sep {
+    display: none;
   }
   .story-band {
     padding: var(--space-8) var(--space-4) var(--space-6);
@@ -1379,6 +1382,19 @@ dialog.assistant-review p {
   .lot-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-3);
+  }
+  .lot-card {
+    padding: var(--space-4) var(--space-3);
+  }
+  .lot-card__head {
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .lot-card__id {
+    font-size: 12.5px;
+    text-align: center;
+    white-space: nowrap;
   }
   .canopy-card,
   .glass-stage,
@@ -1416,5 +1432,16 @@ dialog.assistant-review p {
   .qr-plate {
     flex-direction: column;
     align-items: flex-start;
+  }
+  /* Guarantee 44px touch targets inside stock upstream Neuro SAN agent widget on mobile */
+  #agent-app button,
+  #agent-app input,
+  #agent-app select,
+  #agent-app summary {
+    min-height: 44px !important;
+  }
+  #agent-app summary {
+    display: flex;
+    align-items: center;
   }
 }

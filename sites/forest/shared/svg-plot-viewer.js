@@ -148,7 +148,9 @@ export function renderSurveyPlate(container, state) {
       x: W / 2, y: lockBoxY + 58, "text-anchor": "middle",
       fill: state.revoked ? "#FDFCF9" : "#2D6E4E",
       "font-size": 10, "font-weight": 700, "font-family": "ui-monospace, monospace",
-    }, state.flagged
+    }, state.revoked
+      ? "Satellite read halted (REVOKED)"
+      : state.flagged
       ? `2020 Canopy: ${state.canopyOverlapPct ?? 0}% (18% ESSD prior)`
       : "2020 Canopy: 0.0% clear"));
   }
