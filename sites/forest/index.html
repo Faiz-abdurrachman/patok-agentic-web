@@ -4,95 +4,92 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Patok Forest: EU JRC GFC2020 V4 Reference Node</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231F1510'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='9.5' fill='none' stroke='%23F5F2EC' stroke-width='2' transform='rotate(-26 16 16)'/%3E%3Cpath d='M12.2 9.4c1.6 3.2 4.8 4.4 3.6 6.6-1.2 2.2 1.8 3.4 3.6 5.6' fill='none' stroke='%23F5F2EC' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23193827'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='9.5' fill='none' stroke='%23F7F3EA' stroke-width='2' transform='rotate(-26 16 16)'/%3E%3Cpath d='M12.2 9.4c1.6 3.2 4.8 4.4 3.6 6.6-1.2 2.2 1.8 3.4 3.6 5.6' fill='none' stroke='%23E1EFE4' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="./assistant.css">
-    <link rel="stylesheet" href="./shared/patok-theme.css?v=8">
-    <script type="module" src="./app.js?v=8"></script>
-    <script type="module" src="./site.js?v=8"></script>
+    <link rel="stylesheet" href="./shared/patok-theme.css?v=10">
+    <script type="module" src="./app.js?v=10"></script>
+    <script type="module" src="./site.js?v=10"></script>
   </head>
   <body>
-    <header class="origin-bar">
-      <div class="origin-bar__inner">
-        <div class="origin-bar__group">
-          <a href="./" class="brand-mark">
-            <span class="brand-mark__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                <ellipse cx="12" cy="12" rx="5.5" ry="8.2" transform="rotate(-26 12 12)"/>
-                <path d="M9 6.6c1.4 2.7 4 3.8 3 5.6-1 1.7 1.4 3 3 4.8"/>
-              </svg>
-            </span>
-            Patok Forest
-          </a>
-          <span class="origin-host" id="origin-pill">patok-forest.faizzz.web.id</span>
+    <header class="nav-wrap">
+      <nav class="glass-nav glass-nav--sticky" aria-label="Forest node navigation">
+        <div class="glass-nav__group">
+          <span class="glass-nav__cell" id="origin-pill" style="cursor:default;">patok-forest.faizzz.web.id</span>
         </div>
-        <nav class="origin-bar__group" aria-label="Forest node links">
-          <a href="./agent-manifest.json" class="origin-link">Manifest</a>
-          <a href="./revocations.json" class="origin-link">Revocations</a>
-          <a href="https://patok.faizzz.web.id" class="origin-link">Importer Desk</a>
-        </nav>
-      </div>
+
+        <a href="./" class="glass-nav__brand">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+            <ellipse cx="12" cy="12" rx="5.5" ry="8.2" transform="rotate(-26 12 12)"/>
+            <path d="M9 6.6c1.4 2.7 4 3.8 3 5.6-1 1.7 1.4 3 3 4.8"/>
+          </svg>
+          PATOK FOREST
+        </a>
+
+        <div class="glass-nav__group glass-nav__group--right">
+          <a href="./agent-manifest.json" class="glass-nav__cell">Manifest</a>
+          <a href="./revocations.json" class="glass-nav__cell">Revocations</a>
+          <a href="https://patok.faizzz.web.id" class="glass-nav__cell">Importer Desk</a>
+        </div>
+      </nav>
     </header>
 
     <main class="shell">
-      <section class="masthead">
+      <section class="subpage-head">
         <div>
-          <h1 class="masthead__title">Forest Reference Node</h1>
-          <p class="masthead__sub">
+          <h1 class="subpage-head__title">Forest Reference Node</h1>
+          <p class="subpage-head__sub">
             Public leaf node serving compact (&lt; 2 KB) EU JRC GFC2020 V4 tile pointers for 5 km coarse cells.
           </p>
         </div>
-        <div class="masthead__meta">
+        <div class="subpage-head__meta">
           <span id="dataset-status-badge" class="status-label">Active · JRC GFC2020 V4</span>
-          <span>Public bridge: callerOrigins ["*"]</span>
         </div>
       </section>
 
       <div class="workbench">
-        <div class="workbench__main">
-          <section class="ledger-section">
-            <div class="section-head">
-              <h2 class="section-title">Provenance &amp; Error Boundary</h2>
-              <span class="section-note">Non-binding 2020 baseline</span>
+        <div class="desk-stage">
+          <div class="section-bar" style="margin-bottom:4px;">
+            <h2 class="section-bar__title" style="font-size:17px;">Provenance &amp; Error Boundary</h2>
+            <span class="section-bar__note">Non-binding 2020 baseline</span>
+          </div>
+          <div class="metric-strip metric-strip--4">
+            <div class="metric-cell">
+              <div class="metric-cell__label">Primary Paper</div>
+              <div class="metric-cell__val metric-cell__val--sm">Bourgoin et al., ESSD 2026</div>
             </div>
-            <div class="metric-strip metric-strip--4">
-              <div class="metric-cell">
-                <div class="metric-cell__label">Primary Paper</div>
-                <div class="metric-cell__val metric-cell__val--sm">Bourgoin et al., ESSD 2026</div>
-              </div>
-              <div class="metric-cell">
-                <div class="metric-cell__label">Accuracy</div>
-                <div class="metric-cell__val metric-cell__val--sm">91% (10m)</div>
-              </div>
-              <div class="metric-cell">
-                <div class="metric-cell__label">Commission Error</div>
-                <div class="metric-cell__val metric-cell__val--sm">18% Shade Coffee</div>
-              </div>
-              <div class="metric-cell">
-                <div class="metric-cell__label">Legal Scope</div>
-                <div class="metric-cell__val metric-cell__val--sm">2020 Baseline Only</div>
-              </div>
+            <div class="metric-cell">
+              <div class="metric-cell__label">Accuracy</div>
+              <div class="metric-cell__val metric-cell__val--sm">91% (10m)</div>
             </div>
-          </section>
+            <div class="metric-cell">
+              <div class="metric-cell__label">Commission Error</div>
+              <div class="metric-cell__val metric-cell__val--sm">18% Shade Coffee</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-cell__label">Legal Scope</div>
+              <div class="metric-cell__val metric-cell__val--sm">2020 Baseline Only</div>
+            </div>
+          </div>
 
-          <section class="ledger-section">
-            <div class="section-head">
-              <h2 class="section-title">5 km Cell Byte-Range Lookup</h2>
-              <span class="section-note">Zero raw GPS collected</span>
-            </div>
-            <div class="btn-row" style="margin-top:0;">
-              <select id="cell-select" class="input-field" style="flex:1;min-width:220px;" aria-label="Select 5 km coarse cell">
-                <option value="G0.05_2202_-153">G0.05_2202_-153 : Samigaluh, Kulon Progo (KPG-04)</option>
-                <option value="G0.05_2210_-157">G0.05_2210_-157 : Patuk, Gunungkidul (NGL-11)</option>
-                <option value="G0.05_2199_-147">G0.05_2199_-147 : Sindoro Slope, Temanggung (TMG-09)</option>
-              </select>
-              <button type="button" id="btn-resolve-pointer" class="btn btn--primary">Resolve Pointer</button>
-              <button type="button" id="btn-toggle-revoke" class="btn">Simulate Revocation</button>
-            </div>
-            <pre id="pointer-output" class="mono-box">Loading pointer…</pre>
-          </section>
+          <div class="stage-divider"></div>
+
+          <div class="section-bar">
+            <h2 class="section-bar__title" style="font-size:17px;">5 km Cell Byte-Range Lookup</h2>
+            <span class="section-bar__note">Public bridge · callerOrigins ["*"]</span>
+          </div>
+          <div class="btn-row" style="margin-top:0;">
+            <select id="cell-select" class="input-field" style="flex:1;min-width:220px;" aria-label="Select 5 km coarse cell">
+              <option value="G0.05_2202_-153">G0.05_2202_-153 : Samigaluh, Kulon Progo (KPG-04)</option>
+              <option value="G0.05_2210_-157">G0.05_2210_-157 : Patuk, Gunungkidul (NGL-11)</option>
+              <option value="G0.05_2199_-147">G0.05_2199_-147 : Sindoro Slope, Temanggung (TMG-09)</option>
+            </select>
+            <button type="button" id="btn-resolve-pointer" class="btn btn--primary">Resolve Pointer</button>
+            <button type="button" id="btn-toggle-revoke" class="btn btn--danger">Simulate Revocation</button>
+          </div>
+          <pre id="pointer-output" class="mono-box">Loading pointer…</pre>
         </div>
 
-        <aside id="assistant" class="workbench__side" aria-label="Reference Agent">
+        <aside id="assistant" class="desk-agent" aria-label="Reference Agent">
           <p id="assistant-status" role="status" class="quiet-copy">Connecting assistant…</p>
           <div id="agent-app">
             <div data-ns-slot="header"></div>
@@ -104,11 +101,18 @@
           </div>
         </aside>
       </div>
-
-      <footer class="patok-footer">
-        <span>Patok Forest Node · MIT</span>
-        <span>data.source.coop/epoch/jrc-global-forest-cover-2020/v4 · doi:10.5194/essd-18-1331-2026</span>
-      </footer>
     </main>
+
+    <div class="forest-footer-wrap">
+      <svg class="wave-scallop" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,18 C40,0 80,32 120,18 C160,0 200,32 240,18 C280,0 320,32 360,18 C400,0 440,32 480,18 C520,0 560,32 600,18 C640,0 680,32 720,18 C760,0 800,32 840,18 C880,0 920,32 960,18 C1000,0 1040,32 1080,18 C1120,0 1160,0 1200,20 L1200,26 L0,26 Z" fill="#193827"/>
+      </svg>
+      <footer class="forest-footer">
+        <div class="forest-footer__inner">
+          <span class="forest-footer__brand">PATOK FOREST NODE · MIT</span>
+          <span>data.source.coop/epoch/jrc-global-forest-cover-2020/v4 · doi:10.5194/essd-18-1331-2026</span>
+        </div>
+      </footer>
+    </div>
   </body>
 </html>

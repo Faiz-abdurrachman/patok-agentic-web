@@ -1,11 +1,12 @@
 /**
- * Co-op Admin Private Vault UI for patok-coop.faizzz.web.id.
+ * Co-op Admin Private Vault UI for patok-coop.faizzz.web.id (Patok V4 Playful Canopy Green).
  * 100% createElement + textContent (ZERO .innerHTML; strict CSP Trusted Types safe).
  */
 
 import { coopVault } from "./coop-vault.js";
-import { renderSurveyPlate } from "./shared/svg-plot-viewer.js?v=8";
+import { renderSurveyPlate } from "./shared/svg-plot-viewer.js?v=9";
 import { renderPortableCardQr } from "./shared/qr-svg.js";
+import { createLotIllustration } from "./shared/coffee-icons.js?v=9";
 import { PatokBudgetGuard, installSessionCleanupFix } from "./shared/patok-budget-guard.js";
 
 export const budgetGuard = new PatokBudgetGuard({ softWarnUsd: 0.05, hardCapUsd: 0.10 });
@@ -53,34 +54,42 @@ async function initCoopPage() {
       btn.className = "lot-row";
       btn.setAttribute("aria-current", lot.lotId === activeLotId ? "true" : "false");
 
+      const top = document.createElement("div");
+      top.className = "lot-row__top";
       const idSpan = document.createElement("span");
       idSpan.className = "lot-row__id";
       idSpan.textContent = lot.lotId;
+      const areaSpan = document.createElement("span");
+      areaSpan.className = "lot-row__area";
+      areaSpan.textContent = `${lot.areaHa} ha`;
+      top.append(idSpan, areaSpan);
+
+      const isCacao = /cacao/i.test(lot.title);
+      const kind = lot.revoked ? "revoked" : (!lot.hasEstdb ? "warning" : (isCacao ? "cacao" : "coffee"));
+      const art = createLotIllustration(kind);
 
       const nameSpan = document.createElement("span");
       nameSpan.className = "lot-row__name";
-      nameSpan.textContent = lot.title.replace(/\s+Lot\s+[A-Z0-9-]+$/i, "");
-
-      const metaSpan = document.createElement("span");
-      metaSpan.className = "lot-row__meta";
-      metaSpan.textContent = `${lot.areaHa} ha ${lot.geometryType}`;
+      nameSpan.textContent = lot.lotId === "LOT-REVOKED-001"
+        ? "Menoreh Withdrawn Lot"
+        : lot.title.replace(/\s+Lot\s+[A-Z0-9-]+$/i, "");
 
       const stateSpan = document.createElement("span");
       if (lot.revoked) {
-        stateSpan.className = "lot-row__state lot-row__state--solid";
+        stateSpan.className = "lot-row__state lot-row__state--alert";
         stateSpan.textContent = "REVOKED";
       } else if (lot.released) {
         stateSpan.className = "lot-row__state";
         stateSpan.textContent = "Released";
       } else if (!lot.hasEstdb) {
-        stateSpan.className = "lot-row__state lot-row__state--solid";
+        stateSpan.className = "lot-row__state lot-row__state--alert";
         stateSpan.textContent = "NO e-STDB";
       } else {
         stateSpan.className = "lot-row__state";
         stateSpan.textContent = "Sealed";
       }
 
-      btn.append(idSpan, nameSpan, metaSpan, stateSpan);
+      btn.append(top, art, nameSpan, stateSpan);
 
       btn.addEventListener("click", async () => {
         activeLotId = lot.lotId;
