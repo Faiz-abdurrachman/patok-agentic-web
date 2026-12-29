@@ -65,7 +65,7 @@ export function renderPortableCardQr(containerEl, card) {
   const bg = document.createElementNS(SVG_NS, "rect");
   bg.setAttribute("width", String(total));
   bg.setAttribute("height", String(total));
-  bg.setAttribute("fill", "#FDFCFA");
+  bg.setAttribute("fill", "#FDFBF7");
   svg.appendChild(bg);
 
   const pathParts = [];
@@ -78,7 +78,7 @@ export function renderPortableCardQr(containerEl, card) {
   }
   const path = document.createElementNS(SVG_NS, "path");
   path.setAttribute("d", pathParts.join(""));
-  path.setAttribute("fill", "#1F1510");
+  path.setAttribute("fill", "#193827");
   svg.appendChild(path);
 
   const meta = document.createElement("div");
