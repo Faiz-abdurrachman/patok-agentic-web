@@ -30,7 +30,7 @@ export const ESSD_2026_METADATA = Object.freeze({
 const HEADER_CACHE = new Map();
 const TILE_CACHE = new Map();
 
-async function fetchRangeBytes(url, start, end, timeoutMs = 3500) {
+async function fetchRangeBytes(url, start, end, timeoutMs = 6000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -159,7 +159,7 @@ export function parseBigTiffIfd0(buf) {
  * If knownIfd0 + expectedEtag are provided, still parses dynamically if cache empty or ETag changed.
  */
 export async function loadCogHeader(url = DEFAULT_JRC_COG_URL, opts = {}) {
-  const timeoutMs = opts.timeoutMs ?? 3500;
+  const timeoutMs = opts.timeoutMs ?? 6000;
   if (opts.knownIfd0 && !opts.forceFetch) {
     return { ifd0: opts.knownIfd0, etag: opts.expectedEtag || null, headerBytesFetched: 0 };
   }
@@ -190,7 +190,7 @@ export function lonLatToRaster(lon, lat, ifd0) {
  */
 export async function resolveTilePointer(lon, lat, opts = {}) {
   const url = opts.url || DEFAULT_JRC_COG_URL;
-  const timeoutMs = opts.timeoutMs ?? 3500;
+  const timeoutMs = opts.timeoutMs ?? 6000;
   const t0 = performance.now();
   const { ifd0, etag, headerBytesFetched } = await loadCogHeader(url, opts);
   const { tx, ty } = lonLatToRaster(lon, lat, ifd0);
@@ -220,7 +220,7 @@ export async function resolveTilePointer(lon, lat, opts = {}) {
  * Fetch and decompress a single 1024x1024 10m JRC uint8 tile using a resolved tile pointer.
  */
 export async function fetchTilePixels(pointer, opts = {}) {
-  const timeoutMs = opts.timeoutMs ?? 3500;
+  const timeoutMs = opts.timeoutMs ?? 6000;
   const cacheKey = `${pointer.cogUrl}::${pointer.tileTx}:${pointer.tileTy}`;
   if (TILE_CACHE.has(cacheKey)) {
     return { ...TILE_CACHE.get(cacheKey), cacheHit: true };
@@ -271,7 +271,7 @@ export async function fetchTilePixels(pointer, opts = {}) {
  * }} [opts]
  */
 export async function evaluateCanopyBaselineLocal(geometry, opts = {}) {
-  const timeoutMs = opts.timeoutMs ?? 3500;
+  const timeoutMs = opts.timeoutMs ?? 6000;
   const bbox = computeBbox(geometry);
   const centerLon = (bbox[0] + bbox[2]) / 2;
   const centerLat = (bbox[1] + bbox[3]) / 2;

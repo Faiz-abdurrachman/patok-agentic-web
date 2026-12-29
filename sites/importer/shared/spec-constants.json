@@ -21,7 +21,7 @@
   "cog": {
     "url": "https://data.source.coop/epoch/jrc-global-forest-cover-2020/v4/JRC_GFC2020_V4_COG.tif",
     "etag": "\"16e938345f73430811caa991eee269ae-604\"",
-    "timeoutMs": 3500,
+    "timeoutMs": 6000,
     "ifd0": {
       "width": 4320000,
       "height": 1680000,
