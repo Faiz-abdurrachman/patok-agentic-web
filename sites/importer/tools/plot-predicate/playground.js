@@ -11,7 +11,8 @@ import {
   buildPortableCard,
   verifyPortableCard,
 } from "../../vendor/plot-predicate-js/index.js";
-import { renderPortableCardQr } from "../../shared/qr-svg.js";
+import { renderPortableCardQr } from "../../shared/qr-svg.js?v=11";
+import { setStatusBadge } from "../../shared/dom-helpers.js?v=11";
 
 const EUDR_PRESETS = {
   point399: {
@@ -54,11 +55,7 @@ const SCHEMA_CLEAN = {
   },
 };
 
-function setBadge(el, text, variant) {
-  if (!el) return;
-  el.textContent = text;
-  el.className = `badge badge--${variant}`;
-}
+const setBadge = setStatusBadge;
 
 function initPlayground() {
   const eudrInput = document.getElementById("pg-eudr-input");

@@ -1,6 +1,7 @@
 /**
- * Razor-thin 1-screen UI for patok-forest.faizzz.web.id.
- * 100% createElement + textContent (ZERO .innerHTML; strict CSP Trusted Types safe).
+ * Public Leaf Forest Reference Node Controller for patok-forest.faizzz.web.id (Patok V5).
+ * Modular clean code using shared/dom-helpers.js.
+ * 100% Trusted-Types safe (ZERO .innerHTML).
  */
 
 import {
@@ -9,12 +10,24 @@ import {
   setLocalDatasetRevoked,
   isLocalDatasetRevoked,
 } from "./forest-data.js";
+import { resolveOriginUrl, setStatusBadge } from "./shared/dom-helpers.js?v=11";
 import { PatokBudgetGuard, installSessionCleanupFix } from "./shared/patok-budget-guard.js";
 
 export const budgetGuard = new PatokBudgetGuard({ softWarnUsd: 0.05, hardCapUsd: 0.10 });
 if (typeof window !== "undefined") {
   budgetGuard.install(window);
   installSessionCleanupFix();
+}
+
+function wirePartnerLinks() {
+  const importerUrl = resolveOriginUrl("importer");
+  const coopUrl = resolveOriginUrl("coop");
+  for (const id of ["link-importer-home", "footer-importer-link"]) {
+    const el = document.getElementById(id);
+    if (el) el.href = importerUrl;
+  }
+  const coopEl = document.getElementById("footer-coop-link");
+  if (coopEl) coopEl.href = coopUrl;
 }
 
 async function initForestPage() {
@@ -27,13 +40,12 @@ async function initForestPage() {
   const resolveBtn = document.getElementById("btn-resolve-pointer");
   const toggleRevBtn = document.getElementById("btn-toggle-revoke");
 
+  wirePartnerLinks();
+
   async function refreshStatus() {
     const st = await getReferenceState();
     const revoked = st.status === "REVOKED";
-    if (statusBadge) {
-      statusBadge.textContent = revoked ? "REVOKED" : "Active · JRC GFC2020 V4";
-      statusBadge.className = `badge ${revoked ? "badge--red" : "badge--pine"}`;
-    }
+    setStatusBadge(statusBadge, revoked ? "REVOKED" : "Active · JRC GFC2020 V4", revoked ? "red" : "pine");
     if (toggleRevBtn) {
       toggleRevBtn.textContent = revoked ? "Restore Dataset" : "Simulate Revocation";
     }
