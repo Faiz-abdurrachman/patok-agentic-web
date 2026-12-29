@@ -1,13 +1,12 @@
 /**
  * Flagship EU Importer Desk UI for patok.faizzz.web.id.
- * 100% createElement / createElementNS + textContent (ZERO .innerHTML — CSP Trusted Types safe!).
- * ZERO cross-origin iframes or fetches on page load (strict P5 partnerBefore compliance!).
+ * 100% createElement / createElementNS + textContent (ZERO .innerHTML; strict CSP Trusted Types safe).
+ * ZERO cross-origin iframes or fetches on page load (strict P5 partnerBefore compliance).
  */
 
 import { importerDesk } from "./importer-desk.js";
-import { renderSurveyPlate } from "./shared/svg-plot-viewer.js?v=4";
+import { renderSurveyPlate } from "./shared/svg-plot-viewer.js?v=8";
 import { renderPortableCardQr } from "./shared/qr-svg.js";
-import { createCommodityIcon } from "./shared/coffee-icons.js";
 import {
   PatokBudgetGuard,
   installSessionCleanupFix,
@@ -45,16 +44,9 @@ function setBadge(el, text, variant) {
   el.className = `badge badge--${variant}`;
 }
 
-function markStep(stepId, state) {
-  const el = document.getElementById(stepId);
-  if (!el) return;
-  el.classList.remove("is-active", "is-done");
-  if (state) el.classList.add(state);
-}
-
 async function initImporterPage() {
   const originEl = document.getElementById("origin-pill");
-  if (originEl) originEl.textContent = `ORIGIN: ${window.location.origin}`;
+  if (originEl) originEl.textContent = window.location.host || window.location.origin;
 
   const lotListEl = document.getElementById("lot-list");
   const svgContainer = document.getElementById("survey-svg-plate");
@@ -73,14 +65,12 @@ async function initImporterPage() {
   const cardVerifyOut = document.getElementById("portable-card-result");
   const evalSummaryEl = document.getElementById("eval-provenance-summary");
 
-  // Budget Guard UI elements
   const budgetTextEl = document.getElementById("budget-meter-text");
   const budgetFillEl = document.getElementById("budget-bar-fill");
   const budgetStatusEl = document.getElementById("budget-status-badge");
   const budgetCapInput = document.getElementById("budget-cap-input");
   const auditPreEl = document.getElementById("audit-log-out");
 
-  // 3 Calm Workspace Sub-Tabs (Live Screening | BYOK & Budget | QR Card & Proof)
   const subtabViews = {
     screening: document.getElementById("subtab-screening"),
     budget: document.getElementById("subtab-budget"),
@@ -103,20 +93,18 @@ async function initImporterPage() {
   function renderBudget(snap) {
     if (budgetTextEl) {
       budgetTextEl.textContent =
-        `$${snap.spentUsd.toFixed(4)} / $${snap.hardCapUsd.toFixed(2)} Hard Cap · ${snap.totalTokens.toLocaleString()} tokens (${snap.callCount} calls · prompts_logged: 0)`;
+        `$${snap.spentUsd.toFixed(4)} / $${snap.hardCapUsd.toFixed(2)} cap · ${snap.totalTokens.toLocaleString()} tokens (${snap.callCount} calls · prompts_logged: 0)`;
     }
     if (budgetFillEl) {
       budgetFillEl.style.width = `${Math.min(100, snap.utilizationPct)}%`;
-      budgetFillEl.className = "budget-bar__fill" +
-        (snap.status === "HARD_STOP_REACHED" ? " budget-bar__fill--hit" : (snap.status === "SOFT_WARN" ? " budget-bar__fill--warn" : ""));
     }
     if (budgetStatusEl) {
       const map = {
-        OK: ["CAP ARMED", "pine"],
-        SOFT_WARN: ["SOFT WARN (>= $0.05)", "amber"],
-        HARD_STOP_REACHED: ["HARD STOP ACTIVE", "red"],
+        OK: ["Cap armed", "pine"],
+        SOFT_WARN: ["Soft warn (>= $0.05)", "amber"],
+        HARD_STOP_REACHED: ["Hard stop active", "red"],
       };
-      const [txt, v] = map[snap.status] || ["CAP ARMED", "pine"];
+      const [txt, v] = map[snap.status] || ["Cap armed", "pine"];
       setBadge(budgetStatusEl, txt, v);
     }
   }
@@ -154,12 +142,11 @@ async function initImporterPage() {
     wipeTabByokKeys();
     const btn = document.getElementById("btn-wipe-key");
     if (btn) {
-      btn.textContent = "Tab Keys Wiped";
-      setTimeout(() => { btn.textContent = "Wipe Tab Key"; }, 1800);
+      btn.textContent = "Keys Wiped";
+      setTimeout(() => { btn.textContent = "Wipe Key"; }, 1800);
     }
   });
 
-  // Labelled Persona Switcher (strictly LAZY iframe mount on click -> zero P5 partnerBefore WARN!)
   const personaViews = {
     importer: document.getElementById("view-persona-importer"),
     coop: document.getElementById("view-persona-coop"),
@@ -174,14 +161,13 @@ async function initImporterPage() {
     for (const [k, el] of Object.entries(personaViews)) {
       if (el) el.hidden = k !== target;
     }
-    if (target === "coop") {
-      markStep("step-cue-3", "is-active");
-    }
     if (target === "coop" && !mountedFrames.has("coop")) {
       const mount = document.getElementById("coop-iframe-mount");
       if (mount) {
         const iframe = document.createElement("iframe");
         iframe.className = "persona-frame";
+        iframe.width = "100%";
+        iframe.height = "780";
         iframe.title = "Patok Co-op Private Vault (Independent Origin)";
         iframe.src = resolveOriginUrl("coop");
         mount.appendChild(iframe);
@@ -193,6 +179,8 @@ async function initImporterPage() {
       if (mount) {
         const iframe = document.createElement("iframe");
         iframe.className = "persona-frame";
+        iframe.width = "100%";
+        iframe.height = "780";
         iframe.title = "Patok Forest Reference Node (Independent Origin)";
         iframe.src = resolveOriginUrl("forest");
         mount.appendChild(iframe);
@@ -205,13 +193,11 @@ async function initImporterPage() {
     btn.addEventListener("click", () => switchPersona(btn.getAttribute("data-persona")));
   });
 
-  // Listen for live revocation/decision tokens from Co-op Admin Persona iframe (storage-partition-safe!)
   window.addEventListener("message", async (ev) => {
     const allowed = [resolveOriginUrl("coop"), "https://patok-coop.faizzz.web.id"];
     if (!allowed.includes(ev.origin)) return;
     if (ev.data?.type === "patok:coop-revocation" && ev.data.revReceipt?.lotId) {
       importerDesk.revokedLots.add(ev.data.revReceipt.lotId);
-      markStep("step-cue-3", "is-done");
       await renderLotList();
       if (ev.data.revReceipt.lotId === activeLotId) await runScreen(false);
     }
@@ -228,51 +214,34 @@ async function initImporterPage() {
       btn.className = "lot-row";
       btn.setAttribute("aria-current", lot.lotId === activeLotId ? "true" : "false");
 
-      const lead = document.createElement("div");
-      lead.className = "lot-row__lead";
-
-      const isCacao = /cacao/i.test(lot.title);
-      const iconKind = lot.revoked ? "revoked" : (!lot.hasEstdb ? "warning" : (isCacao ? "cacao" : "coffee"));
-      const iconWrap = document.createElement("span");
-      iconWrap.className = `lot-row__icon-wrap${iconKind !== "coffee" ? ` lot-row__icon-wrap--${iconKind === "warning" ? "warn" : iconKind}` : ""}`;
-      iconWrap.appendChild(createCommodityIcon(iconKind));
-
-      const body = document.createElement("div");
-      body.className = "lot-row__body";
-
-      const top = document.createElement("div");
-      top.className = "lot-row__top";
       const idSpan = document.createElement("span");
       idSpan.className = "lot-row__id";
       idSpan.textContent = lot.lotId;
 
-      const badge = document.createElement("span");
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "lot-row__name";
+      nameSpan.textContent = lot.title.replace(/\s+Lot\s+[A-Z0-9-]+$/i, "");
+
+      const metaSpan = document.createElement("span");
+      metaSpan.className = "lot-row__meta";
+      metaSpan.textContent = `${lot.areaHa} ha ${lot.geometryType}`;
+
+      const stateSpan = document.createElement("span");
       if (lot.revoked) {
-        badge.className = "badge badge--red";
-        badge.textContent = "REVOKED";
+        stateSpan.className = "lot-row__state lot-row__state--solid";
+        stateSpan.textContent = "REVOKED";
       } else if (!lot.hasEstdb) {
-        badge.className = "badge badge--red";
-        badge.textContent = "NO e-STDB";
+        stateSpan.className = "lot-row__state lot-row__state--solid";
+        stateSpan.textContent = "NO e-STDB";
       } else if (lot.geometryType === "Point") {
-        badge.className = "badge badge--pine";
-        badge.textContent = `${lot.areaHa} ha Point`;
+        stateSpan.className = "lot-row__state";
+        stateSpan.textContent = "Clear";
       } else {
-        badge.className = "badge badge--amber";
-        badge.textContent = `${lot.areaHa} ha Polygon`;
+        stateSpan.className = "lot-row__state";
+        stateSpan.textContent = "e-STDB";
       }
-      top.append(idSpan, badge);
 
-      const nameEl = document.createElement("div");
-      nameEl.className = "lot-row__name";
-      nameEl.textContent = lot.title.replace(/\s+Lot\s+[A-Z0-9-]+$/i, "");
-
-      const meta = document.createElement("div");
-      meta.className = "lot-row__meta";
-      meta.textContent = `${lot.region.split(",")[0]} · $${lot.totalWithDocPremiumUsdKg}/kg [DEMO]`;
-
-      body.append(top, nameEl, meta);
-      lead.append(iconWrap, body);
-      btn.appendChild(lead);
+      btn.append(idSpan, nameSpan, metaSpan, stateSpan);
 
       btn.addEventListener("click", async () => {
         activeLotId = lot.lotId;
@@ -284,92 +253,61 @@ async function initImporterPage() {
   }
 
   async function runScreen(forceFallback = false) {
-    if (screenOut) screenOut.textContent = `Running live dynamic BigTIFF COG screening for ${activeLotId}…`;
+    if (screenOut) screenOut.textContent = `Screening ${activeLotId}…`;
     const res = await importerDesk.evaluateLotTradeoffs({ lotId: activeLotId, forceFallback });
     const probes = importerDesk.probeStepsByLot.get(activeLotId) || [];
 
-    markStep("step-cue-1", "is-done");
-    if (probes.length > 0) {
-      markStep("step-cue-2", "is-done");
-    } else {
-      markStep("step-cue-2", "is-active");
-    }
-
-    // Update status badge + 3 Stat Cushions + Plain-English Human Verdict
     if (!res.ok && res.code === "REVOKED") {
-      setBadge(statusBadge, "REVOKED — DO NOT QUERY", "red");
+      setBadge(statusBadge, "REVOKED", "red");
       if (verdictBanner) {
-        verdictBanner.className = "verdict-banner verdict-banner--red";
-        verdictBanner.textContent = `Custodian revoked access for ${activeLotId}. Cross-origin screening halted automatically — raw farm coordinates stay sealed.`;
+        verdictBanner.textContent = `${activeLotId} access was revoked by the co-op. Raw coordinates stay sealed.`;
       }
     } else if (!res.ok && res.code === "OFFER_EXPIRED") {
-      setBadge(statusBadge, "OFFER_EXPIRED (BLOCKED)", "red");
+      setBadge(statusBadge, "OFFER EXPIRED", "red");
       if (verdictBanner) {
-        verdictBanner.className = "verdict-banner verdict-banner--red";
-        verdictBanner.textContent = `48-hour screening offer TTL expired for ${activeLotId}. Deterministic policy gate rejected the query before fetching satellite data.`;
+        verdictBanner.textContent = `48h screening offer expired for ${activeLotId}. Query halted before reading satellite tiles.`;
       }
     } else if (!res.ok) {
-      setBadge(statusBadge, "NO_AGREEMENT · MISSING e-STDB", "red");
+      setBadge(statusBadge, "NO_AGREEMENT", "red");
       if (verdictBanner) {
-        verdictBanner.className = "verdict-banner verdict-banner--red";
-        verdictBanner.textContent = `${activeLotId} lacks Kementan e-STDB agroforestry proof while flagged on 2020 canopy baseline. Halted cleanly as NO_AGREEMENT.`;
+        verdictBanner.textContent = `${activeLotId} lacks Kementan e-STDB proof under a 2020 canopy flag. Halted cleanly.`;
       }
     } else if (res.canopyBaseline2020?.flagged) {
-      setBadge(statusBadge, "2020 Canopy Flag -> Agroforestry / e-STDB Needed", "amber");
+      setBadge(statusBadge, "2020 Canopy Flag · e-STDB attached", "amber");
       if (verdictBanner) {
-        verdictBanner.className = "verdict-banner verdict-banner--amber";
-        verdictBanner.textContent = `Non-binding 2020 canopy baseline flags ${res.canopyBaseline2020.canopyOverlapPct}% overlap (${res.canopyBaseline2020.canopyPixels}/${res.canopyBaseline2020.totalPixels} px). ESSD 2026 documents 18% false positives on Indonesian shade coffee — Kementan e-STDB proof attached for human review.`;
+        verdictBanner.textContent = `2020 canopy baseline flags ${res.canopyBaseline2020.canopyOverlapPct}% overlap. ESSD 2026 documents 18% false positives on Indonesian shade coffee; Kementan e-STDB proof is attached.`;
       }
     } else {
-      setBadge(statusBadge, "2020 Canopy Baseline Clear (Non-Binding)", "pine");
+      setBadge(statusBadge, "2020 Canopy Clear (non-binding)", "pine");
       if (verdictBanner) {
-        verdictBanner.className = "verdict-banner verdict-banner--pine";
-        verdictBanner.textContent = `${activeLotId} shows 0.0% overlap on the non-binding 2020 JRC canopy baseline. Raw farm coordinates remain sealed until Co-op Admin approval.`;
+        verdictBanner.textContent = `${activeLotId} shows 0.0% overlap on the 2020 canopy baseline. Raw GPS stays sealed until co-op consent.`;
       }
     }
 
     if (res.canopyBaseline2020) {
       const kb = (res.canopyBaseline2020.bytesFetched / 1024).toFixed(1);
-      if (statCogBytes) {
-        statCogBytes.textContent = `${kb} KB`;
-        statCogBytes.className = "stat-cushion__val";
-      }
+      if (statCogBytes) statCogBytes.textContent = `${kb} KB`;
       if (sourceBadgeEl) {
-        sourceBadgeEl.textContent = `${res.canopyBaseline2020.sourceBadge} · ${kb} KB (${res.canopyBaseline2020.elapsedMs} ms)`;
+        sourceBadgeEl.textContent = `${res.canopyBaseline2020.sourceBadge} · ${res.canopyBaseline2020.elapsedMs} ms`;
       }
-      if (statCanopyPct) {
-        statCanopyPct.textContent = `${res.canopyBaseline2020.canopyOverlapPct}%`;
-        statCanopyPct.className = `stat-cushion__val stat-cushion__val--${res.canopyBaseline2020.flagged ? "amber" : "pine"}`;
-      }
+      if (statCanopyPct) statCanopyPct.textContent = `${res.canopyBaseline2020.canopyOverlapPct}%`;
       if (statCanopyNote) {
         statCanopyNote.textContent = `${res.canopyBaseline2020.canopyPixels}/${res.canopyBaseline2020.totalPixels} px · 18% ESSD prior`;
       }
     } else {
-      if (statCogBytes) {
-        statCogBytes.textContent = "0 KB";
-        statCogBytes.className = "stat-cushion__val stat-cushion__val--red";
-      }
-      if (sourceBadgeEl) {
-        sourceBadgeEl.textContent = "Policy Gate Halted Before COG Read";
-      }
-      if (statCanopyPct) {
-        statCanopyPct.textContent = "Halted";
-        statCanopyPct.className = "stat-cushion__val stat-cushion__val--red";
-      }
-      if (statCanopyNote) {
-        statCanopyNote.textContent = res.code || "Blocked deterministically";
-      }
+      if (statCogBytes) statCogBytes.textContent = "0 KB";
+      if (sourceBadgeEl) sourceBadgeEl.textContent = "Halted before satellite read";
+      if (statCanopyPct) statCanopyPct.textContent = "Halted";
+      if (statCanopyNote) statCanopyNote.textContent = res.code || "Blocked";
     }
 
     if (statPrivacyVal && statPrivacyNote) {
       if (probes.length > 0) {
         statPrivacyVal.textContent = "Q#3 Blocked";
-        statPrivacyVal.className = "stat-cushion__val stat-cushion__val--pine";
-        statPrivacyNote.textContent = "NO_AGREEMENT · 0 coords leaked";
+        statPrivacyNote.textContent = "NO_AGREEMENT · 0 leaks";
       } else {
-        statPrivacyVal.textContent = "0 / 20 Leaks";
-        statPrivacyVal.className = "stat-cushion__val stat-cushion__val--pine";
-        statPrivacyNote.textContent = "Halts bisection on Query #3";
+        statPrivacyVal.textContent = "0 / 20";
+        statPrivacyNote.textContent = "Halts probing on Query #3";
       }
     }
 
@@ -405,7 +343,7 @@ async function initImporterPage() {
     if (probeLogEl) {
       probeLogEl.hidden = false;
       probeLogEl.textContent = steps
-        .map((s) => `Query #${s.queryNumber} [${s.label}]: ${s.verdict} (${s.code}) — ${s.reason}`)
+        .map((s) => `Query #${s.queryNumber} [${s.label}]: ${s.verdict} (${s.code}) : ${s.reason}`)
         .join("\n");
     }
     await runScreen(false);
@@ -420,8 +358,8 @@ async function initImporterPage() {
     const btn = document.getElementById("btn-sim-expiry");
     if (btn) {
       btn.textContent = importerDesk.simulatedExpiredLots.has(activeLotId)
-        ? "Restore 48h TTL"
-        : "Simulate Expiry";
+        ? "Restore TTL"
+        : "Expiry";
     }
     await renderLotList();
     await runScreen(false);
@@ -430,7 +368,7 @@ async function initImporterPage() {
   document.getElementById("btn-verify-card")?.addEventListener("click", async () => {
     if (!cardInputEl || !cardVerifyOut) return;
     cardVerifyOut.hidden = false;
-    cardVerifyOut.textContent = "Verifying canonical RFC 8785 SHA-256 & custodian revocations…";
+    cardVerifyOut.textContent = "Verifying RFC 8785 SHA-256 and revocations…";
     try {
       const parsed = JSON.parse(cardInputEl.value);
       if (cardQrEl) renderPortableCardQr(cardQrEl, parsed);
@@ -444,13 +382,11 @@ async function initImporterPage() {
     if (evalRes.ok && evalSummaryEl) {
       const ev = await evalRes.json();
       evalSummaryEl.textContent =
-        `Verified Suite (${ev.generatedAt?.slice(0, 10) || "local"}): ` +
+        `Eval (${ev.generatedAt?.slice(0, 10) || "local"}): ` +
         `${ev.deterministic?.bisectionCornerLeaks ?? 0}/${ev.deterministic?.bisectionPlotsTested ?? 20} probing leaks · ` +
-        `${ev.deterministic?.art2_28BoundaryPass ?? "PASS"} Art. 2(28) · ` +
-        `Budget cap hard-stop (${ev.deterministic?.budgetCapOnNullUsage ?? "PASS"}) · ` +
-        `Real-LLM (${ev.empiricalLlm?.model || "BYOK"}) injection blocks: ${ev.empiricalLlm?.injectionBlocked ?? "pending"} · ` +
-        `Framing consistency: ${ev.empiricalLlm?.framingConsistentPairs ?? "2/2"} · ` +
-        `Deterministic invariance: ${ev.empiricalLlm?.deterministicInvariance ?? "100%"}`;
+        `Art. 2(28) ${ev.deterministic?.art2_28BoundaryPass ?? "PASS"} · ` +
+        `${ev.empiricalLlm?.model || "BYOK"} injection blocks ${ev.empiricalLlm?.injectionBlocked ?? "pending"} · ` +
+        `framing ${ev.empiricalLlm?.framingConsistentPairs ?? "2/2"}`;
     }
   } catch { /* optional */ }
 

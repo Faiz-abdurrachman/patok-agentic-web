@@ -31,7 +31,7 @@ export class AssistantMount {
 
       if (status) {
         status.textContent = booted.engine.mockLLM
-          ? "Preview Mode (Deterministic Script — No Key Needed). Paste any BYOK key below (Otari, OpenRouter, OpenAI, Gemini, Groq, or local Ollama) to run real LLM cross-origin screening."
+          ? "Local preview active. Add any BYOK key below for live models."
           : "Connected directly to your browser BYOK provider.";
       }
       const first = document.querySelector("#ns-msgs .ns-msg.bot");
