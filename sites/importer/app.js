@@ -137,11 +137,11 @@ function wireBudgetPanel() {
 function wirePartnerLinks() {
   const coopUrl = resolveOriginUrl("coop");
   const forestUrl = resolveOriginUrl("forest");
-  for (const id of ["link-coop-standalone", "footer-coop-link"]) {
+  for (const id of ["nav-coop-link", "hero-coop-link", "story-coop-link", "footer-coop-link"]) {
     const link = document.getElementById(id);
     if (link) link.href = coopUrl;
   }
-  for (const id of ["link-forest-standalone", "footer-forest-link"]) {
+  for (const id of ["nav-forest-link", "story-forest-link", "footer-forest-link"]) {
     const link = document.getElementById(id);
     if (link) link.href = forestUrl;
   }
