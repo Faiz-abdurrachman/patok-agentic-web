@@ -6,7 +6,7 @@ On December 30, 2026, EU Deforestation Regulation (`Regulation (EU) 2023/1115`) 
 
 | Origin | Role | Private `sly_data` Boundary |
 |---|---|---|
-| **`https://patok.faizzz.web.id`** | EU Specialty Coffee/Cacao Importer Desk (Flagship + Lazy Labelled Persona Switch) | Buyer FOB cap stays local; receives only coarse 5 km predicates pre-consent. |
+| **`https://patok.faizzz.web.id`** | EU Specialty Coffee/Cacao Importer Desk (Flagship Screening Desk + Live Browser Agent & Direct Cross-Origin Nav) | Buyer FOB cap stays local; receives only coarse 5 km predicates pre-consent. |
 | **`https://patok-coop.faizzz.web.id`** | Indonesian Smallholder Co-op Private Vault | Raw `>= 6`-decimal `EPSG:4326` GeoJSON + `Kementan e-STDB` stay sealed in browser RAM; released only after irreversible native admin confirmation. |
 | **`https://patok-forest.faizzz.web.id`** | Public EU JRC GFC2020 V4 Reference Node (`callerOrigins: ["*"]`) | Accepts only 5 km coarse cell IDs; returns `< 2 KB` BigTIFF byte-range pointers + `ESSD 2026` 18% commission-error metadata. |
 
