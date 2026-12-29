@@ -1,12 +1,12 @@
-# Patok Design Direction (V5: Spacious Canopy Green & Warm Mist Liquid Glass)
+# Patok Design Direction (V5.1: Playful Scalloped Canopy Green & Spacious Liquid Glass)
 
-> Design Read: Calm, spacious, botanical-editorial landing page and browser-resident EUDR screening workspace for European coffee importers and Indonesian smallholder cooperatives. Guided by `ui-ux-pro-max` (8px rhythm, >=44px tap targets, restrained glass), `antislop`, and Human-Psychology UX (5-second 3-origin mental model before interactive tools).
+> Design Read: Warm botanical landing page combining V4's playful inside-hero glass navbar, scalloped wave edges, and 3-icon two-tone story band with V5's authentic Menoreh coffee plantation photography, spacious non-cramped liquid glass screening workspace, and modular clean code.
 
 ## Visual Identity (100% Authentic to Patok)
-- **Hero Photography:** Authentic Menoreh highland shade-grown Arabica coffee plantation with ripe red cherries on the branch, weathered teak boundary survey stake (*patok*), and golden morning mist (`sites/importer/assets/hero-menoreh.jpg`, `1344x756`). Zero cafe/espresso stock clutter.
-- **Floating Liquid Glass Pill Navbar:** Soft frosted pill (`backdrop-filter: blur(20px) saturate(165%)`) with 4 calm navigation items (`How It Works`, `Live Desk`, `Ecosystem`, `Playground`) and 1 clear CTA (`Screen Lot`). Zero rigid box dividers and zero debug pills (`v1` removed).
-- **Zero Iframe-Inside-Page Stacking:** Section 2 (`Three Independent Origins. Zero Shared Server.`) explains the 3-origin architecture visually in 3 airy cards with direct external links (`Open Co-op Vault`, `Open Forest Node`) so visitors never hit double navbars or nested scrollbars.
-- **Spacious Two-Stage Workspace:** Full-width frosted Liquid Glass Screening Stage (`58%` Cadastral Survey Plate + `42%` Metrics, Controls, & Human Verdict) followed by a separate centered Live Agent Console (`72px` below) so `#agent-app` stays always DOM-visible for `check_site.mjs` without cramping the map.
+- **Hero Photography & Scalloped Ribbon:** Authentic Menoreh highland shade-grown Arabica coffee plantation with ripe red cherries and a weathered teak boundary stake (*patok*) (`sites/importer/assets/hero-menoreh.jpg`, `1344x756`), crowned by a floating frosted glass navbar inside the frame and finished with a deep canopy green ribbon + scalloped wave edge. Zero floating monospace badges.
+- **Playful Editorial Story Band:** Three centered hand-inked botanical icons + two-tone editorial philosophy statement + subtle standalone links to Co-op Vault and Forest Node. Zero boxy 3-column SaaS cards and zero iframe-inside-page double scrolling.
+- **Spacious Two-Stage Workspace:** Full-width frosted Liquid Glass Screening Stage (`53/47` Cadastral Survey Plate + Metrics, single-row Actions, & Human Verdict) followed by a separate centered Live Agent Console so `#agent-app` stays always DOM-visible for `check_site.mjs` without cramping the map.
+- **Signature Scalloped Wave Footer:** Consistent canopy green scalloped wave edge across all 4 pages (`patok`, `patok-coop`, `patok-forest`, and `/tools/plot-predicate/`).
 
 ## Palette (Canopy Green + Warm Mist Cream + Clay Alert)
 - `--color-canvas: #F6F4EE` (warm mist paper ground)
