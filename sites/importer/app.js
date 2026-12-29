@@ -1,12 +1,13 @@
 /**
- * Flagship EU Importer Desk UI for patok.faizzz.web.id.
+ * Flagship EU Importer Desk UI for patok.faizzz.web.id (Patok V4 Playful Canopy Green).
  * 100% createElement / createElementNS + textContent (ZERO .innerHTML; strict CSP Trusted Types safe).
  * ZERO cross-origin iframes or fetches on page load (strict P5 partnerBefore compliance).
  */
 
 import { importerDesk } from "./importer-desk.js";
-import { renderSurveyPlate } from "./shared/svg-plot-viewer.js?v=8";
+import { renderSurveyPlate } from "./shared/svg-plot-viewer.js?v=9";
 import { renderPortableCardQr } from "./shared/qr-svg.js";
+import { createLotIllustration } from "./shared/coffee-icons.js?v=9";
 import {
   PatokBudgetGuard,
   installSessionCleanupFix,
@@ -153,7 +154,7 @@ async function initImporterPage() {
     forest: document.getElementById("view-persona-forest"),
   };
 
-  function switchPersona(target) {
+  function switchPersona(target, scrollToDesk = false) {
     activePersona = target;
     document.querySelectorAll(".persona-tab").forEach((b) => {
       b.setAttribute("aria-pressed", b.getAttribute("data-persona") === target ? "true" : "false");
@@ -167,7 +168,7 @@ async function initImporterPage() {
         const iframe = document.createElement("iframe");
         iframe.className = "persona-frame";
         iframe.width = "100%";
-        iframe.height = "780";
+        iframe.height = "820";
         iframe.title = "Patok Co-op Private Vault (Independent Origin)";
         iframe.src = resolveOriginUrl("coop");
         mount.appendChild(iframe);
@@ -180,17 +181,24 @@ async function initImporterPage() {
         const iframe = document.createElement("iframe");
         iframe.className = "persona-frame";
         iframe.width = "100%";
-        iframe.height = "780";
+        iframe.height = "820";
         iframe.title = "Patok Forest Reference Node (Independent Origin)";
         iframe.src = resolveOriginUrl("forest");
         mount.appendChild(iframe);
         mountedFrames.add("forest");
       }
     }
+    if (scrollToDesk) {
+      document.getElementById("desk")?.scrollIntoView({ behavior: "smooth" });
+    }
   }
 
   document.querySelectorAll(".persona-tab").forEach((btn) => {
-    btn.addEventListener("click", () => switchPersona(btn.getAttribute("data-persona")));
+    btn.addEventListener("click", () => switchPersona(btn.getAttribute("data-persona"), true));
+  });
+
+  document.getElementById("hero-open-coop")?.addEventListener("click", () => {
+    switchPersona("coop", true);
   });
 
   window.addEventListener("message", async (ev) => {
@@ -214,34 +222,42 @@ async function initImporterPage() {
       btn.className = "lot-row";
       btn.setAttribute("aria-current", lot.lotId === activeLotId ? "true" : "false");
 
+      const top = document.createElement("div");
+      top.className = "lot-row__top";
       const idSpan = document.createElement("span");
       idSpan.className = "lot-row__id";
       idSpan.textContent = lot.lotId;
+      const areaSpan = document.createElement("span");
+      areaSpan.className = "lot-row__area";
+      areaSpan.textContent = `${lot.areaHa} ha`;
+      top.append(idSpan, areaSpan);
+
+      const isCacao = /cacao/i.test(lot.title);
+      const kind = lot.revoked ? "revoked" : (!lot.hasEstdb ? "warning" : (isCacao ? "cacao" : "coffee"));
+      const art = createLotIllustration(kind);
 
       const nameSpan = document.createElement("span");
       nameSpan.className = "lot-row__name";
-      nameSpan.textContent = lot.title.replace(/\s+Lot\s+[A-Z0-9-]+$/i, "");
-
-      const metaSpan = document.createElement("span");
-      metaSpan.className = "lot-row__meta";
-      metaSpan.textContent = `${lot.areaHa} ha ${lot.geometryType}`;
+      nameSpan.textContent = lot.lotId === "LOT-REVOKED-001"
+        ? "Menoreh Withdrawn Lot"
+        : lot.title.replace(/\s+Lot\s+[A-Z0-9-]+$/i, "");
 
       const stateSpan = document.createElement("span");
       if (lot.revoked) {
-        stateSpan.className = "lot-row__state lot-row__state--solid";
+        stateSpan.className = "lot-row__state lot-row__state--alert";
         stateSpan.textContent = "REVOKED";
       } else if (!lot.hasEstdb) {
-        stateSpan.className = "lot-row__state lot-row__state--solid";
+        stateSpan.className = "lot-row__state lot-row__state--alert";
         stateSpan.textContent = "NO e-STDB";
       } else if (lot.geometryType === "Point") {
         stateSpan.className = "lot-row__state";
-        stateSpan.textContent = "Clear";
+        stateSpan.textContent = "Point · Clear";
       } else {
         stateSpan.className = "lot-row__state";
-        stateSpan.textContent = "e-STDB";
+        stateSpan.textContent = "Polygon · e-STDB";
       }
 
-      btn.append(idSpan, nameSpan, metaSpan, stateSpan);
+      btn.append(top, art, nameSpan, stateSpan);
 
       btn.addEventListener("click", async () => {
         activeLotId = lot.lotId;
