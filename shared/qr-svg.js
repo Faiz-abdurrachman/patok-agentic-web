@@ -41,7 +41,7 @@ export function renderPortableCardQr(containerEl, card) {
   const encoded = encodePortableCardQr(card);
   if (!encoded) {
     const empty = document.createElement("p");
-    empty.className = "panel__meta";
+    empty.className = "section-note";
     empty.textContent = "No active portable card QR (lot revoked or blocked).";
     containerEl.appendChild(empty);
     return null;
@@ -56,6 +56,8 @@ export function renderPortableCardQr(containerEl, card) {
 
   const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("class", "qr-plate__svg");
+  svg.setAttribute("width", "104");
+  svg.setAttribute("height", "104");
   svg.setAttribute("viewBox", `0 0 ${total} ${total}`);
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", `Scannable non-DNS QR claim for ${card?.urn || "portable card"}`);
@@ -63,7 +65,7 @@ export function renderPortableCardQr(containerEl, card) {
   const bg = document.createElementNS(SVG_NS, "rect");
   bg.setAttribute("width", String(total));
   bg.setAttribute("height", String(total));
-  bg.setAttribute("fill", "#FFFFFF");
+  bg.setAttribute("fill", "#FDFCFA");
   svg.appendChild(bg);
 
   const pathParts = [];
@@ -76,31 +78,27 @@ export function renderPortableCardQr(containerEl, card) {
   }
   const path = document.createElementNS(SVG_NS, "path");
   path.setAttribute("d", pathParts.join(""));
-  path.setAttribute("fill", "#1C1B18");
+  path.setAttribute("fill", "#1F1510");
   svg.appendChild(path);
 
   const meta = document.createElement("div");
   meta.className = "qr-plate__meta";
-
-  const title = document.createElement("div");
-  title.className = "qr-plate__title";
-  title.textContent = "NON-DNS PORTABLE QR STAMP";
 
   const urn = document.createElement("code");
   urn.className = "qr-plate__urn";
   urn.textContent = card?.urn || text.slice(0, 48);
 
   const detail = document.createElement("div");
-  detail.className = "panel__meta";
-  detail.textContent = `QR v${qr.version} (${qr.size}x${qr.size} · ECC-M · ${text.length} B) · Offline Scan / WhatsApp Print Ready`;
+  detail.className = "section-note";
+  detail.textContent = `QR v${qr.version} (${qr.size}x${qr.size} · ${text.length} B · offline scan ready)`;
 
   const rev = document.createElement("div");
-  rev.className = "panel__meta";
+  rev.className = "section-note";
   rev.textContent = card?.payload?.revocation_url
-    ? `Revocation Pointer: ${card.payload.revocation_url}`
-    : "RFC 8785 Canonical SHA-256 Digest Verified";
+    ? `Revocations: ${card.payload.revocation_url}`
+    : "RFC 8785 SHA-256 verified";
 
-  meta.append(title, urn, detail, rev);
+  meta.append(urn, detail, rev);
   wrapper.append(svg, meta);
   containerEl.appendChild(wrapper);
   return { version: qr.version, size: qr.size, bytes: text.length };
