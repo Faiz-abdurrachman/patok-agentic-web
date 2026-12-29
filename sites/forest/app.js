@@ -26,8 +26,10 @@ function wirePartnerLinks() {
     const el = document.getElementById(id);
     if (el) el.href = importerUrl;
   }
-  const coopEl = document.getElementById("footer-coop-link");
-  if (coopEl) coopEl.href = coopUrl;
+  for (const id of ["nav-coop-link", "footer-coop-link"]) {
+    const el = document.getElementById(id);
+    if (el) el.href = coopUrl;
+  }
 }
 
 async function initForestPage() {

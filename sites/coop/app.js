@@ -50,8 +50,10 @@ function wirePartnerLinks() {
     const el = document.getElementById(id);
     if (el) el.href = importerUrl;
   }
-  const forestEl = document.getElementById("footer-forest-link");
-  if (forestEl) forestEl.href = forestUrl;
+  for (const id of ["nav-forest-link", "footer-forest-link"]) {
+    const el = document.getElementById(id);
+    if (el) el.href = forestUrl;
+  }
 }
 
 async function initCoopPage() {

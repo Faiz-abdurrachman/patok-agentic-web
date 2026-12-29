@@ -5,28 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>plot-predicate-js: Open Agentic Web Browser Library</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163A2A'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='9.5' fill='none' stroke='%23F6F4EE' stroke-width='2' transform='rotate(-26 16 16)'/%3E%3Cpath d='M12.2 9.4c1.6 3.2 4.8 4.4 3.6 6.6-1.2 2.2 1.8 3.4 3.6 5.6' fill='none' stroke='%23E4F1E8' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="../../shared/patok-theme.css?v=12">
+    <link rel="stylesheet" href="../../shared/patok-theme.css?v=13">
     <script type="module" src="./playground.js?v=11"></script>
   </head>
   <body>
     <header class="nav-shell">
       <nav class="site-nav" aria-label="Playground navigation">
+        <div class="site-nav__links">
+          <a href="../../" class="site-nav__link">Patok Desk</a>
+          <a href="#tool-eudr" class="site-nav__link">EUDR</a>
+          <a href="#tool-probe" class="site-nav__link">Probing</a>
+        </div>
+
         <a href="../../" class="site-nav__brand">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
             <ellipse cx="12" cy="12" rx="5.5" ry="8.2" transform="rotate(-26 12 12)"/>
             <path d="M9 6.6c1.4 2.7 4 3.8 3 5.6-1 1.7 1.4 3 3 4.8"/>
           </svg>
           plot-predicate-js
         </a>
 
-        <div class="site-nav__links">
-          <a href="#tool-eudr" class="site-nav__link">EUDR Check</a>
-          <a href="#tool-probe" class="site-nav__link">Probing Guard</a>
-          <a href="#tool-lint" class="site-nav__link">OAW Linter</a>
+        <div class="site-nav__links site-nav__links--right">
+          <a href="#tool-lint" class="site-nav__link">Linter</a>
           <a href="../../agent-manifest.json" class="site-nav__link">Manifest</a>
         </div>
-
-        <a href="../../" class="site-nav__cta">Patok Desk</a>
       </nav>
     </header>
 
@@ -38,7 +40,6 @@
             Zero-dependency MIT browser modules for EUDR geometry checks, anti-bisection guards, 140-char consent linting, and offline QR cards.
           </p>
         </div>
-        <span class="panel-head__meta">MIT · 0 Dependencies · Strict Trusted Types</span>
       </section>
 
       <div class="playground-grid">
@@ -104,7 +105,6 @@
 
           <div class="panel-head">
             <h2 class="panel-head__title">Drop-In ESM Usage</h2>
-            <span class="panel-head__meta">MIT License</span>
           </div>
           <pre id="pg-snippet" class="mono-box mono-box--tall">import {
   validateEudrGeoJson,
@@ -135,16 +135,21 @@ const verified = await verifyPortableCard(card, { revokedLotIds: [] });</pre>
       </div>
     </main>
 
-    <footer class="site-footer">
-      <div class="site-footer__inner">
-        <span class="site-footer__brand">plot-predicate-js · MIT</span>
-        <div class="site-footer__links">
-          <a href="../../">Patok Importer Desk</a>
-          <a href="https://patok-coop.faizzz.web.id" target="_blank" rel="noopener">Co-op Vault</a>
-          <a href="https://patok-forest.faizzz.web.id" target="_blank" rel="noopener">Forest Node</a>
+    <div class="site-footer-wrap">
+      <svg class="wave-scallop" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,18 C40,0 80,32 120,18 C160,0 200,32 240,18 C280,0 320,32 360,18 C400,0 440,32 480,18 C520,0 560,32 600,18 C640,0 680,32 720,18 C760,0 800,32 840,18 C880,0 920,32 960,18 C1000,0 1040,32 1080,18 C1120,0 1160,0 1200,20 L1200,26 L0,26 Z" fill="#163A2A"/>
+      </svg>
+      <footer class="site-footer">
+        <div class="site-footer__inner">
+          <span class="site-footer__brand">plot-predicate-js</span>
+          <div class="site-footer__links">
+            <a href="../../">Patok Importer Desk</a>
+            <a href="https://patok-coop.faizzz.web.id" target="_blank" rel="noopener">Co-op Vault</a>
+            <a href="https://patok-forest.faizzz.web.id" target="_blank" rel="noopener">Forest Node</a>
+          </div>
+          <span>Open-source MIT · 9/9 automated tests passing</span>
         </div>
-        <span>Part of Patok · 9/9 automated tests passing</span>
-      </div>
-    </footer>
+      </footer>
+    </div>
   </body>
 </html>
