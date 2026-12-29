@@ -22,6 +22,25 @@ import {
 
 const SPEC_URL = new URL("./shared/spec-constants.json", import.meta.url).href;
 const REVOCATIONS_URL = new URL("./revocations.json", import.meta.url).href;
+const STORAGE_REVOKED_KEY = "patok_coop_revoked_v1";
+const STORAGE_GUARD_KEY = "patok_coop_guard_v1";
+
+function readStorageJson(key) {
+  try {
+    if (typeof localStorage === "undefined") return null;
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeStorageJson(key, value) {
+  try {
+    if (typeof localStorage === "undefined") return;
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch { /* ignore storage quota/privacy mode */ }
+}
 
 export class CoopVault {
   constructor() {
@@ -36,6 +55,21 @@ export class CoopVault {
     this.releasedPackages = new Map();
     this.lastScreenings = new Map();
     this.simulatedExpiredLots = new Set();
+    this._hydratePersistedState();
+  }
+
+  _hydratePersistedState() {
+    const savedRevoked = readStorageJson(STORAGE_REVOKED_KEY);
+    if (Array.isArray(savedRevoked)) {
+      for (const id of savedRevoked) this.localRevoked.add(String(id).trim().toUpperCase());
+    }
+    const savedGuard = readStorageJson(STORAGE_GUARD_KEY);
+    if (savedGuard) this.guard.importState(savedGuard);
+  }
+
+  _persistState() {
+    writeStorageJson(STORAGE_REVOKED_KEY, [...this.localRevoked]);
+    writeStorageJson(STORAGE_GUARD_KEY, this.guard.exportState());
   }
 
   async ensureSpec() {
@@ -47,20 +81,21 @@ export class CoopVault {
   }
 
   async loadRevocations() {
+    this._hydratePersistedState();
     const revokedLotIds = new Set(this.localRevoked);
     const records = [];
     try {
       const res = await fetch(REVOCATIONS_URL, { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
-        for (const id of data.revokedLotIds || []) revokedLotIds.add(id);
+        for (const id of data.revokedLotIds || []) revokedLotIds.add(String(id).trim().toUpperCase());
         for (const rec of data.records || []) records.push(rec);
       }
     } catch {
       revokedLotIds.add("LOT-REVOKED-001");
     }
     for (const id of this.localRevoked) {
-      if (!records.some((r) => r.lotId === id)) {
+      if (!records.some((r) => String(r.lotId || "").trim().toUpperCase() === id)) {
         records.push({
           lotId: id,
           status: "REVOKED",
@@ -178,7 +213,9 @@ export class CoopVault {
     const sessionKey = `${buyerOrigin}::${lotId}`;
     let probeCheck = null;
     if (Array.isArray(probeBbox) && probeBbox.length === 4) {
+      this._hydratePersistedState();
       probeCheck = this.guard.checkBboxQuery(sessionKey, probeBbox);
+      this._persistState();
       if (!probeCheck.allowed) {
         return {
           ok: false,
@@ -436,8 +473,9 @@ export class CoopVault {
       };
     }
     this.version += 1;
-    this.localRevoked.add(lotId);
+    this.localRevoked.add(String(lotId).trim().toUpperCase());
     this.releasedPackages.delete(lotId);
+    this._persistState();
     const tokenPayload = {
       schema: "patok-revocation-token/v1",
       lotId,

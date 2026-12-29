@@ -1,4 +1,5 @@
 import { coopVault } from "./coop-vault.js";
+import { enforceConsentCard140 } from "./vendor/plot-predicate-js/oaw-guard.js";
 
 export class AssistantMount {
   static GREETING =
@@ -91,7 +92,29 @@ export class AssistantMount {
   }
 
   static async consent(info) {
-    return AssistantMount.defaultConsent(info);
+    const rawRequest = info?.requestText || info?.request || "";
+    const check = enforceConsentCard140(rawRequest);
+    if (!check.ok) {
+      const msgs = document.getElementById("ns-msgs");
+      if (msgs) {
+        const notice = document.createElement("div");
+        notice.className = "ns-msg bot";
+        notice.textContent = `Blocked partner handoff by Consent Guard: ${check.issues.join(" ")}`;
+        msgs.appendChild(notice);
+      }
+      return "decline";
+    }
+    const promise = AssistantMount.defaultConsent(info);
+    const cards = document.querySelectorAll("#ns-msgs .ns-consent");
+    const card = cards[cards.length - 1];
+    if (card && !card.querySelector(".patok-consent-aside")) {
+      const aside = document.createElement("aside");
+      aside.className = "patok-consent-aside";
+      aside.textContent =
+        `Consent Guard: ${check.length}/140 chars · Zero raw GPS in request · Verified before handoff.`;
+      card.appendChild(aside);
+    }
+    return promise;
   }
 }
 

@@ -249,10 +249,35 @@ async function initImporterPage() {
     }
   }
 
+  let screenReqId = 0;
+
   async function runScreen(forceFallback = false) {
-    if (screenOut) screenOut.textContent = `Screening ${activeLotId}…`;
-    const res = await importerDesk.evaluateLotTradeoffs({ lotId: activeLotId, forceFallback });
-    const probes = importerDesk.probeStepsByLot.get(activeLotId) || [];
+    const reqId = ++screenReqId;
+    const targetLotId = activeLotId;
+    const initialProbes = importerDesk.probeStepsByLot.get(targetLotId) || [];
+
+    setStatusBadge(statusBadge, `Screening ${targetLotId}…`, "pine");
+    if (statCogBytes) statCogBytes.textContent = "…";
+    if (sourceBadgeEl) sourceBadgeEl.textContent = "Reading 10m JRC COG slice…";
+    if (statCanopyPct) statCanopyPct.textContent = "…";
+    if (statCanopyNote) statCanopyNote.textContent = "Checking 2020 baseline…";
+    if (verdictBanner) verdictBanner.textContent = `Screening ${targetLotId} against the non-binding 2020 JRC canopy baseline…`;
+    if (probeLogEl) {
+      if (initialProbes.length > 0) {
+        probeLogEl.hidden = false;
+        probeLogEl.textContent = initialProbes
+          .map((s) => `Query #${s.queryNumber} [${s.label}]: ${s.verdict} (${s.code}) : ${s.reason}`)
+          .join("\n");
+      } else {
+        probeLogEl.hidden = true;
+        probeLogEl.textContent = "";
+      }
+    }
+    if (screenOut) screenOut.textContent = `Screening ${targetLotId}…`;
+
+    const res = await importerDesk.evaluateLotTradeoffs({ lotId: targetLotId, forceFallback });
+    if (reqId !== screenReqId) return; // Ignore stale async response after rapid lot switch
+    const probes = importerDesk.probeStepsByLot.get(targetLotId) || [];
 
     updateVerdictUI(res);
 

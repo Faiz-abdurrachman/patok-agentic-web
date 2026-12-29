@@ -331,11 +331,35 @@ export function wipeTabByokKeys() {
       const toRemove = [];
       for (let i = 0; i < store.length; i++) {
         const k = store.key(i);
-        if (k && /ns_|byok|otari|api.?key|router/i.test(k)) toRemove.push(k);
+        if (k && /ns_|nsweb|byok|otari|api.?key|router/i.test(k)) toRemove.push(k);
       }
       toRemove.forEach((k) => store.removeItem(k));
     }
   } catch { /* ignore storage restrictions */ }
+
+  // Expire loopback BYOK profile mirror cookie so reload cannot resurrect deleted keys (F-7)
+  try {
+    if (typeof document !== "undefined") {
+      document.cookie = "nsweb_byok_profiles_v1=; Path=/; Max-Age=0; SameSite=Lax";
+      const keyInput = document.getElementById("ns-key");
+      if (keyInput && "value" in keyInput) keyInput.value = "";
+    }
+  } catch { /* ignore cookie/DOM restrictions */ }
+
+  // Clear active plaintext BYOK key from runtime engine and cached peer sessions in tab RAM
+  try {
+    const engine = window.__nsweb?.engine;
+    if (engine) {
+      engine.byokKey = "";
+      if (engine.top?.llm) engine.top.llm.apiKey = "";
+      const cache = engine.registry?.cache;
+      if (cache && typeof cache.values === "function") {
+        for (const sess of cache.values()) {
+          if (sess?.llm) sess.llm.apiKey = "";
+        }
+      }
+    }
+  } catch { /* ignore runtime internals */ }
 }
 
 export function installSessionCleanupFix() {

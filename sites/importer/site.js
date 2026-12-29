@@ -90,7 +90,18 @@ export class AssistantMount {
    * sibling <aside> displaying Expires & Privacy boundary without touching runtime/ui.js!
    */
   static async consent(info) {
-    const check = enforceConsentCard140(info?.request || "");
+    const rawRequest = info?.requestText || info?.request || "";
+    const check = enforceConsentCard140(rawRequest);
+    if (!check.ok) {
+      const msgs = document.getElementById("ns-msgs");
+      if (msgs) {
+        const notice = document.createElement("div");
+        notice.className = "ns-msg bot";
+        notice.textContent = `Blocked partner handoff by Consent Guard: ${check.issues.join(" ")}`;
+        msgs.appendChild(notice);
+      }
+      return "decline";
+    }
     const promise = AssistantMount.defaultConsent(info);
     const cards = document.querySelectorAll("#ns-msgs .ns-consent");
     const card = cards[cards.length - 1];

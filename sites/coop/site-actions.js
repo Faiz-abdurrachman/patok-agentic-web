@@ -43,14 +43,19 @@ export function registerActions(actions) {
         },
       },
     },
-    execute: async (args, ctx) => {
+    execute: async (args) => {
       const receipt = await coopVault.screenPlotPredicate({
         lotId: args.lotId,
         buyerOrigin: args.buyerOrigin || "https://patok.faizzz.web.id",
       });
-      if (ctx?.slyData && receipt.portableCard) {
-        ctx.slyData.plot_predicate_receipt = receipt.portableCard.urn;
-        ctx.slyData.revocation_handle = receipt.portableCard.payload.revocation_url;
+      if (receipt.portableCard) {
+        return {
+          ...receipt,
+          sly_data: {
+            plot_predicate_receipt: receipt.portableCard.urn,
+            revocation_handle: receipt.portableCard.payload.revocation_url,
+          },
+        };
       }
       return receipt;
     },

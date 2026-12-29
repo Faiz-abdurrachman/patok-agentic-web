@@ -36,10 +36,10 @@ export function registerActions(actions) {
         },
       },
     },
-    execute: async (args, ctx) => {
+    execute: async (args) => {
       const res = await importerDesk.evaluateLotTradeoffs({ lotId: args.lotId });
-      if (ctx?.slyData && res.portableCard?.urn) {
-        ctx.slyData.verified_card_urn = res.portableCard.urn;
+      if (res.portableCard?.urn) {
+        return { ...res, sly_data: { verified_card_urn: res.portableCard.urn } };
       }
       return res;
     },
@@ -47,7 +47,7 @@ export function registerActions(actions) {
 
   actions.register({
     name: "verify_portable_card",
-    description: "Verify a portable non-DNS cooperative claim card JSON (urn:air:patok:...) against its canonical SHA-256 digest, expiration timestamp, and custodian revocation status.",
+    description: "Verify a portable non-DNS cooperative claim card JSON (urn:air:patok:...) against its canonical SHA-256 digest, expiration timestamp, and live custodian revocation status.",
     effect: "read",
     slyData: { reads: ["verified_card_urn"], writes: ["verified_card_urn"] },
     inputSchema: {
@@ -63,7 +63,7 @@ export function registerActions(actions) {
         },
       },
     },
-    execute: (args) => importerDesk.verifyPortableCardJson(args.cardJson, false),
+    execute: (args) => importerDesk.verifyPortableCardJson(args.cardJson, true),
   });
 
   actions.register({
@@ -96,10 +96,10 @@ export function registerActions(actions) {
         },
       },
     },
-    execute: async (args, ctx) => {
+    execute: async (args) => {
       const receipt = await importerDesk.commitDdsPurchaseOffer(args);
-      if (ctx?.slyData && receipt.digestSha256) {
-        ctx.slyData.buyer_offer_digest = receipt.digestSha256;
+      if (receipt.digestSha256) {
+        return { ...receipt, sly_data: { buyer_offer_digest: receipt.digestSha256 } };
       }
       return receipt;
     },

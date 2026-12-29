@@ -4,11 +4,13 @@
 
 import { coopVault } from "../coop-vault.js";
 
-const AUTHORIZED_BUYERS = [
-  "https://patok.faizzz.web.id",
-  "http://127.0.0.1:4101",
-  "http://localhost:4101",
-];
+const IS_LOOPBACK =
+  typeof location !== "undefined" &&
+  (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+
+const AUTHORIZED_BUYERS = IS_LOOPBACK
+  ? ["https://patok.faizzz.web.id", "http://127.0.0.1:4101", "http://localhost:4101"]
+  : ["https://patok.faizzz.web.id"];
 
 const EVERY_SITE = ["*"];
 
