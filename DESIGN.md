@@ -1,31 +1,31 @@
-# Patok Design Direction (V3: Single-Ink Cadastral Coffee Ledger)
+# Patok Design Direction (V4: Playful Canopy Green & Cream Liquid Glass)
 
-> Design Read: Cross-origin geospatial screening desk for EU coffee importers and Indonesian smallholder co-ops, in a Swiss-Japanese single-ink archival ledger style, dial ENERGY 2 / RHYTHM 2 / MOTION 1.
+> Design Read: Playful, organic specialty-coffee landing page and live browser screening desk for EU importers and Indonesian smallholders, inspired by KOPIKIR and Coffeelo on Dribbble, dial ENERGY 3 / RHYTHM 3 / MOTION 2.
 
-## Visual References
-- **Editorial Coffee Craft (Dribbble, *La Brulerie*):** Large calm serif display typography, generous paper breathing room, zero floating SaaS cards, crisp monochrome contrast.
-- **Hairline Index Architecture (Behance, *For the Love of Flowers*):** Flat horizontal list rows separated by `1px` rules instead of boxed card grids or pill clusters.
-- **Physical Subject Grounding:** Indonesian land boundary survey sheets (*patok*) and specialty coffee cupping ledgers printed in a single dark ink on warm unbleached paper.
+## Visual References (Explicitly Provided by User)
+- **Dribbble Ref 1 (KOPIKIR):** Rounded full-bleed coffee hero photo with floating segmented white/frosted navbar inside the frame, bold friendly headline + 2 rounded pill CTAs, scalloped deep forest-green wave strip, 3 charming hand-inked center icons, two-tone editorial philosophy statement, and crisp bordered product cards on warm cream paper.
+- **Dribbble Ref 2 (Coffeelo):** Playful rounded coffee cards with subtle warm terracotta corner tags, organic wave transitions, airy cream breathing room, and tactile warmth.
+- **Liquid Glass Blend:** Subtle frosted glass refraction (`backdrop-filter: blur(18px) saturate(165%)`) concentrated deliberately on the floating hero navbar, hero pill CTAs, and live screening desk surface (respecting R-10 focus discipline without nested glass slop).
 
-## Palette (Strictly 1 Color: Roasted Espresso Monochrome)
-- `--paper: #F5F2EC` (warm archival paper ground; reduces screen glare and anchors the coffee-paper identity without decorative textures)
-- `--paper-pure: #FDFCFA` (subtle active surface and cadastral survey plate background; separates focus without drop shadows)
-- `--paper-tint: #ECE6DC` (recessed surface for collapsed JSON drawers and subtle hover washes)
-- `--ink: #1F1510` (the single brand and interaction color: deep roasted espresso; 16.4:1 AAA contrast on `--paper`)
-- `--ink-2: #574A41` (secondary body ink; 7.7:1 AAA contrast)
-- `--ink-muted: #66584E` (metadata and axis labels; 6.2:1 AA+ contrast)
-- `--ink-tonal: #8A654D` (single-hue warm sepia tone reserved strictly for 10m satellite canopy pixels inside the SVG survey plate)
-- `--line: #DBD3C7` (`1px` structural hairline separating all regions)
+## Palette (Canopy Green + Warm Cream + Espresso Ink)
+- `--cream: #F7F3EA` (warm playful cafe-paper canvas)
+- `--cream-pure: #FDFBF7` (crisp card and survey plate surface)
+- `--sage-soft: #E1EFE4` (soft botanical mint-sage wash for active states and secondary pills)
+- `--forest: #193827` (primary brand & CTA canopy forest green; 12.8:1 AAA contrast with `--cream-pure`)
+- `--forest-mid: #2C5E42` (lush leaf green for active highlights and 10m canopy pixels)
+- `--ink: #1B231E` (deep forest-espresso primary text; 14.5:1 AAA contrast on `--cream`)
+- `--ink-2: #525E56` (secondary body text; 6.1:1 AA+ contrast)
+- `--ink-fade: #9BA39C` (second half of KOPIKIR-style two-tone editorial statement — decorative large display only)
+- `--cherry: #9F3E28` (warm coffee-cherry terracotta reserved strictly for `REVOKED` / `NO e-STDB` status tags and canopy alert cues)
+- `--line: rgba(25, 56, 39, 0.16)` (crisp friendly card/divider stroke)
 
 ## Typography
-- **Display / Brand / H1:** `Georgia, "Iowan Old Style", "Times New Roman", serif` (distinguishes Patok from generic sans-serif AI templates while remaining 100% CSP `default-src 'self'` compliant with zero external font requests).
-- **UI Body & Controls:** `ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif` (clean scanability at 13-14px).
-- **Exact Data & Coordinates:** `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` with `font-variant-numeric: tabular-nums` restricted strictly to lot IDs, byte sizes, areas, and JSON receipts.
+- **Display & Wordmark:** Rounded-friendly geometric grotesque (`"Avenir Next", "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif`) with bold tight display headlines (`-0.03em`) matching KOPIKIR's playful warmth while staying 100% CSP `default-src 'self'` safe.
+- **Body & Controls:** `ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif`.
+- **Exact Coordinates / Metrics / JSON:** `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` with `tabular-nums`.
 
 ## Purpose Decisions (R-31)
-- **Why zero cards and zero shadows:** Nested rounded cards compete with the 10m satellite map plate and make the interface read like an AI template. Flat `1px` structural hairlines let the survey plate and tabular numbers own the page.
-- **Why zero glassmorphism / orbs / dot-grid:** Blurred panels, glowing dots, and background grids add visual noise without carrying data. Clean paper surface keeps every pixel intentional.
-- **Why zero capsule pills/badges:** Status and area belong inline in clean aligned columns or quiet typographic states, not 15 rounded pills fighting for attention.
-- **Why sharp `2px` button corners:** Architectural corners reinforce the precision survey instrument feel and contrast intentionally against the organic coffee-bean brand mark.
-- **Why single-hue SVG plate:** Keeping the 10m JRC canopy pixels and shrinking probing frames inside the same espresso/sepia tonal hierarchy preserves strict 1-color discipline while keeping every state legible through pattern, fill weight, and labels.
-- **Why MOTION 1 (hover/focus only):** High-trust compliance verification tools should feel steady and immediate, never bouncy or looping.
+- **Why an opening landing hero before the workspace:** Gives first-time judges and human visitors an immediate, warm, unforgettable story hook in 3 seconds before diving into live satellite screening.
+- **Why scalloped forest-green waves:** Replaces generic straight AI section splits with playful botanical rhythm grounded directly in the user's KOPIKIR/Coffeelo references.
+- **Why 4 illustrated lot cards instead of a dry table:** Makes each Indonesian smallholder lot (`KPG-04`, `NGL-11`, `TMG-09`, `LOT-REVOKED-001`) feel tangible and inviting like a single-origin coffee menu.
+- **Why focused liquid glass (navbar + hero pills + desk stage):** Keeps the tactile glassy polish the user requested while preventing blurry card-inside-card fatigue.
